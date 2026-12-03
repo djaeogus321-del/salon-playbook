@@ -1670,7 +1670,10 @@
         text: `${currentPage}쪽 · 살롱 운영 플레이북을 책처럼 넘겨보세요`,
         url
       };
-      if (navigator.share) {
+      // Native share sheet only where it reliably shows (touch devices).
+      // Desktop Chrome exposes navigator.share but often opens nothing.
+      const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (isTouch && navigator.share) {
         try {
           await navigator.share(shareData);
           return;
