@@ -1289,6 +1289,11 @@
 
     // Keyboard navigation
     window.addEventListener('keydown', (e) => {
+      const t = e.target || {};
+      const tag = String(t.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'textarea' || t.isContentEditable;
+      const drawerOpen = document.querySelector('.drawer-backdrop.open');
+      if (typing || drawerOpen) return;
       if (e.key === 'ArrowRight' || e.key === ' ') nextPage();
       else if (e.key === 'ArrowLeft') prevPage();
     });
