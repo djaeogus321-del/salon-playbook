@@ -12,11 +12,25 @@
 </style>
 </head>
 <body>
-<div class="phone"><iframe id="f" src="../index.html" title="mobile preview"></iframe></div>
+<div class="phone"><iframe id="f" title="mobile preview"></iframe></div>
 <p>390 × 844</p>
 <script>
-  var h = location.hash || "";
-  document.getElementById("f").src = "../index.html" + h;
+  var f = document.getElementById("f");
+  var params = new URLSearchParams(location.search);
+  var y = parseInt(params.get("y") || "0", 10);
+  f.src = "../index.html?v=" + Date.now();
+  f.addEventListener("load", function(){
+    setTimeout(function(){
+      try {
+        f.contentWindow.scrollTo({top: y, behavior: "instant"});
+        var tag = params.get("tab");
+        if (tag) {
+          var btn = f.contentDocument.querySelectorAll(".tag")[parseInt(tag,10)];
+          if (btn) btn.click();
+        }
+      } catch (e) {}
+    }, 900);
+  });
 </script>
 </body>
 </html>
