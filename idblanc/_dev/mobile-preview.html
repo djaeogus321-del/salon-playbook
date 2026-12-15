@@ -12,7 +12,11 @@
 </style>
 </head>
 <body>
-<div class="phone"><iframe src="../index.html" title="mobile preview"></iframe></div>
+<div class="phone"><iframe id="f" src="../index.html" title="mobile preview"></iframe></div>
 <p>390 × 844</p>
+<script>
+  var h = location.hash || "";
+  document.getElementById("f").src = "../index.html" + h;
+</script>
 </body>
 </html>
