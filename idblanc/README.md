@@ -17,6 +17,7 @@
 | 매장 실사진 9장 (`assets/store/`) | 네이버 메일 `djaeogus123@naver.com` — 조민지 `[아이드블랑] 매장사진 보내드립니다.`(2026-12-16 13:15, 대용량 첨부 `매장사진.zip` 328.8MB) | 촬영 2025-11~2026-11 |
 | 로고 2종 (`assets/logo/`) | 2026-12-16 카톡 수신 이미지 2장 → 흰 배경 제거한 투명 PNG | 2026-12-16 |
 | 서체 (`assets/fonts/`) | Noto Serif KR 가변(200–400, 한글 305자 서브셋 96KB) + Cormorant Garamond(300–500, 영문 16KB) | 2026-12-16 |
+| 매장 사진 톤·화질 보정 (2026-12-16) | 원본 `매장사진.zip` → ICC(P3) sRGB 변환 → OpenCV/Pillow 결정적 색보정. 작업 폴더 `work/idblanc-store-grading/` (`grade.py`, 원본 `orig/`, 백업 `orig-webp/`, 보정본 `graded/`) | 2026-12-16 |
 
 ### 매장 사진 출처 (zip 내 폴더 → 사용 파일)
 
@@ -58,14 +59,16 @@
 `bookingUrl`이 `null`이면 카드에서 예약 버튼이 자동으로 숨겨집니다.
 `verified`가 `false`인 항목은 화면에 노출하지 않는 것을 원칙으로 합니다.
 
-## 디자인 규칙 (2026-12-16 준오헤어 톤 리뉴얼)
+## 디자인 규칙 (2026-12-16 준오스타일 전면 개편)
 
-대현 님 지시: `준오헤어(https://www.junohair.com/junohair#juno) 이런 느낌으로 가자 고급스럽자나`.
+대현 님 지시: `그냥 기존꺼 기획 엎어버리고 준오스타일로 바꿔줄수있어?` (참고: `https://www.junohair.com/junohair#juno`).
 
-- 구조: 상단 유틸리티 바(다크) → 화이트 스티키 헤더(워드마크 + 한글 내비) → 풀블리드 히어로 → 넘버링 섹션(01 Brand · 02 Salon · 03 Service · 04 Product · 05 Style · 06 Review · 07 Store) → 다크 방문 CTA → 다크 푸터
-- 컬러: Paper `#FFFFFF` / Stone `#F6F4F1` / Ink `#111111` / Muted `#6F6A64` / Line `#E4E0DA` / Rose `#BE8592`(포인트, 버튼) / Rose deep `#A26876`
-- 서체: 한글 세리프 `Noto Serif KR`(200–400 서브셋, 제목) + `Pretendard`(본문) + `Cormorant Garamond`(영문 라벨·숫자). 외부 폰트 CDN은 Google Fonts가 이 환경에서 로드되지 않아 셀프호스팅으로 바꿨다.
-- 제거: **AI 두피 진단 섹션·문구 전부**, 원형 프레임·물결 경계·종이 노이즈·리플 등 이전 장식
-- 푸터 상호: `(주)토리` → **`㈜베르보` (BERVO Co.,Ltd.)** — 사업자등록번호 `140-81-55476`·대표 이영주·주소·대표전화 `1577-9111`은 동일 법인(토리의 이전 상호가 베르보)이라 그대로 유지, 통신판매업신고 `2022-경기안산-1074` 추가, 정보공개서 등록번호는 등록 명의가 (주)토리라 뺐다
+- 기존 기획서 문구·구성은 전부 폐기: `하얀 바탕 위에, 머리를 그립니다` · `블랑, 하얀 바탕이라는 뜻입니다` · `동네 미용실` · `아이드블랑이 지키는 세 가지` · 텍스트 나열식 시술/후기/제품 목록 → 모두 제거.
+- 구조: 다크 유틸리티 바(36px) → 화이트 스티키 헤더(워드마크 + 영문 대문자 내비 `ABOUT · SALON · COLLECTION · SERVICE · VENEL · STORE` + 로즈 `매장 찾기`) → **풀블리드 히어로 슬라이더 4장**(자동 6.5초, 좌우 화살표·하단 인디케이터·`01 / 04`) → 팩트 스트립(60 / 2011 / 05 / VENEL) → **ABOUT**(필소피 + 엠블럼 + 3원칙) → **풀블리드 스테이트먼트 밴드**(`BLANC`) → **SALON** 비대칭 7컷 모자이크(보정된 매장 사진) → **COLLECTION** 14컷 룩북(ALL·CUT·WAVE·COLOR·MEN 필터) → **SERVICE** 다크 섹션(5개 시술, 행에 마우스/포커스하면 우측 이미지 스왑) → **VENEL** 제품 3×3 카탈로그 → **VOICE** 리뷰 슬라이더(다크) → **STORE** 매장 찾기(`stores.json` 60곳, 시·도/시·군·구/검색, 12곳씩 더 보기) → **VISIT** CTA → 다크 푸터(`㈜베르보`).
+- 컬러: Paper `#FFFFFF` / Stone `#F6F4F1` / Ink `#111111` / Muted `#6F6A64` / Line `#E4E0DA` / Rose `#BE8592`(포인트, 버튼) / Rose deep `#A26876`. 밴드 리듬: 화이트 → 스톤 → 다크(사진) → 화이트 → 스톤 → 다크(#0F0F0F) → 화이트 → 다크(사진) → 화이트 → 다크(사진) → 블랙.
+- 서체: 영문 대제목 `IDB Display`(Cormorant Garamond, 300–500, 대문자 자간 넓게) + 한글 제목·본문 `Pretendard Variable`(한글 대제목은 굵은 고딕 700 — 준오헤어식). `Noto Serif KR` 서브셋은 파일만 유지(새 카피 글자 미포함 가능). 외부 폰트 CDN은 Google Fonts가 이 환경에서 로드되지 않아 Pretendard는 jsdelivr로 불러온다.
+- 유지 요소: 공식 로고 2종(`emblem.png`·`wordmark.png`), 핑크 포인트 버튼 `#BE8592`, 겨울 눈 `#snow`, 푸터 `㈜베르보`, `stores.json` 60곳.
+- 겨울 시즌: `#snow` 캔버스 — `position:fixed`·`pointer-events:none`·z-index 60(헤더·모바일 메뉴 아래), 어두운 섹션(`.hero,.statement,.service,.voice,.visit,.site-foot`)에서는 흰 눈, 밝은 섹션에서는 낮은 투명도의 더스티 로즈 톤. 파티클 22~72개, `prefers-reduced-motion: reduce`면 정지. 상단 유틸리티 바(`>1000px`만)와 히어로 상단에 `Winter · Holiday Season` 문구.
+- 푸터 상호: `㈜베르보` (BERVO Co.,Ltd.) — 대표 이영주 · 사업자등록번호 `140-81-55476` · 경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 `1577-9111` · 통신판매업신고 `2022-경기안산-1074`.
 - 확인되지 않은 숫자, 만들어낸 후기·주소 금지 (운영시간·가격은 기준일 표기)
-- 겨울 시즌(2026-12-16): `#snow` 캔버스로 은은한 눈 내림 효과 — `position:fixed`·`pointer-events:none`·z-index 60(헤더·모바일 메뉴 아래), 어두운 섹션(`.hero,.band,.visit,.site-foot`)에서는 흰 눈, 밝은 섹션에서는 낮은 투명도의 더스티 로즈 톤. 파티클 22~72개, `prefers-reduced-motion: reduce`면 정지. 상단 유틸리티 바(`>1000px`만)와 히어로 상단에 `Winter · Holiday Season` 문구. 크리스마스 클립아트·원색 금지
+- 매장 사진 보정 규칙(2026-12-16): 원본(매장사진.zip)은 그대로 두고 `work/idblanc-store-grading/grade.py`로만 재생성한다(생성형 AI 재합성 금지 — 매장 구조·로고 글자 보존). 목표 톤: 웜 뉴트럴 스톤(중립 화이트 a≈+0.5, b≈+3), 하이라이트 소프트 롤오프(p99≈93~96), 암부 살짝 리프트, 채도 완화·소프트 리밋, CLAHE는 평탄한 영역을 건드리지 않게 마스크, 출력 해상도는 HTML의 width/height와 동일.
