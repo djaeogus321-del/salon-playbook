@@ -108,10 +108,16 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 
 /* ───────── 유틸리티 바 ───────── */
 .util{background:#0F0F0F;color:rgba(255,255,255,.66)}
-.util .wrap{display:flex;align-items:center;justify-content:space-between;height:38px;gap:20px}
+.util .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:38px;gap:20px}
 .util p,.util a{font-family:var(--display);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase}
 .util-links{display:flex;align-items:center;gap:26px}
 .util a:hover{color:#fff}
+.util-season{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:inline-flex;align-items:center;gap:12px;white-space:nowrap;
+  font-family:var(--display);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(255,255,255,.5);
+}
+.util-season::before,.util-season::after{content:"";width:20px;height:1px;background:currentColor;opacity:.45}
 
 /* ───────── 헤더 ───────── */
 .site-head{
@@ -178,6 +184,12 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 }
 .hero-in{position:relative;z-index:2;width:100%;text-align:center;padding:110px var(--pad) 96px;color:#fff}
 .hero .eyebrow{color:rgba(255,255,255,.82);letter-spacing:.5em;font-size:12px}
+.hero-season{
+  display:inline-flex;align-items:center;gap:14px;margin-bottom:22px;
+  font-family:var(--display);font-weight:400;font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(255,255,255,.74);
+}
+.hero-season::before,.hero-season::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
 .hero h1{
   margin:26px auto 0;max-width:16em;
   font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.4vw,60px);
@@ -387,6 +399,9 @@ select{cursor:pointer;padding-right:42px}
 /* 모바일 하단 바 */
 .mbar{display:none}
 
+/* ───────── 겨울 눈 효과 ───────── */
+.snow{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;user-select:none;-webkit-user-select:none}
+
 /* 등장 애니메이션 */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .reveal.is-in{opacity:1;transform:none}
@@ -399,6 +414,7 @@ select{cursor:pointer;padding-right:42px}
   .revs{gap:0 44px}
 }
 @media (max-width:1000px){
+  .util-season{display:none}
   .nav{display:none}
   .head-act .btn{display:none}
   .menu-btn{display:flex}
@@ -435,6 +451,8 @@ select{cursor:pointer;padding-right:42px}
   .hero-media::after{background:linear-gradient(180deg,rgba(11,10,9,.62) 0%,rgba(11,10,9,.48) 45%,rgba(11,10,9,.78) 100%)}
   .hero-in{padding:96px var(--pad) 96px;text-align:left}
   .hero h1{font-size:clamp(27px,7.6vw,34px);line-height:1.5;margin-top:20px}
+  .hero-season{font-size:9.5px;letter-spacing:.3em;gap:10px;margin-bottom:16px}
+  .hero-season::before,.hero-season::after{width:18px}
   .hero .eyebrow{font-size:9.5px;letter-spacing:.22em;white-space:nowrap}
   .hero .sub{font-size:14.5px;line-height:1.9}
   .hero-cta{justify-content:flex-start;margin-top:34px;gap:10px}
@@ -506,6 +524,7 @@ select{cursor:pointer;padding-right:42px}
 <div class="util">
   <div class="wrap">
     <p>Hair Design Laboratory</p>
+    <span class="util-season" aria-hidden="true">Winter · Holiday Season</span>
     <div class="util-links">
       <a href="tel:15779111">가맹·제휴 문의 1577-9111</a>
       <a href="https://venel.co.kr" target="_blank" rel="noopener">브넬 공식몰</a>
@@ -562,6 +581,7 @@ select{cursor:pointer;padding-right:42px}
       <img src="assets/store/hero-01.webp" alt="아이드블랑 살롱 내부 — 채광과 커튼, 시술 좌석" width="1900" height="1425" fetchpriority="high">
     </div>
     <div class="wrap hero-in">
+      <p class="hero-season">Winter · Holiday Season</p>
       <p class="eyebrow">IE DE BLANC · Hair&nbsp;Design&nbsp;Laboratory</p>
       <h1>
         <span>하얀 바탕 위에,</span>
@@ -904,6 +924,8 @@ select{cursor:pointer;padding-right:42px}
   <a class="primary" href="#store">매장 찾기</a>
 </div>
 
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
 <script>
 (function(){
   "use strict";
@@ -1055,6 +1077,142 @@ select{cursor:pointer;padding-right:42px}
       setMenu(false);
       t.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"start"});
     });
+  });
+})();
+</script>
+
+<script>
+/* 겨울 눈 효과 — 캔버스 파티클 (pointer-events:none, prefers-reduced-motion 존중) */
+(function(){
+  "use strict";
+  var canvas = document.getElementById("snow");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var W = 0, H = 0, DPR = 1, flakes = [], darkRects = [];
+  var raf = 0, lastT = 0, time = 0, frameN = 0, running = false, resizeTimer = 0;
+  var sprites = { light: null, dark: null };
+  var DARK_SECTIONS = ".hero,.band,.visit,.site-foot";
+
+  function makeSprite(rgb){
+    var s = document.createElement("canvas");
+    s.width = s.height = 64;
+    var c = s.getContext("2d");
+    var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(" + rgb + ",1)");
+    g.addColorStop(0.28, "rgba(" + rgb + ",.92)");
+    g.addColorStop(0.56, "rgba(" + rgb + ",.28)");
+    g.addColorStop(1, "rgba(" + rgb + ",0)");
+    c.fillStyle = g;
+    c.beginPath(); c.arc(32, 32, 32, 0, Math.PI * 2); c.fill();
+    return s;
+  }
+
+  function measureDark(){
+    darkRects = [];
+    var els = document.querySelectorAll(DARK_SECTIONS);
+    var sy = window.scrollY || window.pageYOffset || 0;
+    for (var i = 0; i < els.length; i++){
+      var r = els[i].getBoundingClientRect();
+      darkRects.push({ top: r.top + sy, bottom: r.bottom + sy });
+    }
+  }
+  function overDark(docY){
+    for (var i = 0; i < darkRects.length; i++){
+      if (docY >= darkRects[i].top && docY <= darkRects[i].bottom) return true;
+    }
+    return false;
+  }
+
+  function seed(){
+    var count = Math.max(22, Math.min(72, Math.round((W * H) / 19000)));
+    var scale = W < 768 ? 0.9 : 1;
+    flakes = [];
+    for (var i = 0; i < count; i++){
+      var d = Math.random();
+      var r = (0.9 + d * 2.3) * scale;
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * (H + 40) - 40,
+        r: r,
+        vy: 12 + d * 36,
+        wind: -3 - Math.random() * 5,
+        swayA: 6 + d * 22,
+        swayW: 0.35 + Math.random() * 0.75,
+        ph: Math.random() * Math.PI * 2,
+        a: 0.34 + d * 0.52
+      });
+    }
+  }
+
+  function resize(){
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+    measureDark();
+  }
+
+  function step(t){
+    if (!running) return;
+    if (!lastT) lastT = t;
+    var dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+    time += dt;
+    if (++frameN % 90 === 0) measureDark();
+
+    ctx.clearRect(0, 0, W, H);
+    var sy = window.scrollY || window.pageYOffset || 0;
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += f.wind * dt;
+      if (f.y > H + 14){ f.y = -14 - Math.random() * 30; f.x = Math.random() * (W + 60); }
+      if (f.x < -50) f.x = W + 40; else if (f.x > W + 50) f.x = -40;
+      var px = f.x + Math.sin(time * f.swayW + f.ph) * f.swayA;
+      var dark = overDark(f.y + sy);
+      var size = f.r * (dark ? 3.6 : 3.0) * (0.85 + 0.15 * Math.sin(time * 1.1 + f.ph * 2));
+      ctx.globalAlpha = dark ? f.a : f.a * 0.4;
+      ctx.drawImage(dark ? sprites.light : sprites.dark, px - size / 2, f.y - size / 2, size, size);
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(step);
+  }
+
+  function start(){
+    if (running || mq.matches) return;
+    running = true;
+    lastT = 0;
+    raf = requestAnimationFrame(step);
+  }
+  function stop(){
+    running = false;
+    cancelAnimationFrame(raf);
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  sprites.light = makeSprite("255,255,255");
+  sprites.dark = makeSprite("158,128,137");
+  resize();
+  start();
+
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      resize();
+      if (running) lastT = 0;
+    }, 150);
+  }, { passive:true });
+
+  if (mq.addEventListener) mq.addEventListener("change", function(){ mq.matches ? stop() : start(); });
+  else if (mq.addListener) mq.addListener(function(){ mq.matches ? stop() : start(); });
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ cancelAnimationFrame(raf); }
+    else if (running){ lastT = 0; raf = requestAnimationFrame(step); }
   });
 })();
 </script>
