@@ -724,8 +724,9 @@ select{cursor:pointer;padding-right:42px}
 /* ═══════════════════════════════════════════════════════════
    PREVIEW · 모션 테스트 오버레이
    원본 idblanc/ 의 스타일은 한 줄도 바꾸지 않고 이 블록에서만 덧입힌다.
-   ① 카운트업  ② 커튼 등장+미세 패럴랙스  ③ 제목 블러 페이드
-   ④ CTA 샤이머 + 후기 마퀴  ⑤ 스포트라이트·광택 카드
+   ① 카운트업  ③ 제목 블러 페이드  ④ CTA 샤이머 + 후기 마퀴  ⑤ 스포트라이트·광택
+   ⑥ 상단 스크롤 진행 선  ⑦ 룩북 라이트박스  ⑧ 반투명 블러 헤더
+   (② 사진 커튼 등장은 v2에서 제거 — 사진은 처음부터 그대로 보인다)
    ═══════════════════════════════════════════════════════════ */
 
 /* ── 미리보기 배지 ── */
@@ -754,22 +755,10 @@ select{cursor:pointer;padding-right:42px}
   letter-spacing:inherit;color:inherit;
 }
 
-/* ── ② 사진 커튼 등장 + 미세 스케일/패럴랙스 ── */
-.js .curtain{clip-path:inset(0 0 100% 0)}
-.js .curtain:not(.is-open){will-change:clip-path}
-.js .curtain.is-open{clip-path:inset(0 0 0 0)}
-.js .curtain{transition:clip-path 1.15s var(--ease)}
-.js .curtain img{scale:1.07;transition:scale 1.6s var(--ease),transform 1.5s var(--ease)}
-.js .curtain.is-open img{scale:1}
-/* 살롱 모자이크는 칸마다 조금씩 늦게 열린다 */
-.js .salon-mosaic .curtain.is-open{transition-delay:var(--cd,0ms)}
-.hero.is-boot .hero-set.is-active figure{animation:heroCurtain 1.3s var(--ease) both}
-.hero.is-boot .hero-set.is-active figure:nth-child(1){animation-delay:.14s}
-.hero.is-boot .hero-set.is-active figure:nth-child(2){animation-delay:.24s}
-.hero.is-boot .hero-set.is-active figure:nth-child(3){animation-delay:.34s}
-@keyframes heroCurtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-/* 패럴랙스: transform(스케일·호버)과 겹치지 않도록 개별 translate 속성만 움직인다 */
-.js .px-img{translate:0 var(--py,0px)}
+/* ── 사진은 처음부터 그대로 (커튼 제거) ── */
+/* 원본의 .js .reveal{opacity:0;transform:translateY(24px)} 를 SALON·COLLECTION 사진에만 되돌린다 */
+.js .salon-mosaic .sm-item.reveal,
+.js #lookGrid .look.reveal{opacity:1;transform:none;transition:none}
 
 /* ── ③ 제목 블러 페이드 ── */
 .js .blurtext .bt-l{display:block}
@@ -853,6 +842,99 @@ select{cursor:pointer;padding-right:42px}
 .svc-item.glare::after{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),
     rgba(200,150,162,.16),rgba(200,150,162,.05) 45%,rgba(200,150,162,0) 72%)}
 
+/* ═══ ⑥ 상단 스크롤 진행 선 (2px · 로즈 #BE8592) ═══ */
+.scroll-progress{
+  position:fixed;left:0;right:0;top:0;height:2px;z-index:96;
+  pointer-events:none;background:transparent;overflow:hidden;
+}
+.scroll-progress i{
+  display:block;height:100%;width:100%;background:var(--rose);
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform;
+  box-shadow:0 0 8px rgba(190,133,146,.5);
+}
+
+/* ═══ ⑧ 반투명 블러 헤더 (스크롤 24px 초과) ═══ */
+.js .site-head.is-frosted{
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(12px) saturate(1.08);
+  backdrop-filter:blur(12px) saturate(1.08);
+}
+
+/* ═══ ⑦ 룩북 라이트박스 ═══ */
+.look,.salon-mosaic .sm-item{cursor:zoom-in}
+.look:focus-visible,.salon-mosaic .sm-item:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+.lb{
+  position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;
+  padding:clamp(18px,4vw,58px);
+  background:rgba(10,9,8,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .34s var(--ease),visibility .34s;
+  touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+}
+.lb.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.lb-figure{
+  margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.6vw,18px);
+  max-width:min(94vw,1180px);max-height:100%;
+}
+.lb-img{
+  display:block;max-width:100%;max-height:min(74vh,760px);width:auto;height:auto;
+  object-fit:contain;background:#141312;
+  box-shadow:0 46px 90px -46px rgba(0,0,0,.95);
+  transform:scale(.965);opacity:.35;
+  transition:transform .46s var(--ease),opacity .46s var(--ease);
+  -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+}
+.lb.is-swiping .lb-img{transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.lb.is-open .lb-img{transform:none;opacity:1}
+.lb-cap{
+  display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;
+  color:#fff;text-align:center;
+}
+.lb-cap b{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.lb-cap span{font-family:var(--display);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.lb-cap em{font-style:normal;font-family:var(--display);font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.42)}
+
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .28s ease,border-color .28s ease,opacity .28s ease;
+}
+.lb-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.52)}
+.lb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lb-prev{left:clamp(6px,2.6vw,30px)}
+.lb-next{right:clamp(6px,2.6vw,30px)}
+.lb-close{
+  position:absolute;top:clamp(10px,2.4vw,24px);right:clamp(10px,2.4vw,24px);
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;line-height:1;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .28s ease,border-color .28s ease;
+}
+.lb-close:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.52)}
+.lb-swipe-hint{
+  position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));
+  text-align:center;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.38);
+  pointer-events:none;
+}
+body.lb-lock{overflow:hidden}
+
+@media (max-width:768px){
+  .lb{padding:56px 12px calc(26px + env(safe-area-inset-bottom))}
+  .lb-img{max-height:68vh}
+  .lb-btn{width:40px;height:40px;top:auto;bottom:calc(44px + env(safe-area-inset-bottom));transform:none}
+  .lb-btn svg{width:16px;height:16px}
+  .lb-prev{left:16vw}
+  .lb-next{right:16vw}
+  .lb-close{width:40px;height:40px;font-size:19px}
+  .lb-cap b{font-size:13px}
+  .lb-cap span{font-size:10px;letter-spacing:.24em}
+}
+
 /* ── 문의 폼 미리보기 안내 ── */
 .ct-preview-note{
   margin:0 0 -6px;padding:12px 14px;border:1px solid rgba(190,133,146,.42);background:#FBF5F6;
@@ -861,18 +943,18 @@ select{cursor:pointer;padding-right:42px}
 
 /* ── 움직임을 줄이는 설정 존중 ── */
 @media (prefers-reduced-motion:reduce){
-  .js .curtain,.js .curtain.is-open{clip-path:none}
-  .js .curtain img{scale:1}
-  .hero.is-boot .hero-set.is-active figure{animation:none;clip-path:none}
   .js .blurtext .bt-i{opacity:1;filter:none;transform:none}
   .btn--rose::after,.mbar a.primary::after{display:none}
   .v-track{animation:none}
   .v-marquee{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .js .px-img{translate:none}
+  .lb,.lb-img{transition:none}
+  .lb-img{transform:none;opacity:1}
 }
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
 
 <header class="site-head" id="head">
   <div class="wrap head-in">
@@ -924,7 +1006,7 @@ select{cursor:pointer;padding-right:42px}
 
   <!-- HERO SLIDER -->
   <!-- HERO · 2026 WINTER LOOKBOOK (3컷 윈터 룩북 통배너 · C안) -->
-  <section class="hero is-boot" id="hero" aria-label="아이드블랑 2026 윈터 룩북">
+  <section class="hero" id="hero" aria-label="아이드블랑 2026 윈터 룩북">
     <div class="hero-sets" id="heroSets">
       <div class="hero-set is-active">
         <figure><img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 — 크림 니트 모델" width="960" height="1219" fetchpriority="high"></figure>
@@ -1043,34 +1125,34 @@ select{cursor:pointer;padding-right:42px}
 
       <div class="salon-mosaic">
         <div class="sm-row sm-row--a">
-          <figure class="sm-item curtain">
+          <figure class="sm-item reveal">
             <img src="assets/store/salon-01.webp" alt="아이드블랑 신불당점 — 대리석 카운터" width="1200" height="1600" loading="lazy">
             <figcaption class="sm-cap"><b>신불당점</b><span>Counter</span></figcaption>
           </figure>
-          <figure class="sm-item curtain">
+          <figure class="sm-item reveal">
             <img src="assets/store/salon-02.webp" alt="아이드블랑 증산점 — 시술 홀 전경" width="1200" height="900" loading="lazy">
             <figcaption class="sm-cap"><b>증산점</b><span>Hall</span></figcaption>
           </figure>
-          <figure class="sm-item curtain">
+          <figure class="sm-item reveal">
             <img src="assets/store/salon-05.webp" alt="아이드블랑 신월성점 — 샹들리에와 거울" width="1200" height="1600" loading="lazy">
             <figcaption class="sm-cap"><b>신월성점</b><span>Detail</span></figcaption>
           </figure>
         </div>
         <div class="sm-row sm-row--b">
-          <figure class="sm-item curtain">
+          <figure class="sm-item reveal">
             <img src="assets/store/salon-03.webp" alt="아이드블랑 대구 동성로점 — 시술 좌석" width="1200" height="1200" loading="lazy">
             <figcaption class="sm-cap"><b>대구 동성로점</b><span>Station</span></figcaption>
           </figure>
-          <figure class="sm-item curtain">
+          <figure class="sm-item reveal">
             <img src="assets/store/salon-04.webp" alt="아이드블랑 울산 송정점 — 라운지와 창가" width="1200" height="900" loading="lazy">
             <figcaption class="sm-cap"><b>울산 송정점</b><span>Lounge</span></figcaption>
           </figure>
-          <figure class="sm-item curtain">
+          <figure class="sm-item reveal">
             <img src="assets/store/salon-06.webp" alt="아이드블랑 하단점 — 샴푸 스테이션" width="1200" height="900" loading="lazy">
             <figcaption class="sm-cap"><b>하단점</b><span>Shampoo</span></figcaption>
           </figure>
         </div>
-        <figure class="sm-item sm-wide curtain">
+        <figure class="sm-item sm-wide reveal">
           <img class="img-facade" src="assets/store/facade-night.webp" alt="아이드블랑 도담점 — 야간 외관" width="1400" height="1050" loading="lazy">
           <figcaption class="sm-cap"><b>도담점</b><span>Facade</span></figcaption>
         </figure>
@@ -1096,15 +1178,15 @@ select{cursor:pointer;padding-right:42px}
       </div>
 
       <div class="look-grid" id="lookGrid">
-        <figure class="look curtain" data-cat="wave"><img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 — 크림 니트 모델" width="960" height="1219" loading="lazy"><figcaption class="look-cap"><b>Layered C-Curl</b><span>Wave</span></figcaption></figure>
-        <figure class="look curtain" data-cat="color wave"><img src="assets/collection/look-02.webp" alt="브라운 웨이브 뒷모습 모델" width="960" height="1131" loading="lazy"><figcaption class="look-cap"><b>Milk Brown Wave</b><span>Color</span></figcaption></figure>
-        <figure class="look curtain" data-cat="cut"><img src="assets/collection/look-03.webp" alt="롱 레이어드 스트레이트 — 화이트 탑 모델" width="960" height="1192" loading="lazy"><figcaption class="look-cap"><b>Long Layer Straight</b><span>Cut</span></figcaption></figure>
-        <figure class="look curtain" data-cat="cut"><img src="assets/collection/look-04.webp" alt="중단발 레이어드 — 화이트 가디건 모델" width="960" height="1257" loading="lazy"><figcaption class="look-cap"><b>Medium Layer</b><span>Cut</span></figcaption></figure>
-        <figure class="look curtain" data-cat="color wave"><img src="assets/collection/look-05.webp" alt="롱 웨이브 — 크림 니트 모델" width="960" height="1262" loading="lazy"><figcaption class="look-cap"><b>Winter Long Wave</b><span>Wave</span></figcaption></figure>
-        <figure class="look curtain" data-cat="wave"><img src="assets/collection/look-06.webp" alt="롱 히피펌 — 라벤더 니트 모델" width="960" height="1218" loading="lazy"><figcaption class="look-cap"><b>Hippie Perm</b><span>Wave</span></figcaption></figure>
-        <figure class="look curtain" data-cat="wave"><img src="assets/collection/look-07.webp" alt="미디엄 웨이브 펌 — 블랙 슬리브리스 모델" width="960" height="1219" loading="lazy"><figcaption class="look-cap"><b>Medium Wave Perm</b><span>Wave</span></figcaption></figure>
-        <figure class="look curtain" data-cat="cut"><img src="assets/collection/look-08.webp" alt="단발 태슬 보브 — 화이트 탑 모델" width="960" height="1245" loading="lazy"><figcaption class="look-cap"><b>Tassel Bob</b><span>Cut</span></figcaption></figure>
-        <figure class="look curtain" data-cat="cut"><img src="assets/collection/look-09.webp" alt="롱 레이어드 — 블랙 립 탑 모델" width="960" height="1252" loading="lazy"><figcaption class="look-cap"><b>Soft Long Layer</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="wave"><img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 — 크림 니트 모델" width="960" height="1219" loading="lazy"><figcaption class="look-cap"><b>Layered C-Curl</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="color wave"><img src="assets/collection/look-02.webp" alt="브라운 웨이브 뒷모습 모델" width="960" height="1131" loading="lazy"><figcaption class="look-cap"><b>Milk Brown Wave</b><span>Color</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-03.webp" alt="롱 레이어드 스트레이트 — 화이트 탑 모델" width="960" height="1192" loading="lazy"><figcaption class="look-cap"><b>Long Layer Straight</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-04.webp" alt="중단발 레이어드 — 화이트 가디건 모델" width="960" height="1257" loading="lazy"><figcaption class="look-cap"><b>Medium Layer</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="color wave"><img src="assets/collection/look-05.webp" alt="롱 웨이브 — 크림 니트 모델" width="960" height="1262" loading="lazy"><figcaption class="look-cap"><b>Winter Long Wave</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="wave"><img src="assets/collection/look-06.webp" alt="롱 히피펌 — 라벤더 니트 모델" width="960" height="1218" loading="lazy"><figcaption class="look-cap"><b>Hippie Perm</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="wave"><img src="assets/collection/look-07.webp" alt="미디엄 웨이브 펌 — 블랙 슬리브리스 모델" width="960" height="1219" loading="lazy"><figcaption class="look-cap"><b>Medium Wave Perm</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-08.webp" alt="단발 태슬 보브 — 화이트 탑 모델" width="960" height="1245" loading="lazy"><figcaption class="look-cap"><b>Tassel Bob</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-09.webp" alt="롱 레이어드 — 블랙 립 탑 모델" width="960" height="1252" loading="lazy"><figcaption class="look-cap"><b>Soft Long Layer</b><span>Cut</span></figcaption></figure>
       </div>
       <p class="quiet coll-note">2026 윈터 컬렉션 · 아이드블랑 모델컷</p>
     </div>
@@ -2352,6 +2434,23 @@ select{cursor:pointer;padding-right:42px}
 
 <div class="preview-badge" aria-hidden="true"><span class="pv-dot"></span>Preview · 모션 테스트</div>
 
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="룩북 사진 크게 보기" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="이전 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="다음 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img class="lb-img" id="lbImg" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    <figcaption class="lb-cap">
+      <b id="lbTitle"></b><span id="lbKind"></span><em id="lbIdx"></em>
+    </figcaption>
+  </figure>
+  <p class="lb-swipe-hint" id="lbHint">좌우로 밀거나 화면을 눌러 닫기</p>
+</div>
+
 <script>
 /* ═══════════════════════════════════════════════════════════
    PREVIEW · 모션 테스트 스크립트
@@ -2423,10 +2522,6 @@ select{cursor:pointer;padding-right:42px}
     }
   }
 
-  /* ── ②-a 히어로 커튼은 첫 진입 한 번만 (슬라이드 전환은 기존 크로스페이드만) ── */
-  var heroBoot = document.getElementById("hero");
-  if (heroBoot) setTimeout(function(){ heroBoot.classList.remove("is-boot"); }, 2900);
-
   /* ── ③ 섹션 제목 블러 페이드 (한 줄씩) ── */
   var headSel = [
     "#about .kicker", "#about .h-kr",
@@ -2457,72 +2552,48 @@ select{cursor:pointer;padding-right:42px}
     } else { btEls.forEach(function(el){ el.classList.add("is-in"); }); }
   }
 
-  /* ── ② 커튼 등장 (SALON · COLLECTION) ──
-     clip-path 로 가려진 요소는 IntersectionObserver 가 교차 0으로 보고하므로
-     (Chromium 은 대상 자신의 clip 까지 반영한다) 스크롤 프레임에서 위치로 판정한다. */
-  var curtains = Array.prototype.slice.call(document.querySelectorAll(".curtain"));
-  var rowIdx = {};
-  curtains.forEach(function(el){
-    var row = el.closest(".sm-row");
-    if (row){
-      var k = Array.prototype.indexOf.call(document.querySelectorAll(".sm-row"), row);
-      rowIdx[k] = (rowIdx[k] || 0) + 1;
-      el.style.setProperty("--cd", (rowIdx[k] - 1) * 90 + "ms");
-    }
-  });
-  var closedCurtains = [];
-  if (calm()){
-    curtains.forEach(function(el){ el.classList.add("is-open"); });
-  } else {
-    closedCurtains = curtains.slice();
+  /* ── ⑥ 상단 스크롤 진행 선 ── */
+  var progFill = document.querySelector("#scrollProgress i");
+  var progTarget = 0, progCur = 0, progRaf = 0;
+  function readProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    progTarget = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / max)) : 0;
   }
-  function checkCurtains(){
-    if (!closedCurtains.length) return;
-    var vh = window.innerHeight || 800;
-    for (var i = closedCurtains.length - 1; i >= 0; i--){
-      var el = closedCurtains[i];
-      if (el.offsetParent === null) continue;            /* 필터로 숨겨진 카드는 건너뜀 */
-      var r = el.getBoundingClientRect();
-      /* 위로 지나간 사진도 반드시 열린 상태로 남긴다(빠르게 스크롤해도 빈 칸이 남지 않도록) */
-      if (r.top < vh * 0.92){
-        el.classList.add("is-open");
-        closedCurtains.splice(i, 1);
-      }
+  function paintProgress(){
+    progRaf = 0;
+    if (!progFill) return;
+    if (calm()){ progCur = progTarget; }
+    else {
+      var d = progTarget - progCur;
+      if (Math.abs(d) < 0.0008) progCur = progTarget;
+      else progCur += d * 0.24;                 /* 목표를 향해 부드럽게 차오름 */
     }
+    progFill.style.transform = "scaleX(" + progCur.toFixed(4) + ")";
+    if (progCur !== progTarget) progRaf = requestAnimationFrame(paintProgress);
+  }
+  function queueProgress(){
+    readProgress();
+    if (!progRaf) progRaf = requestAnimationFrame(paintProgress);
   }
 
-  /* ── 미세 패럴랙스 ── */
-  var pxEls = Array.prototype.slice.call(document.querySelectorAll(
-    "#hero img, .salon-mosaic img, #lookGrid img, .svc-frame img"
-  ));
-  pxEls.forEach(function(img){ img.classList.add("px-img"); });
-  function paintPx(){
-    if (calm()) return;
-    var vh = window.innerHeight || 800;
-    for (var i = 0; i < pxEls.length; i++){
-      var img = pxEls[i];
-      if (img.offsetParent === null) continue;
-      var box = img.parentNode.getBoundingClientRect();
-      if (box.bottom < -60 || box.top > vh + 60) continue;
-      var p = (box.top + box.height / 2 - vh / 2) / vh;   /* -1 … 1 */
-      var y = Math.max(-1, Math.min(1, p)) * -16;          /* 최대 ±16px */
-      img.style.setProperty("--py", y.toFixed(2) + "px");
-    }
+  /* ── ⑧ 반투명 블러 헤더 ── */
+  var headEl = document.getElementById("head");
+  function frostHead(){
+    if (headEl) headEl.classList.toggle("is-frosted", (window.scrollY || window.pageYOffset || 0) > 24);
   }
 
-  var frameRaf = 0;
-  function frame(){
-    frameRaf = 0;
-    checkCurtains();
-    paintPx();
+  var scrollRaf = 0;
+  function onScrollFrame(){
+    scrollRaf = 0;
+    queueProgress();
+    frostHead();
   }
-  function queueFrame(){ if (!frameRaf) frameRaf = requestAnimationFrame(frame); }
-  window.__queueFrame = queueFrame;
-  window.addEventListener("scroll", queueFrame, {passive:true});
-  window.addEventListener("resize", queueFrame, {passive:true});
-  window.addEventListener("load", queueFrame);
-  document.addEventListener("click", function(){ setTimeout(queueFrame, 40); });
-  queueFrame();
+  function queueScroll(){ if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame); }
+  window.addEventListener("scroll", queueScroll, {passive:true});
+  window.addEventListener("resize", queueScroll, {passive:true});
+  window.addEventListener("load", queueScroll);
+  queueScroll();
 
   /* ── ④-b 후기 마퀴: 이음매 없는 순환 + 일시정지 ── */
   var marquee = document.getElementById("vMarquee");
@@ -2598,6 +2669,165 @@ select{cursor:pointer;padding-right:42px}
   document.addEventListener("pointerup", function(){
     setTimeout(function(){ if (glowEl) glowEl.classList.remove("is-lit"); }, 700);
   }, {passive:true});
+
+  /* ═══ ⑦ 헤어 룩북 라이트박스 ═══ */
+  var lb = document.getElementById("lightbox");
+  if (lb){
+    var lbImg = document.getElementById("lbImg");
+    var lbTitle = document.getElementById("lbTitle");
+    var lbKind = document.getElementById("lbKind");
+    var lbIdx = document.getElementById("lbIdx");
+    var lbClose = document.getElementById("lbClose");
+    var lbPrev = document.getElementById("lbPrev");
+    var lbNext = document.getElementById("lbNext");
+    var lbHint = document.getElementById("lbHint");
+    var list = [], gi = 0, opener = null, lastFocus = null, lockedPad = "";
+
+    function groupOf(el){
+      if (el.closest("#lookGrid")) return {root: document.getElementById("lookGrid"), sel: ".look"};
+      if (el.closest(".salon-mosaic")) return {root: el.closest(".salon-mosaic"), sel: ".sm-item"};
+      return null;
+    }
+    function buildList(el){
+      var g = groupOf(el);
+      if (!g) return [];
+      return Array.prototype.filter.call(g.root.querySelectorAll(g.sel), function(x){
+        return !x.classList.contains("is-hidden") && x.offsetParent !== null && x.querySelector("img");
+      });
+    }
+    function capOf(fig){
+      var b = fig.querySelector(".look-cap b") || fig.querySelector(".sm-cap b");
+      var s = fig.querySelector(".look-cap span") || fig.querySelector(".sm-cap span");
+      return {t: b ? b.textContent.trim() : "", s: s ? s.textContent.trim() : ""};
+    }
+    function show(i){
+      if (!list.length) return;
+      gi = (i % list.length + list.length) % list.length;
+      var fig = list[gi];
+      var img = fig.querySelector("img");
+      if (!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbImg.width = img.naturalWidth || img.getAttribute("width") || 960;
+      lbImg.height = img.naturalHeight || img.getAttribute("height") || 1200;
+      var c = capOf(fig);
+      lbTitle.textContent = c.t;
+      lbKind.textContent = c.s;
+      lbIdx.textContent = (gi + 1) + " / " + list.length;
+      var single = list.length < 2;
+      lbPrev.style.display = single ? "none" : "";
+      lbNext.style.display = single ? "none" : "";
+      lbHint.style.display = single ? "none" : "";
+      [-1, 1].forEach(function(k){
+        var n = list[(gi + k + list.length) % list.length].querySelector("img");
+        if (n){ var pre = new Image(); pre.src = n.currentSrc || n.src; }
+      });
+    }
+    function openLb(el){
+      var l = buildList(el);
+      var i = l.indexOf(el);
+      if (i < 0) return;
+      list = l;
+      lastFocus = document.activeElement;
+      opener = el;
+      var sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0){ lockedPad = document.body.style.paddingRight; document.body.style.paddingRight = sbw + "px"; }
+      document.body.classList.add("lb-lock");
+      lb.classList.add("is-open");
+      lb.setAttribute("aria-hidden", "false");
+      show(i);
+      try { lbClose.focus({preventScroll:true}); } catch (err) { lbClose.focus(); }
+    }
+    function closeLb(){
+      if (!lb.classList.contains("is-open")) return;
+      lb.classList.remove("is-open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lb-lock");
+      document.body.style.paddingRight = lockedPad;
+      lockedPad = "";
+      var back = opener || lastFocus;
+      if (back && back.focus) { try { back.focus({preventScroll:true}); } catch (err) { back.focus(); } }
+      opener = null;
+    }
+    function step(d){
+      if (!list.length) return;
+      /* 필터로 사진이 바뀌었을 수 있으니 현재 보이는 목록을 다시 만든다 */
+      var fresh = buildList(list[gi]);
+      if (fresh.length){
+        var at = fresh.indexOf(list[gi]);
+        if (at > -1){ list = fresh; gi = at; }
+      }
+      show(gi + d);
+    }
+
+    /* 사진에 '크게 보기' 성격 부여 */
+    Array.prototype.forEach.call(document.querySelectorAll("#lookGrid .look, .salon-mosaic .sm-item"), function(fig){
+      var img = fig.querySelector("img");
+      if (!img) return;
+      fig.setAttribute("role", "button");
+      fig.setAttribute("tabindex", "0");
+      var c = capOf(fig);
+      fig.setAttribute("aria-label", (c.t || img.alt || "사진") + " 크게 보기");
+      fig.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+          e.preventDefault();
+          openLb(fig);
+        }
+      });
+    });
+
+    document.addEventListener("click", function(e){
+      var fig = e.target && e.target.closest ? e.target.closest("#lookGrid .look, .salon-mosaic .sm-item") : null;
+      if (fig){ openLb(fig); return; }
+      if (e.target === lb) closeLb();
+    }, true);
+
+    if (lbClose) lbClose.addEventListener("click", function(e){ e.stopPropagation(); closeLb(); });
+    if (lbPrev) lbPrev.addEventListener("click", function(e){ e.stopPropagation(); step(-1); });
+    if (lbNext) lbNext.addEventListener("click", function(e){ e.stopPropagation(); step(1); });
+
+    /* 터치·마우스 스와이프 */
+    var sx = 0, sy = 0, swiping = false, moved = false;
+    function onDown(e){
+      if (e.target.closest(".lb-btn, .lb-close")) return;
+      swiping = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+    }
+    function onMove(e){
+      if (!swiping) return;
+      if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) moved = true;
+      if (moved) lb.classList.add("is-swiping");
+    }
+    function onUp(e){
+      lb.classList.remove("is-swiping");
+      if (!swiping) return;
+      swiping = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1){
+        if (dx < 0) step(1); else step(-1);
+        return;
+      }
+      /* 사진 밖(어두운 배경)에서 탭하면 닫기 */
+      if (!moved && e.target === lb) closeLb();
+    }
+    lb.addEventListener("pointerdown", onDown);
+    lb.addEventListener("pointermove", onMove, {passive:true});
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", function(){ swiping = false; lb.classList.remove("is-swiping"); });
+    lb.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    lbImg.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+    document.addEventListener("keydown", function(e){
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape"){ e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowRight"){ e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
+    });
+
+    /* 컬렉션 필터를 바꾸면 라이트박스 목록도 따라간다 */
+    var tabsEl = document.getElementById("collTabs");
+    if (tabsEl) tabsEl.addEventListener("click", function(){ setTimeout(function(){ if (list.length && gi > -1) show(gi); }, 30); });
+  }
 })();
 </script>
 </body>
