@@ -1545,6 +1545,14 @@ select{cursor:pointer;padding-right:42px}
       if (total) total.textContent = stores.length;
       fillGugun();
       apply();
+      /* 매장 목록이 채워지며 페이지가 길어지므로, #contact 같은 아래쪽 앵커로 열었을 때 위치를 다시 맞춘다 */
+      if (location.hash.length > 1){
+        var anchor = document.getElementById(location.hash.slice(1));
+        if (anchor){
+          try { anchor.scrollIntoView({behavior:"instant", block:"start"}); }
+          catch (err) { anchor.scrollIntoView(true); }
+        }
+      }
     }).catch(function(){
       listEl.innerHTML = '<p class="empty">매장 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>';
       if (countEl) countEl.textContent = "";
