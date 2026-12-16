@@ -123,7 +123,6 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:32px;height:84px}
 .brandlink{display:flex;align-items:center;gap:14px}
 .brandlink img{width:auto;height:34px}
-.brandlink .mark{height:26px;width:auto;opacity:.9}
 .nav{display:flex;align-items:center;gap:38px}
 .nav a{
   position:relative;font-size:13px;font-weight:500;letter-spacing:.11em;color:var(--ink-soft);
@@ -169,13 +168,13 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 .hero{position:relative;min-height:clamp(560px,88vh,880px);display:flex;align-items:center;overflow:hidden;background:#1A1817}
 .hero-media{position:absolute;inset:0}
 .hero-media img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 58%;
-  transform:scale(1.06);animation:heroIn 2.4s var(--ease) forwards;
+  width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+  transform:scale(1.14);animation:heroIn 2.6s var(--ease) forwards;
 }
-@keyframes heroIn{to{transform:scale(1)}}
+@keyframes heroIn{to{transform:scale(1.04)}}
 .hero-media::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,9,8,.46) 0%,rgba(10,9,8,.22) 38%,rgba(10,9,8,.62) 100%);
+  background:linear-gradient(180deg,rgba(11,10,9,.6) 0%,rgba(11,10,9,.36) 42%,rgba(11,10,9,.74) 100%);
 }
 .hero-in{position:relative;z-index:2;width:100%;text-align:center;padding:110px 0 96px;color:#fff}
 .hero .eyebrow{color:rgba(255,255,255,.82);letter-spacing:.5em;font-size:12px}
@@ -512,7 +511,6 @@ select{cursor:pointer;padding-right:42px}
 <header class="site-head" id="head">
   <div class="wrap head-in">
     <a class="brandlink" href="#top" aria-label="아이드블랑 홈">
-      <img class="mark" src="assets/logo/emblem.png" alt="" width="935" height="783" aria-hidden="true">
       <img src="assets/logo/wordmark.png" alt="IE DE BLANC" width="1386" height="306">
     </a>
     <nav class="nav" aria-label="주요 메뉴">
