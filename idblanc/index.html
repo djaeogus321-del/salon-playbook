@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="아이드블랑 IE DE BLANC — 헤어디자인 라보라토리">
 <meta property="og:description" content="인턴 없는 1:1 책임시술. 기장과 숱으로 가격이 달라지지 않습니다. 전국 49개 가맹점.">
-<meta property="og:image" content="https://djaeogus321-del.github.io/salon-playbook/idblanc/assets/hero.jpg">
+<meta property="og:image" content="https://djaeogus321-del.github.io/salon-playbook/idblanc/assets/facade.jpg">
 <meta property="og:url" content="https://djaeogus321-del.github.io/salon-playbook/idblanc/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFAF7'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%231A1718' text-anchor='middle' letter-spacing='-1'%3EIE%3C/text%3E%3C/svg%3E">
@@ -182,9 +182,9 @@ body.menu-open .menu{opacity:1; visibility:visible}
 .band{
   margin:clamp(20px,3.4vh,38px) 0 0; width:100%;
   border-radius:clamp(14px,1.8vw,24px); overflow:hidden; box-shadow:var(--shadow);
-  aspect-ratio:16/6; max-height:33vh; background:#F3E7E7;
+  aspect-ratio:16/6; max-height:33vh; background:#EAE3DE;
 }
-.band img{width:100%; height:100%; object-fit:cover; object-position:center 46%}
+.band img{width:100%; height:100%; object-fit:cover; object-position:center 54%}
 .stats{display:flex; justify-content:center; gap:clamp(20px,4.4vw,64px); margin-top:clamp(16px,2.8vh,30px)}
 .stats div{display:flex; flex-direction:column; gap:3px}
 .stats b{font-family:var(--serif); font-weight:400; font-size:clamp(18px,1.9vw,24px); letter-spacing:.02em; color:var(--ink)}
@@ -211,9 +211,29 @@ body.menu-open .menu{opacity:1; visibility:visible}
   display:inline-flex; align-items:baseline; gap:8px;
 }
 .principles span i{font-family:var(--mono); font-style:normal; color:var(--gold); font-size:8.5px; letter-spacing:.16em}
+.eyebrow .room{
+  font-family:var(--sans); font-size:11px; letter-spacing:-.005em; color:var(--dim-2);
+  padding-left:12px; margin-left:2px; border-left:1px solid var(--line-2); text-transform:none;
+}
+
+/* room shots */
+.shot{
+  margin:0; position:relative; width:100%; aspect-ratio:3/4; max-height:64vh;
+  border-radius:clamp(14px,1.8vw,22px); overflow:hidden;
+  box-shadow:var(--shadow); background:#EDE6E1;
+}
+.shot img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  opacity:0; transform:scale(1.025); transition:opacity 1s var(--ease), transform 1.9s var(--ease);
+}
+.shot img.on{opacity:1; transform:scale(1)}
+.shot.wide{aspect-ratio:4/3; max-height:54vh}
+.shot.wide img{object-position:center 50%}
+.shot-cap{margin:12px 0 0; font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim-2)}
 
 /* care */
 .tabs{display:flex; justify-content:center; gap:clamp(10px,3vw,40px); margin:clamp(16px,2.8vh,30px) 0 0; width:100%}
+.split .tabs{justify-content:flex-start; gap:clamp(12px,2.2vw,26px); width:auto; flex-wrap:wrap; margin-top:clamp(18px,3vh,30px)}
 .tab{
   position:relative; padding:6px 0 12px; color:var(--dim-2);
   display:flex; flex-direction:column; gap:4px; align-items:center;
@@ -228,14 +248,7 @@ body.menu-open .menu{opacity:1; visibility:visible}
 .tab:hover{color:var(--ink)}
 .tab.on{color:var(--ink)}
 .tab.on::after{transform:translateX(-50%) scaleX(1)}
-.care-band{
-  position:relative; margin:clamp(14px,2.6vh,28px) 0 0; width:100%;
-  aspect-ratio:16/6.4; max-height:32vh; border-radius:clamp(14px,1.8vw,22px); overflow:hidden;
-  box-shadow:var(--shadow); background:#F3E7E7;
-}
-.care-band img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.04); transition:opacity 1s var(--ease), transform 1.8s var(--ease)}
-.care-band img.on{opacity:1; transform:scale(1)}
-.care-cap{margin:clamp(12px,2vh,20px) 0 0; color:var(--dim); font-size:clamp(13px,1.2vw,15px); letter-spacing:-.005em}
+.care-cap{margin:clamp(16px,2.6vh,26px) 0 0; color:var(--dim); font-size:clamp(13px,1.2vw,15px); letter-spacing:-.005em; max-width:30em; text-align:left}
 
 /* numbers */
 .nums{display:flex; justify-content:center; align-items:flex-start; gap:clamp(22px,6vw,88px); margin:clamp(22px,4.4vh,48px) 0 0; flex-wrap:wrap}
@@ -406,7 +419,9 @@ body.loaded .hero .stats{opacity:1; transform:none; transition-delay:.58s}
   .hero .display{font-size:clamp(30px,8.4vw,44px)}
   .band{aspect-ratio:16/9; max-height:30vh}
   .stats{gap:22px}
-  .care-band{aspect-ratio:16/10; max-height:28vh}
+  .shot{max-height:44vh}
+  .shot.wide{max-height:38vh}
+  .shot-cap{text-align:center}
   .tabs{display:grid; grid-template-columns:repeat(2,1fr); gap:0 clamp(14px,5vw,24px); max-width:100%; margin-top:clamp(14px,2.2vh,22px)}
   .tab{flex-direction:row; align-items:baseline; gap:7px; padding:clamp(7px,1.2vh,10px) 0; border-bottom:1px solid var(--line)}
   .tab::after{display:none}
@@ -460,10 +475,10 @@ noscript{display:block}
     <strong>IE DE BLANC</strong><span>Hair Design Lab.</span>
   </a>
   <nav class="nav-links" aria-label="주요 메뉴">
-    <a href="#brand" data-go="1">브랜드</a>
-    <a href="#care" data-go="2">케어</a>
-    <a href="#network" data-go="3">네트워크</a>
-    <a href="#lab" data-go="4">제품</a>
+    <a href="#brand" data-go="1">리셉션</a>
+    <a href="#care" data-go="2">시술</a>
+    <a href="#lab" data-go="3">제품</a>
+    <a href="#network" data-go="4">네트워크</a>
     <a href="#franchise" data-go="5">창업</a>
   </nav>
   <a class="nav-cta" href="tel:15779111"><i aria-hidden="true"></i>가맹 상담 <b>1577-9111</b></a>
@@ -472,10 +487,10 @@ noscript{display:block}
 
 <div class="menu" id="menu" aria-hidden="true">
   <ol>
-    <li><button type="button" data-go="1"><em>01</em><b>브랜드</b></button></li>
-    <li><button type="button" data-go="2"><em>02</em><b>케어</b></button></li>
-    <li><button type="button" data-go="3"><em>03</em><b>네트워크</b></button></li>
-    <li><button type="button" data-go="4"><em>04</em><b>제품</b></button></li>
+    <li><button type="button" data-go="1"><em>01</em><b>리셉션</b></button></li>
+    <li><button type="button" data-go="2"><em>02</em><b>시술존</b></button></li>
+    <li><button type="button" data-go="3"><em>03</em><b>제품 랩</b></button></li>
+    <li><button type="button" data-go="4"><em>04</em><b>네트워크</b></button></li>
     <li><button type="button" data-go="5"><em>05</em><b>창업</b></button></li>
     <li><button type="button" data-go="6"><em>06</em><b>상담</b></button></li>
   </ol>
@@ -485,13 +500,13 @@ noscript{display:block}
 <div class="track" id="track">
 <div class="stage" id="stage">
 
-  <!-- 00 HERO -->
-  <section class="scene hero" id="top" data-scene="0" aria-label="아이드블랑 소개">
+  <!-- 00 매장 앞 · 파사드 -->
+  <section class="scene hero" id="top" data-scene="0" aria-label="매장 앞 — 아이드블랑 소개">
     <div class="scene-in">
-      <p class="eyebrow"><b>IE DE BLANC</b>헤어디자인 라보라토리 · Since 2011</p>
+      <p class="eyebrow"><b>00</b><i>Facade</i><span class="room">매장 앞 · 파사드</span></p>
       <h1 class="display">인턴 없는<br><em>1:1 책임시술.</em></h1>
       <p class="lead">기장과 숱으로 가격이 달라지지 않습니다.</p>
-      <figure class="band"><img src="assets/hero.jpg" alt="아이드블랑 살롱 내부" fetchpriority="high"></figure>
+      <figure class="band"><img src="assets/facade.jpg" alt="아이드블랑 매장 외관, 열린 유리문 너머로 시술대가 보인다" fetchpriority="high"></figure>
       <div class="stats">
         <div><b>49</b><span>Salons</span></div>
         <div><b>2011</b><span>Founded</span></div>
@@ -500,63 +515,51 @@ noscript{display:block}
     </div>
   </section>
 
-  <!-- 01 BRAND -->
-  <section class="scene" id="brand" data-scene="1" aria-label="브랜드 원칙">
+  <!-- 01 리셉션 -->
+  <section class="scene" id="brand" data-scene="1" aria-label="리셉션 — 브랜드 원칙">
     <div class="scene-in split">
       <div class="copy">
-        <p class="eyebrow"><b>01</b><i>The Principle</i></p>
+        <p class="eyebrow"><b>01</b><i>Reception</i><span class="room">리셉션 · 상담 라운지</span></p>
         <h2 class="display">머리는 자라고,<br><em>디자인은 남습니다.</em></h2>
-        <p class="lead">미용실을 많이 여는 회사가 아니라, 같은 기준으로 시술하는 회사를 만들려고 합니다. 본사가 교육과 제품, 가격의 기준을 직접 관리합니다.</p>
+        <p class="lead">문을 열고 들어서면 상담이 먼저입니다. 미용실을 많이 여는 회사가 아니라, 같은 기준으로 시술하는 회사를 만들려고 합니다. 본사가 교육과 제품, 가격의 기준을 직접 관리합니다.</p>
         <div class="principles">
           <span><i>01</i>1:1 책임시술</span>
           <span><i>02</i>기장·숱 추가금 없음</span>
           <span><i>03</i>살롱 전용 제품</span>
         </div>
       </div>
-      <figure class="portrait"><img src="assets/hair.jpg" alt="모발 결" loading="lazy"></figure>
+      <figure class="shot wide"><img class="on" src="assets/reception.jpg" alt="리셉션 데스크와 기다리는 자리" loading="lazy"></figure>
     </div>
   </section>
 
-  <!-- 02 CARE -->
-  <section class="scene" id="care" data-scene="2" aria-label="시술 케어">
-    <div class="scene-in">
-      <p class="eyebrow"><b>02</b><i>Care &amp; Style</i></p>
-      <h2 class="display">네 가지 시술, <em>하나의 기준</em>.</h2>
-      <div class="tabs" role="tablist" aria-label="시술 종류">
-        <button class="tab on" type="button" role="tab" aria-selected="true" data-care="0"><em>01</em><b>커트</b></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-care="1"><em>02</em><b>컬러</b></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-care="2"><em>03</em><b>클리닉</b></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-care="3"><em>04</em><b>스타일링</b></button>
-      </div>
-      <div class="care-band">
-        <img class="on" src="assets/tool.jpg" alt="커트 도구" loading="lazy">
-        <img src="assets/color.jpg" alt="컬러 스와치" loading="lazy">
-        <img src="assets/hair.jpg" alt="모발 결" loading="lazy">
-        <img src="assets/salon.jpg" alt="살롱 내부" loading="lazy">
-      </div>
-      <p class="care-cap" id="careCap">얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다.</p>
-    </div>
-  </section>
-
-  <!-- 03 NETWORK / NUMBERS -->
-  <section class="scene" id="network" data-scene="3" aria-label="네트워크 규모">
-    <div class="scene-in">
-      <p class="eyebrow"><b>03</b><i>The Network</i></p>
-      <h2 class="display">전국 <span class="hl">49</span>개 살롱이<br>같은 기준으로.</h2>
-      <div class="nums">
-        <div class="stat"><b><span data-count="49">0</span></b><u>Salons</u><p>가맹점 · 2025년 말</p></div>
-        <div class="stat"><b><span data-count="250">0</span><em>+</em></b><u>Network</u><p>본사 제품이 들어간 살롱</p></div>
-        <div class="stat"><b><span data-count="45">0</span></b><u>Days</u><p>상담부터 개점까지</p></div>
-      </div>
-      <button class="link-btn" type="button" data-open="regions"><span>지역별</span>가맹점 보기</button>
-    </div>
-  </section>
-
-  <!-- 04 LAB / PRODUCTS -->
-  <section class="scene" id="lab" data-scene="4" aria-label="본사 제품 라인">
+  <!-- 02 시술존 · 경대 -->
+  <section class="scene" id="care" data-scene="2" aria-label="시술존 — 시술과 스타일">
     <div class="scene-in split">
       <div class="copy">
-        <p class="eyebrow"><b>04</b><i>The Lab</i></p>
+        <p class="eyebrow"><b>02</b><i>Styling Station</i><span class="room">시술존 · 경대</span></p>
+        <h2 class="display">네 가지 시술,<br><em>하나의 기준</em>.</h2>
+        <div class="tabs" role="tablist" aria-label="시술 종류">
+          <button class="tab on" type="button" role="tab" aria-selected="true" data-care="0"><em>01</em><b>커트</b></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-care="1"><em>02</em><b>컬러</b></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-care="2"><em>03</em><b>클리닉</b></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-care="3"><em>04</em><b>스타일링</b></button>
+        </div>
+        <p class="care-cap" id="careCap">얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다.</p>
+      </div>
+      <figure class="shot result">
+        <img class="on" src="assets/result-cut.jpg" alt="아이드블랑 커트 시술 결과" loading="lazy">
+        <img src="assets/result-color.jpg" alt="아이드블랑 컬러 시술 결과" loading="lazy">
+        <img src="assets/result-clinic.jpg" alt="아이드블랑 클리닉 시술 결과" loading="lazy">
+        <img src="assets/result-style.jpg" alt="아이드블랑 스타일링 결과" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 제품 랩 -->
+  <section class="scene" id="lab" data-scene="3" aria-label="제품 랩 — 본사 제품">
+    <div class="scene-in split">
+      <div class="copy">
+        <p class="eyebrow"><b>03</b><i>The Lab</i><span class="room">샴푸·스파 룸 · 제품 랩</span></p>
         <h2 class="display">매장에서 쓰는 제품을,<br><em>본사가 만듭니다.</em></h2>
         <div class="rows">
           <button class="row" type="button" data-open="p-venel-clinic"><b>VENEL 클리닉케어 샴푸</b><i>Venel</i></button>
@@ -567,14 +570,28 @@ noscript{display:block}
           <button class="row" type="button" data-open="p-saekdam"><b>색담 컬러</b><i>Saekdam</i></button>
         </div>
       </div>
-      <figure class="portrait"><img src="assets/product.jpg" alt="본사 제품 라인" loading="lazy"></figure>
+      <figure class="shot"><img class="on" src="assets/lab.jpg" alt="매장 안쪽 제품 진열대" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 04 네트워크 / 숫자 -->
+  <section class="scene" id="network" data-scene="4" aria-label="네트워크 규모">
+    <div class="scene-in">
+      <p class="eyebrow"><b>04</b><i>The Network</i><span class="room">이 매장 너머 · 네트워크</span></p>
+      <h2 class="display">전국 <span class="hl">49</span>개 살롱이<br>같은 기준으로.</h2>
+      <div class="nums">
+        <div class="stat"><b><span data-count="49">0</span></b><u>Salons</u><p>가맹점 · 2025년 말</p></div>
+        <div class="stat"><b><span data-count="250">0</span><em>+</em></b><u>Network</u><p>본사 제품이 들어간 살롱</p></div>
+        <div class="stat"><b><span data-count="45">0</span></b><u>Days</u><p>상담부터 개점까지</p></div>
+      </div>
+      <button class="link-btn" type="button" data-open="regions"><span>지역별</span>가맹점 보기</button>
     </div>
   </section>
 
   <!-- 05 FRANCHISE -->
   <section class="scene" id="franchise" data-scene="5" aria-label="가맹 창업 안내">
     <div class="scene-in">
-      <p class="eyebrow"><b>05</b><i>Franchise</i></p>
+      <p class="eyebrow"><b>05</b><i>Franchise</i><span class="room">매장 안쪽 상담 테이블</span></p>
       <h2 class="display">창업은,<br><em>시스템을 사는 일입니다.</em></h2>
       <p class="lead">상담부터 개점까지 평균 45일. 네 가지 중 궁금한 항목을 눌러 확인하세요.</p>
       <div class="cards">
@@ -589,7 +606,7 @@ noscript{display:block}
   <!-- 06 CONTACT -->
   <section class="scene" id="contact" data-scene="6" aria-label="가맹 상담 문의">
     <div class="scene-in">
-      <p class="eyebrow"><b>06</b><i>Contact</i></p>
+      <p class="eyebrow"><b>06</b><i>Front Desk</i><span class="room">프런트 · 문 밖으로</span></p>
       <h2 class="display">당신의 동네에,<br><em>다음 매장을.</em></h2>
       <p class="lead">상권을 보고 싶은 동네가 있다면 알려주세요.<br>본사에서 숫자로 설명드립니다.</p>
       <div class="cta-row">
@@ -611,7 +628,7 @@ noscript{display:block}
 
 <nav class="dots" id="dots" aria-label="장면 이동"></nav>
 
-<div class="hint" id="hint" aria-hidden="true">Scroll<i></i></div>
+<div class="hint" id="hint" aria-hidden="true">매장 안으로<i></i></div>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-veil" data-close></div>
@@ -627,7 +644,7 @@ noscript{display:block}
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
-  var NUM_SCENE = 3, numRun = false;
+  var NUM_SCENE = 4, numRun = false;
   var N = scenes.length;
   var track = document.getElementById("track");
   var stage = document.getElementById("stage");
@@ -654,11 +671,13 @@ noscript{display:block}
   }
 
   /* ---------- dots ---------- */
+  var ROOMS = ["매장 앞", "리셉션", "시술존", "제품 랩", "네트워크", "창업 상담", "프런트"];
   var dotEls = [];
   scenes.forEach(function(s, i){
     var b = document.createElement("button");
     b.type = "button";
-    b.setAttribute("aria-label", (i + 1) + "번째 장면으로 이동");
+    b.setAttribute("aria-label", ROOMS[i] + " 장면으로 이동");
+    b.setAttribute("title", ROOMS[i]);
     b.addEventListener("click", function(){ goTo(i); });
     dotsBox.appendChild(b);
     dotEls.push(b);
@@ -801,7 +820,7 @@ noscript{display:block}
   });
 
   /* ---------- care tabs ---------- */
-  var careImgs = document.querySelectorAll(".care-band img");
+  var careImgs = document.querySelectorAll(".shot.result img");
   var careCap = document.getElementById("careCap");
   var careCopy = [
     "얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다.",
