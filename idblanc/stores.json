@@ -1,0 +1,1027 @@
+{
+ "updated": "2026-12-16",
+ "source": "네이버 플레이스",
+ "count": 60,
+ "stores": [
+  {
+   "id": "1003421180",
+   "name": "아이드블랑 둔촌점",
+   "sido": "서울",
+   "sigungu": "강동구",
+   "address": "서울 강동구 명일로 180 2층 아이드블랑 둔촌점 (진규빌딩)",
+   "phone": "0507-1409-6766",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1003421180",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1003421180/booking",
+   "review": {
+    "score": null,
+    "count": 3654
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1285134704",
+   "name": "아이드블랑 신방화역점",
+   "sido": "서울",
+   "sigungu": "강서구",
+   "address": "서울 강서구 방화대로 294 3층 305~306호",
+   "phone": "0507-1417-6768",
+   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1285134704",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1285134704/booking",
+   "review": {
+    "score": 4.79,
+    "count": 2469
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1479434518",
+   "name": "아이드블랑 시흥점",
+   "sido": "서울",
+   "sigungu": "금천구",
+   "address": "서울 금천구 시흥대로 143 2층 203호",
+   "phone": "02-808-1113",
+   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1479434518",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1479434518/booking",
+   "review": {
+    "score": null,
+    "count": 570
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1294705939",
+   "name": "아이드블랑 연신내역점",
+   "sido": "서울",
+   "sigungu": "은평구",
+   "address": "서울 은평구 통일로 835 2층",
+   "phone": "0507-1325-5430",
+   "hours": "평일 11:00–20:00 · 주말 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1294705939",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1294705939/booking",
+   "review": {
+    "score": 4.89,
+    "count": 7013
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1243884392",
+   "name": "아이드블랑 미금점",
+   "sido": "경기",
+   "sigungu": "성남시",
+   "address": "경기 성남시 분당구 성남대로 170 2층 아이드블랑",
+   "phone": "0507-1476-6790",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1243884392",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1243884392/booking",
+   "review": {
+    "score": null,
+    "count": 4778
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1264810191",
+   "name": "아이드블랑 망포점",
+   "sido": "경기",
+   "sigungu": "수원시",
+   "address": "경기 수원시 영통구 영통로 135 2층",
+   "phone": "0507-1390-6866",
+   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–18:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1264810191",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1264810191/booking",
+   "review": {
+    "score": 4.77,
+    "count": 1507
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1603887938",
+   "name": "아이드블랑 북수원한일타운점",
+   "sido": "경기",
+   "sigungu": "수원시",
+   "address": "경기 수원시 장안구 경수대로 965 2층",
+   "phone": "0507-1400-0181",
+   "hours": "매일 10:00–21:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1603887938",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1603887938/booking",
+   "review": {
+    "score": null,
+    "count": 2631
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1885570938",
+   "name": "아이드블랑 수원터미널점",
+   "sido": "경기",
+   "sigungu": "수원시",
+   "address": "경기 수원시 권선구 덕영대로1201번길 22 201호",
+   "phone": "0507-1386-6764",
+   "hours": "",
+   "placeUrl": "https://map.naver.com/p/entry/place/1885570938",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1885570938/booking",
+   "review": {
+    "score": null,
+    "count": 2132
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2062716983",
+   "name": "아이드블랑 호매실점",
+   "sido": "경기",
+   "sigungu": "수원시",
+   "address": "경기 수원시 권선구 금곡로102번길 49-24 4층 402, 403호",
+   "phone": "0507-1381-7950",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2062716983",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2062716983/booking",
+   "review": {
+    "score": 4.97,
+    "count": 194
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1364462511",
+   "name": "아이드블랑 고잔점",
+   "sido": "경기",
+   "sigungu": "안산시",
+   "address": "경기 안산시 단원구 광덕동로 91 시티프라자 2층 203호",
+   "phone": "0507-1468-6911",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1364462511",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1364462511/booking",
+   "review": {
+    "score": 4.88,
+    "count": 2197
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1357921510",
+   "name": "아이드블랑 상록수점",
+   "sido": "경기",
+   "sigungu": "안산시",
+   "address": "경기 안산시 상록구 샘골로 160 송림빌딩 2층",
+   "phone": "0507-1490-7760",
+   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–20:00 · 일 휴무",
+   "placeUrl": "https://map.naver.com/p/entry/place/1357921510",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1357921510/booking",
+   "review": {
+    "score": null,
+    "count": 3646
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1245230555",
+   "name": "아이드블랑 중앙점",
+   "sido": "경기",
+   "sigungu": "안산시",
+   "address": "경기 안산시 단원구 예술대학로 11 4층 아이드블랑",
+   "phone": "0507-1312-0674",
+   "hours": "평일 10:00–21:00 · 주말 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1245230555",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1245230555/booking",
+   "review": {
+    "score": null,
+    "count": 3656
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1647909151",
+   "name": "아이드블랑 인덕원점",
+   "sido": "경기",
+   "sigungu": "안양시",
+   "address": "경기 안양시 동안구 안양판교로 8 2층",
+   "phone": "0507-1460-2060",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1647909151",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1647909151/booking",
+   "review": {
+    "score": null,
+    "count": 1429
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2078129662",
+   "name": "아이드블랑 오산대역점",
+   "sido": "경기",
+   "sigungu": "오산시",
+   "address": "경기 오산시 내삼미로 93 203호",
+   "phone": "0507-1425-6766",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2078129662",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2078129662/booking",
+   "review": {
+    "score": null,
+    "count": 1754
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2091544103",
+   "name": "아이드블랑 역북점",
+   "sido": "경기",
+   "sigungu": "용인시",
+   "address": "경기 용인시 처인구 명지로60번길 8-14 3층 303호",
+   "phone": "0507-1308-1579",
+   "hours": "",
+   "placeUrl": "https://map.naver.com/p/entry/place/2091544103",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2091544103/booking",
+   "review": {
+    "score": null,
+    "count": 479
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1126802505",
+   "name": "아이드블랑 의정부역2호점",
+   "sido": "경기",
+   "sigungu": "의정부시",
+   "address": "경기 의정부시 평화로542번길 18 2층",
+   "phone": "0507-1438-0859",
+   "hours": "평일 10:00–21:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1126802505",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1126802505/booking",
+   "review": {
+    "score": 4.85,
+    "count": 2447
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1700286490",
+   "name": "아이드블랑 의정부역점",
+   "sido": "경기",
+   "sigungu": "의정부시",
+   "address": "경기 의정부시 시민로 123-1 2층",
+   "phone": "0507-1392-1383",
+   "hours": "평일 10:00–21:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1700286490",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1700286490/booking",
+   "review": {
+    "score": 4.87,
+    "count": 3499
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2063510279",
+   "name": "아이드블랑 회룡역점",
+   "sido": "경기",
+   "sigungu": "의정부시",
+   "address": "경기 의정부시 외미로 95 하나프라자 2층 203호 아이드블랑",
+   "phone": "0507-1310-0682",
+   "hours": "평일 10:00–21:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2063510279",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2063510279/booking",
+   "review": {
+    "score": 4.9,
+    "count": 727
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1249217333",
+   "name": "아이드블랑 평택소사벌점",
+   "sido": "경기",
+   "sigungu": "평택시",
+   "address": "경기 평택시 비전2로 192 메가타워 2층 201호",
+   "phone": "0507-1473-6770",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1249217333",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1249217333/booking",
+   "review": {
+    "score": null,
+    "count": 4721
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2073333121",
+   "name": "아이드블랑 봉담점",
+   "sido": "경기",
+   "sigungu": "화성시",
+   "address": "경기 화성시 효행구 봉담읍 와우로 103 2층",
+   "phone": "0507-1458-4226",
+   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2073333121",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2073333121/booking",
+   "review": {
+    "score": 4.7,
+    "count": 802
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1478611208",
+   "name": "아이드블랑 논현역점",
+   "sido": "인천",
+   "sigungu": "남동구",
+   "address": "인천 남동구 논고개로 114 에이스 타워 2층 202호 미용실",
+   "phone": "0507-1377-0417",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1478611208",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1478611208/booking",
+   "review": {
+    "score": 4.79,
+    "count": 2508
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1279462371",
+   "name": "아이드블랑 연수점",
+   "sido": "인천",
+   "sigungu": "연수구",
+   "address": "인천 연수구 청능대로113번길 43 동순빌딩 201호",
+   "phone": "032-818-6766",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1279462371",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1279462371/booking",
+   "review": {
+    "score": null,
+    "count": 1191
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1853175371",
+   "name": "아이드블랑 무실점",
+   "sido": "강원",
+   "sigungu": "원주시",
+   "address": "강원 원주시 능라동길 74 3층 303, 304호",
+   "phone": "0507-1315-8780",
+   "hours": "",
+   "placeUrl": "https://map.naver.com/p/entry/place/1853175371",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1853175371/booking",
+   "review": {
+    "score": 4.82,
+    "count": 2614
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1075186456",
+   "name": "아이드블랑 충북혁신점",
+   "sido": "충북",
+   "sigungu": "음성군",
+   "address": "충북 음성군 맹동면 대하로 227 G플레이스더스타 나동 108호, 109호",
+   "phone": "0507-1437-8856",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1075186456",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1075186456/booking",
+   "review": {
+    "score": null,
+    "count": 2358
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1991532695",
+   "name": "아이드블랑 충주연수점",
+   "sido": "충북",
+   "sigungu": "충주시",
+   "address": "충북 충주시 번영대로 211 2층 201. 202호",
+   "phone": "0507-1314-8989",
+   "hours": "매일 10:00–19:30",
+   "placeUrl": "https://map.naver.com/p/entry/place/1991532695",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1991532695/booking",
+   "review": {
+    "score": 4.83,
+    "count": 1392
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2073260904",
+   "name": "아이드블랑 배방점",
+   "sido": "충남",
+   "sigungu": "아산시",
+   "address": "충남 아산시 배방읍 배방로 25 장호빌딩 2층 1A호",
+   "phone": "0507-1331-6766",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2073260904",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2073260904/booking",
+   "review": {
+    "score": 4.97,
+    "count": 427
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2039261642",
+   "name": "아이드블랑 아산세교점",
+   "sido": "충남",
+   "sigungu": "아산시",
+   "address": "충남 아산시 배방읍 동방로 180-3 2층 201호",
+   "phone": "0507-1324-6767",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2039261642",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2039261642/booking",
+   "review": {
+    "score": 4.9,
+    "count": 1725
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1589107660",
+   "name": "아이드블랑 아산터미널점",
+   "sido": "충남",
+   "sigungu": "아산시",
+   "address": "충남 아산시 번영로 230 2층 아이드블랑",
+   "phone": "0507-1335-5493",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1589107660",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1589107660/booking",
+   "review": {
+    "score": null,
+    "count": 4658
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1038284649",
+   "name": "아이드블랑 탕정역점",
+   "sido": "충남",
+   "sigungu": "아산시",
+   "address": "충남 아산시 탕정면 한들물빛5로 25 305, 306호",
+   "phone": "0507-1361-6766",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1038284649",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1038284649/booking",
+   "review": {
+    "score": null,
+    "count": 3712
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1652141488",
+   "name": "아이드블랑 두정점",
+   "sido": "충남",
+   "sigungu": "천안시",
+   "address": "충남 천안시 서북구 봉정로 356 2층",
+   "phone": "0507-1356-9764",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1652141488",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1652141488/booking",
+   "review": {
+    "score": null,
+    "count": 3971
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1713684763",
+   "name": "아이드블랑 백석점",
+   "sido": "충남",
+   "sigungu": "천안시",
+   "address": "충남 천안시 서북구 한들3로 30 1동 2층 202, 203호",
+   "phone": "0507-1326-6766",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1713684763",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1713684763/booking",
+   "review": {
+    "score": null,
+    "count": 2396
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1890515217",
+   "name": "아이드블랑 신방점",
+   "sido": "충남",
+   "sigungu": "천안시",
+   "address": "충남 천안시 동남구 서부대로 221 2층",
+   "phone": "0507-1356-1127",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1890515217",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1890515217/booking",
+   "review": {
+    "score": null,
+    "count": 2644
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1091748054",
+   "name": "아이드블랑 신불당점",
+   "sido": "충남",
+   "sigungu": "천안시",
+   "address": "충남 천안시 서북구 불당25로 178 에이블타워 제3층 303호",
+   "phone": "0507-1351-6770",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1091748054",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1091748054/booking",
+   "review": {
+    "score": 4.9,
+    "count": 1890
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1178206190",
+   "name": "아이드블랑 청당점",
+   "sido": "충남",
+   "sigungu": "천안시",
+   "address": "충남 천안시 동남구 청수11로 13-17 3층 아이드블랑 청당점",
+   "phone": "0507-1371-6866",
+   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–19:00 · 일 휴무",
+   "placeUrl": "https://map.naver.com/p/entry/place/1178206190",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1178206190/booking",
+   "review": {
+    "score": null,
+    "count": 3262
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2095566912",
+   "name": "아이드블랑 도담점",
+   "sido": "세종",
+   "sigungu": "세종",
+   "address": "세종 보듬4로 9 카림애비뉴1동 2층 2에프-19,20호",
+   "phone": "0507-1372-6701",
+   "hours": "매일 09:30–19:30",
+   "placeUrl": "https://map.naver.com/p/entry/place/2095566912",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2095566912/booking",
+   "review": {
+    "score": 4.84,
+    "count": 1194
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1466818872",
+   "name": "아이드블랑 가오점",
+   "sido": "대전",
+   "sigungu": "동구",
+   "address": "대전 동구 동구청로 95 202호(가오동, 예시티)",
+   "phone": "0507-1377-0164",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1466818872",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1466818872/booking",
+   "review": {
+    "score": null,
+    "count": 1952
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1566639016",
+   "name": "아이드블랑 탄방점",
+   "sido": "대전",
+   "sigungu": "서구",
+   "address": "대전 서구 계룡로 591 2층",
+   "phone": "0507-1478-0813",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1566639016",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1566639016/booking",
+   "review": {
+    "score": null,
+    "count": 897
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2032731971",
+   "name": "아이드블랑 남악점",
+   "sido": "전남",
+   "sigungu": "무안군",
+   "address": "전남광주 무안군 삼향읍 대죽서로15번길 30 5층 501호",
+   "phone": "0507-1334-6766",
+   "hours": "매일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2032731971",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2032731971/booking",
+   "review": {
+    "score": null,
+    "count": 161
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1133314139",
+   "name": "아이드블랑 도량점",
+   "sido": "경북",
+   "sigungu": "구미시",
+   "address": "경북 구미시 도봉로 82 2층 201호",
+   "phone": "0507-1394-6769",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1133314139",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1133314139/booking",
+   "review": {
+    "score": null,
+    "count": 1869
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1270164553",
+   "name": "아이드블랑 형곡점",
+   "sido": "경북",
+   "sigungu": "구미시",
+   "address": "경북 구미시 신시로7길 5 2층",
+   "phone": "0507-1316-1392",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1270164553",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1270164553/booking",
+   "review": {
+    "score": null,
+    "count": 2461
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1690454804",
+   "name": "아이드블랑 시외터미널점",
+   "sido": "경북",
+   "sigungu": "포항시",
+   "address": "경북 포항시 남구 중흥로 94 2층",
+   "phone": "0507-1394-1008",
+   "hours": "평일 10:00–21:00 · 토 10:00–20:00 · 일 10:00–21:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1690454804",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1690454804/booking",
+   "review": {
+    "score": null,
+    "count": 6664
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1336753216",
+   "name": "아이드블랑 영일대점",
+   "sido": "경북",
+   "sigungu": "포항시",
+   "address": "경북 포항시 북구 삼호로 237 2층 아이드블랑",
+   "phone": "054-242-1113",
+   "hours": "",
+   "placeUrl": "https://map.naver.com/p/entry/place/1336753216",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1336753216/booking",
+   "review": {
+    "score": null,
+    "count": 2907
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1434150339",
+   "name": "아이드블랑 김해내외점",
+   "sido": "경남",
+   "sigungu": "김해시",
+   "address": "경남 김해시 함박로 102 오렌지상가 2층",
+   "phone": "0507-1335-4469",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1434150339",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1434150339/booking",
+   "review": {
+    "score": 4.93,
+    "count": 12035
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1221205274",
+   "name": "아이드블랑 김해삼계점",
+   "sido": "경남",
+   "sigungu": "김해시",
+   "address": "경남 김해시 삼계중앙로 54 2층 아이드블랑",
+   "phone": "0507-1423-0415",
+   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–20:00 · 일 휴무",
+   "placeUrl": "https://map.naver.com/p/entry/place/1221205274",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1221205274/booking",
+   "review": {
+    "score": 4.93,
+    "count": 12444
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1667788356",
+   "name": "아이드블랑 김해어방점",
+   "sido": "경남",
+   "sigungu": "김해시",
+   "address": "경남 김해시 인제로 184 2층",
+   "phone": "0507-1306-0217",
+   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–20:00 · 일 휴무",
+   "placeUrl": "https://map.naver.com/p/entry/place/1667788356",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1667788356/booking",
+   "review": {
+    "score": 4.86,
+    "count": 2307
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2072234273",
+   "name": "아이드블랑 양산증산점",
+   "sido": "경남",
+   "sigungu": "양산시",
+   "address": "경남 양산시 물금읍 청운로 185 202호 아이드블랑",
+   "phone": "0507-1412-4468",
+   "hours": "평일 10:00–23:00 · 주말 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2072234273",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2072234273/booking",
+   "review": {
+    "score": null,
+    "count": 1018
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1982534510",
+   "name": "아이드블랑 계명대점",
+   "sido": "대구",
+   "sigungu": "달서구",
+   "address": "대구 달서구 계대동문로 12-1 아이드블랑",
+   "phone": "0507-1413-5569",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1982534510",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1982534510/booking",
+   "review": {
+    "score": null,
+    "count": 3972
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2087219677",
+   "name": "아이드블랑 신월성점",
+   "sido": "대구",
+   "sigungu": "달서구",
+   "address": "대구 달서구 조암로 4 1동 2층 201호",
+   "phone": "0507-1337-0712",
+   "hours": "",
+   "placeUrl": "https://map.naver.com/p/entry/place/2087219677",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2087219677/booking",
+   "review": {
+    "score": null,
+    "count": 2388
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1300657891",
+   "name": "아이드블랑 다사점",
+   "sido": "대구",
+   "sigungu": "달성군",
+   "address": "대구 달성군 다사읍 달구벌대로 864 2층 아이드블랑 다사점",
+   "phone": "0507-1401-0163",
+   "hours": "매일 09:30–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1300657891",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1300657891/booking",
+   "review": {
+    "score": null,
+    "count": 6281
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1138937832",
+   "name": "아이드블랑 칠곡점",
+   "sido": "대구",
+   "sigungu": "북구",
+   "address": "대구 북구 구암로65길 52 2층 아이드블랑",
+   "phone": "0507-1421-0810",
+   "hours": "평일 10:00–21:00 · 토 10:00–20:00 · 일 10:00–21:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1138937832",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1138937832/booking",
+   "review": {
+    "score": 4.88,
+    "count": 5689
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1526006014",
+   "name": "아이드블랑 침산점",
+   "sido": "대구",
+   "sigungu": "북구",
+   "address": "대구 북구 침산로 154 2층 아이드블랑",
+   "phone": "0507-1416-0812",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1526006014",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1526006014/booking",
+   "review": {
+    "score": null,
+    "count": 6335
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1935184415",
+   "name": "아이드블랑 수성점",
+   "sido": "대구",
+   "sigungu": "수성구",
+   "address": "대구 수성구 수성로69길 41 2층 아이드블랑",
+   "phone": "0507-1455-0414",
+   "hours": "평일 10:00–20:30 · 토 10:00–20:30 · 일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1935184415",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1935184415/booking",
+   "review": {
+    "score": null,
+    "count": 6015
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1408989787",
+   "name": "아이드블랑 시지점",
+   "sido": "대구",
+   "sigungu": "수성구",
+   "address": "대구 수성구 달구벌대로 3200 밀레니엄빌딩 2층",
+   "phone": "0507-1388-0813",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1408989787",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1408989787/booking",
+   "review": {
+    "score": null,
+    "count": 7316
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1242799490",
+   "name": "아이드블랑 동성로점",
+   "sido": "대구",
+   "sigungu": "중구",
+   "address": "대구 중구 동성로6길 56 2층",
+   "phone": "0507-1436-1152",
+   "hours": "평일 10:30–20:30 · 주말 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1242799490",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1242799490/booking",
+   "review": {
+    "score": null,
+    "count": 6244
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1807425913",
+   "name": "아이드블랑 온천점",
+   "sido": "부산",
+   "sigungu": "동래구",
+   "address": "부산 동래구 금강로 14 2층 아이드블랑",
+   "phone": "0507-1319-1466",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1807425913",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1807425913/booking",
+   "review": {
+    "score": 4.94,
+    "count": 5588
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "2009336016",
+   "name": "아이드블랑 하단점",
+   "sido": "부산",
+   "sigungu": "사하구",
+   "address": "부산 사하구 낙동남로 1426 2층",
+   "phone": "0507-1348-6609",
+   "hours": "매일 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2009336016",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2009336016/booking",
+   "review": {
+    "score": 4.94,
+    "count": 1154
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1428717766",
+   "name": "아이드블랑 센텀재송점",
+   "sido": "부산",
+   "sigungu": "해운대구",
+   "address": "부산 해운대구 해운대로38번길 70 우수빌딩 204호",
+   "phone": "0507-1437-7170",
+   "hours": "",
+   "placeUrl": "https://map.naver.com/p/entry/place/1428717766",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1428717766/booking",
+   "review": {
+    "score": null,
+    "count": 4110
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1685508497",
+   "name": "아이드블랑 삼산점",
+   "sido": "울산",
+   "sigungu": "남구",
+   "address": "울산 남구 돋질로 286 2층",
+   "phone": "0507-1476-8028",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1685508497",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1685508497/booking",
+   "review": {
+    "score": null,
+    "count": 2140
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1037318174",
+   "name": "아이드블랑 울산송정점",
+   "sido": "울산",
+   "sigungu": "북구",
+   "address": "울산 북구 화산중앙로 84 203, 204호",
+   "phone": "0507-1363-0632",
+   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1037318174",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1037318174/booking",
+   "review": {
+    "score": null,
+    "count": 2885
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  },
+  {
+   "id": "1807557074",
+   "name": "아이드블랑 염주점",
+   "sido": "광주",
+   "sigungu": "서구",
+   "address": "전남광주 서구 염화로 96 2층",
+   "phone": "0507-1481-7829",
+   "hours": "평일 10:00–21:00 · 주말 10:00–20:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/1807557074",
+   "bookingUrl": "https://m.place.naver.com/hairshop/1807557074/booking",
+   "review": {
+    "score": null,
+    "count": 2612
+   },
+   "verified": true,
+   "checkedAt": "2026-12-16"
+  }
+ ]
+}
