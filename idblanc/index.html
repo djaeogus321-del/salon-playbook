@@ -248,12 +248,10 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 .salon-grid{
   margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
-.salon-grid figure{position:relative;overflow:hidden;background:#EFECE8}
+.salon-grid figure{position:relative;overflow:hidden;background:#EFECE8;aspect-ratio:4/5}
 .salon-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .salon-grid figure:hover img{transform:scale(1.04)}
-.salon-grid .tall{grid-row:span 2;aspect-ratio:3/4}
-.salon-grid .wide{grid-column:span 2;aspect-ratio:16/10}
-.salon-grid .sq{aspect-ratio:1/1}
+.salon-grid .full{grid-column:1 / -1;aspect-ratio:21/8}
 .salon-grid figcaption{
   position:absolute;left:0;bottom:0;padding:14px 16px;
   font-family:var(--display);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;
@@ -277,14 +275,17 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 /* 04 제품 */
 .prod-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .prod-grid{
-  margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;
+  margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;
 }
-.p-card{display:flex;flex-direction:column;gap:16px}
-.p-thumb{background:#fff;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:18px}
+.p-card{
+  display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;
+  padding:18px 0;border-top:1px solid var(--line);
+}
+.p-thumb{background:#fff;overflow:hidden;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
 .p-thumb img{width:100%;height:100%;object-fit:contain;transition:transform .9s var(--ease)}
-.p-card:hover .p-thumb img{transform:scale(1.05)}
-.p-name{font-size:15.5px;font-weight:600;letter-spacing:-0.01em}
-.p-meta{margin-top:4px;font-size:13.5px;color:var(--muted)}
+.p-card:hover .p-thumb img{transform:scale(1.06)}
+.p-name{display:block;font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1.5}
+.p-meta{display:block;margin-top:5px;font-size:13px;color:var(--muted)}
 .p-meta b{color:var(--ink);font-weight:600}
 .prod-note{margin-top:42px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 
@@ -337,7 +338,7 @@ select{cursor:pointer;padding-right:42px}
 .s-card h3{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-0.02em;margin-bottom:14px}
 .s-card .addr{font-size:13.5px;color:var(--muted);line-height:1.75}
 .s-card .hrs,.s-card .tel{font-size:13.5px;color:var(--muted);line-height:1.75}
-.s-card .tel{margin-top:2px;font-family:var(--display);letter-spacing:.06em}
+.s-card .tel{margin-top:2px;font-family:var(--sans);letter-spacing:.01em}
 .s-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
 .s-card .acts a{
   display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;
@@ -366,7 +367,7 @@ select{cursor:pointer;padding-right:42px}
 .foot-top{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding-bottom:52px;border-bottom:1px solid var(--line-dark)}
 .foot-brand img{width:auto;height:28px;filter:invert(1);opacity:.92}
 .foot-brand .emblem{height:88px;margin-bottom:26px;filter:invert(1);opacity:.9}
-.foot-brand p{margin-top:20px;max-width:30em;line-height:1.9;color:#8A857F}
+.foot-brand p{margin-top:24px;max-width:30em;line-height:1.9;color:#9C968F}
 .foot-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
 .foot-cols h4{
   font-family:var(--display);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
@@ -401,9 +402,9 @@ select{cursor:pointer;padding-right:42px}
   .menu-btn{display:flex}
   .style-grid{grid-template-columns:repeat(3,1fr)}
   .stores{grid-template-columns:repeat(2,1fr)}
-  .prod-grid{grid-template-columns:repeat(2,1fr);gap:34px 20px}
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:0 24px}
   .salon-grid{grid-template-columns:repeat(2,1fr)}
-  .salon-grid .wide{grid-column:span 2}
+  .salon-grid .full{grid-column:span 2}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .about-emblem img{width:min(100%,280px)}
   .principles{gap:28px}
@@ -452,13 +453,13 @@ select{cursor:pointer;padding-right:42px}
   .principles{margin-top:44px;padding-top:34px}
   .band blockquote{padding:48px 8px;font-size:20px}
   .salon-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .salon-grid .tall{grid-row:span 1;aspect-ratio:3/4}
-  .salon-grid .wide{grid-column:span 2;aspect-ratio:16/11}
+  .salon-grid .full{aspect-ratio:16/10}
   .svc-list li{grid-template-columns:44px 1fr;gap:16px;padding:24px 0}
   .svc-list h3{font-size:18px}
-  .prod-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
-  .p-thumb{padding:10px}
-  .p-name{font-size:14px}
+  .prod-grid{grid-template-columns:1fr;gap:0}
+  .p-card{grid-template-columns:76px 1fr;gap:14px;padding:16px 0}
+  .p-thumb{width:76px;height:76px}
+  .p-name{font-size:14.5px}
   .p-meta{font-size:12.5px}
   .style-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .rev{padding:32px 0}
@@ -643,31 +644,31 @@ select{cursor:pointer;padding-right:42px}
       </div>
 
       <div class="salon-grid">
-        <figure class="tall reveal">
+        <figure class="reveal">
           <img src="assets/store/salon-01.webp" alt="아이드블랑 신불당점 — 대리석 카운터" width="1200" height="1600" loading="lazy">
           <figcaption>신불당점</figcaption>
         </figure>
-        <figure class="wide reveal">
+        <figure class="reveal">
           <img src="assets/store/salon-02.webp" alt="아이드블랑 증산점 — 시술 홀 전경" width="1200" height="900" loading="lazy">
           <figcaption>증산점</figcaption>
         </figure>
-        <figure class="sq reveal">
+        <figure class="reveal">
           <img src="assets/store/salon-03.webp" alt="아이드블랑 대구 동성로점 — 시술 좌석" width="1200" height="1200" loading="lazy">
           <figcaption>대구 동성로점</figcaption>
         </figure>
-        <figure class="sq reveal">
+        <figure class="reveal">
           <img src="assets/store/salon-05.webp" alt="아이드블랑 신월성점 — 샹들리에와 거울" width="1200" height="1600" loading="lazy">
           <figcaption>신월성점</figcaption>
         </figure>
-        <figure class="wide reveal">
+        <figure class="reveal">
           <img src="assets/store/salon-04.webp" alt="아이드블랑 울산 송정점 — 라운지와 창가" width="1200" height="900" loading="lazy">
           <figcaption>울산 송정점</figcaption>
         </figure>
-        <figure class="sq reveal">
+        <figure class="reveal">
           <img src="assets/store/salon-06.webp" alt="아이드블랑 하단점 — 샴푸 스테이션" width="1200" height="900" loading="lazy">
           <figcaption>하단점</figcaption>
         </figure>
-        <figure class="wide reveal">
+        <figure class="full reveal">
           <img src="assets/store/facade-night.webp" alt="아이드블랑 도담점 — 야간 외관" width="1400" height="1050" loading="lazy">
           <figcaption>도담점</figcaption>
         </figure>
@@ -849,7 +850,7 @@ select{cursor:pointer;padding-right:42px}
         <a class="btn btn--rose" href="#store">매장 찾기</a>
         <a class="btn btn--line" href="tel:15779111">1577-9111</a>
       </div>
-      <p class="visit-tel">Customer Center · 평일 09:00 – 18:00</p>
+      <p class="visit-tel">Hair Design Laboratory · 아이드블랑</p>
     </div>
   </section>
 
@@ -860,7 +861,6 @@ select{cursor:pointer;padding-right:42px}
     <div class="foot-top">
       <div class="foot-brand">
         <img class="emblem" src="assets/logo/emblem.png" alt="IE DE BLANC 엠블럼" width="935" height="783" loading="lazy">
-        <img src="assets/logo/wordmark.png" alt="IE DE BLANC" width="1386" height="306" loading="lazy">
         <p>하얀 바탕 위에 머리를 그리는 헤어 살롱. 손님의 모발과 두피를 먼저 보고 필요한 시술만 제안합니다.</p>
       </div>
       <div class="foot-cols">
