@@ -359,10 +359,12 @@ ul{padding:0;list-style:none}
 .qf-formerr.is-on{display:block}
 .qf-done{padding:clamp(14px,3vw,34px) 0;text-align:center}
 .qf-done[hidden]{display:none}
+.qf-grid[hidden]{display:none}
 .qf-done .ico{width:60px;height:60px;margin:0 auto;border-radius:50%;border:1px solid var(--rose);display:flex;align-items:center;justify-content:center}
 .qf-done .ico svg{width:24px;height:24px;fill:none;stroke:var(--rose-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .qf-done h3{margin-top:18px;font-size:clamp(19px,2.2vw,24px);font-weight:700;letter-spacing:-.03em}
 .qf-done p{margin-top:10px;font-size:14px;line-height:1.8;color:var(--ink-soft)}
+.qf-done .btn{margin-top:22px}
 .qf-spin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.34);border-top-color:#fff;animation:qfSpin .72s linear infinite}
 .qf-btn.is-loading .qf-spin{display:inline-block}
 @keyframes qfSpin{to{transform:rotate(360deg)}}
