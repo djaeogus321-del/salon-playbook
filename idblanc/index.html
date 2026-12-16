@@ -12,1293 +12,926 @@
 <meta property="og:image" content="https://djaeogus321-del.github.io/salon-playbook/idblanc/assets/hero.jpg">
 <meta property="og:url" content="https://djaeogus321-del.github.io/salon-playbook/idblanc/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFAF7'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%231F1B1C' text-anchor='middle' letter-spacing='-1'%3EIE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFAF7'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%231A1718' text-anchor='middle' letter-spacing='-1'%3EIE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#FDFAF7;
-  --bg-2:#FBF4F1;
-  --bg-3:#FDF6F7;
   --paper:#FFFFFF;
-  --ink:#1F1B1C;
-  --ink-2:#4A3F42;
-  --dim:rgba(31,27,28,.64);
-  --dim-2:rgba(31,27,28,.46);
-  --dim-3:rgba(31,27,28,.32);
-  --line:rgba(31,27,28,.11);
-  --line-strong:rgba(31,27,28,.22);
-  --rose:#C0697E;
-  --rose-2:#E8A0B2;
-  --rose-3:#F7DEE4;
-  --gold:#C5A059;
-  --gold-2:#D4AF6E;
-  --gold-3:#9A7638;
-  --shadow-soft:0 26px 60px -42px rgba(74,63,66,.45);
-  --serif:"Cormorant Garamond","Gowun Batang",Georgia,serif;
+  --ink:#1A1718;
+  --ink-2:#3D3437;
+  --dim:rgba(26,23,24,.62);
+  --dim-2:rgba(26,23,24,.44);
+  --line:rgba(26,23,24,.10);
+  --line-2:rgba(26,23,24,.18);
+  --rose:#BC6A7C;
+  --rose-soft:#EABEC8;
+  --gold:#B99A5B;
+  --gold-soft:#DCC79A;
+  --shadow:0 34px 80px -56px rgba(74,45,53,.55);
+  --serif:"Cormorant Garamond",Georgia,serif;
   --krserif:"Gowun Batang","Nanum Myeongjo",serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
-  --pad:clamp(20px,5vw,72px);
+  --pad:clamp(20px,5.2vw,64px);
+  --vh:100dvh;
+  --ease:cubic-bezier(.22,.61,.24,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
+html.modal-open{overflow:hidden}
 body{
-  margin:0; color:var(--ink);
-  background-color:var(--bg);
-  background-image:radial-gradient(140% 90% at 50% -20%, #FFF1F4 0%, rgba(255,241,244,0) 62%);
-  background-attachment:fixed; background-repeat:no-repeat;
-  font-family:var(--sans); font-weight:400; font-size:16px; line-height:1.75;
-  letter-spacing:-.01em; overflow-x:hidden;
-  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.62; letter-spacing:-.012em;
+  word-break:keep-all; overflow-wrap:break-word;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
 }
 img{display:block; max-width:100%}
 a{color:inherit; text-decoration:none}
 button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
-::selection{background:var(--rose-3); color:#3A2229}
-:focus-visible{outline:1px solid var(--rose); outline-offset:4px}
+::selection{background:rgba(234,190,200,.55); color:#3A2229}
+:focus-visible{outline:1px solid var(--rose); outline-offset:4px; border-radius:4px}
 
-.wrap{width:100%; max-width:1400px; margin-inline:auto; padding-inline:var(--pad)}
-.mono{font-family:var(--mono); font-size:10.5px; letter-spacing:.28em; text-transform:uppercase}
-
-/* ---------- texture + chrome ---------- */
+/* ───────── chrome ───────── */
 .grain{
-  position:fixed; inset:0; z-index:90; pointer-events:none; opacity:.038; mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  position:fixed; inset:0; z-index:70; pointer-events:none; opacity:.022; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.progress{position:fixed; inset:0 0 auto 0; height:1px; background:rgba(31,27,28,.07); z-index:95}
-.progress span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--rose-2)); transition:width .12s linear}
+.progress{position:fixed; inset:0 0 auto 0; height:1.5px; background:rgba(26,23,24,.06); z-index:78}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold-soft),var(--rose)); transition:width .1s linear}
 
-/* ---------- nav ---------- */
 .nav{
-  position:fixed; inset:0 0 auto 0; z-index:80;
-  display:flex; align-items:center; justify-content:space-between; gap:24px;
-  padding:20px var(--pad);
-  transition:padding .4s ease, background .4s ease, border-color .4s ease, opacity .3s ease;
+  position:fixed; inset:0 0 auto 0; z-index:75;
+  display:flex; align-items:center; justify-content:space-between; gap:clamp(12px,3vw,40px);
+  padding:clamp(14px,2.2vh,24px) var(--pad);
   border-bottom:1px solid transparent;
+  transition:background .5s var(--ease), border-color .5s var(--ease), padding .5s var(--ease);
 }
-.nav.is-stuck{padding-block:12px; background:rgba(255,252,250,.90); backdrop-filter:blur(16px) saturate(1.15); -webkit-backdrop-filter:blur(16px) saturate(1.15); border-bottom-color:var(--line)}
-.nav-mark{display:flex; align-items:baseline; gap:10px}
-.nav-mark strong{font-family:var(--serif); font-weight:400; font-size:19px; letter-spacing:.26em; text-transform:uppercase}
-.nav-mark span{font-family:var(--mono); font-size:9px; letter-spacing:.22em; color:var(--dim-2); text-transform:uppercase}
-.nav-links{display:flex; align-items:center; gap:30px}
-.nav-links a{font-size:12.5px; letter-spacing:.06em; color:var(--dim); position:relative; padding-block:4px; transition:color .3s}
-.nav-links a::after{content:""; position:absolute; left:0; bottom:0; width:100%; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .35s ease}
+.nav.is-stuck{
+  padding-block:clamp(10px,1.5vh,15px);
+  background:rgba(253,250,247,.74);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5); backdrop-filter:blur(20px) saturate(1.5);
+  border-bottom-color:var(--line);
+}
+.nav-mark{display:flex; align-items:baseline; gap:10px; flex:0 0 auto}
+.nav-mark strong{font-family:var(--serif); font-weight:500; font-size:17px; letter-spacing:.24em; text-transform:uppercase}
+.nav-mark span{font-family:var(--mono); font-size:8.5px; letter-spacing:.22em; color:var(--dim-2); text-transform:uppercase}
+.nav-links{display:flex; align-items:center; gap:clamp(14px,2.6vw,34px)}
+.nav-links a{
+  font-size:12.5px; letter-spacing:.01em; color:var(--dim); padding-block:4px;
+  transition:color .3s var(--ease); position:relative;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--rose);
+  transform:scaleX(0); transform-origin:left; transition:transform .45s var(--ease);
+}
 .nav-links a:hover{color:var(--ink)}
-.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.is-on{color:var(--ink)}
+.nav-links a.is-on::after{transform:scaleX(1)}
 .nav-cta{
-  display:inline-flex; align-items:center; gap:9px; padding:11px 18px;
-  border:1px solid var(--line-strong); font-size:12px; letter-spacing:.08em;
-  transition:background .3s, border-color .3s, color .3s;
+  display:inline-flex; align-items:center; gap:8px; flex:0 0 auto;
+  font-size:12.5px; letter-spacing:.01em; color:var(--ink-2);
+  transition:color .3s var(--ease);
 }
-.nav-cta i{width:5px; height:5px; border-radius:50%; background:var(--rose); box-shadow:0 0 0 3px rgba(192,105,126,.14)}
-.nav-cta:hover{background:var(--ink); color:#FFF8F6; border-color:var(--ink)}
-.nav-toggle{display:none; width:44px; height:44px; align-items:center; justify-content:center}
-.nav-toggle i{display:block; width:20px; height:1px; background:var(--ink); position:relative; transition:transform .3s}
-.nav-toggle i::before,.nav-toggle i::after{content:""; position:absolute; left:0; width:20px; height:1px; background:var(--ink); transition:transform .3s}
+.nav-cta b{font-weight:600; color:var(--ink)}
+.nav-cta i{width:5px; height:5px; border-radius:50%; background:var(--rose); box-shadow:0 0 0 3.5px rgba(188,106,124,.13)}
+.nav-cta:hover{color:var(--rose)}
+.nav-cta:hover b{color:var(--rose)}
+.nav-toggle{display:none; width:44px; height:44px; margin-right:-10px; align-items:center; justify-content:center}
+.nav-toggle i{display:block; width:19px; height:1px; background:var(--ink); position:relative; transition:background .25s}
+.nav-toggle i::before,.nav-toggle i::after{content:""; position:absolute; left:0; width:19px; height:1px; background:var(--ink); transition:transform .35s var(--ease)}
 .nav-toggle i::before{top:-6px} .nav-toggle i::after{top:6px}
 body.menu-open .nav-toggle i{background:transparent}
 body.menu-open .nav-toggle i::before{transform:translateY(6px) rotate(45deg)}
 body.menu-open .nav-toggle i::after{transform:translateY(-6px) rotate(-45deg)}
 
 .menu{
-  position:fixed; inset:0; z-index:75;
-  background:linear-gradient(180deg,#FFFBFA,#FDF3F4);
-  padding:calc(var(--pad) + 60px) var(--pad) var(--pad);
+  position:fixed; inset:0; z-index:74; background:var(--bg);
+  padding:clamp(90px,14vh,130px) var(--pad) clamp(28px,5vh,48px);
   display:flex; flex-direction:column; justify-content:space-between;
-  opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s;
+  opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s;
 }
 body.menu-open .menu{opacity:1; visibility:visible}
 .menu ol{list-style:none; margin:0; padding:0}
-.menu li{border-bottom:1px solid var(--line)}
-.menu a{display:flex; align-items:baseline; gap:16px; padding:16px 0; font-size:clamp(24px,7vw,34px); font-weight:600; letter-spacing:-.03em}
-.menu a em{font-family:var(--mono); font-style:normal; font-size:10px; letter-spacing:.2em; color:var(--gold-3)}
-.menu-foot{color:var(--dim-2); font-size:12.5px; letter-spacing:.02em}
+.menu li + li{border-top:1px solid var(--line)}
+.menu button{display:flex; align-items:baseline; gap:16px; width:100%; padding:clamp(11px,1.9vh,18px) 0; text-align:left}
+.menu em{font-family:var(--mono); font-style:normal; font-size:9.5px; letter-spacing:.22em; color:var(--gold)}
+.menu b{font-size:clamp(22px,6.4vw,30px); font-weight:600; letter-spacing:-.04em}
+.menu-foot{margin:0; color:var(--dim-2); font-size:12px; line-height:1.9}
 
-/* ---------- reveal ---------- */
-[data-reveal]{opacity:0; transform:translateY(26px); transition:opacity 1s cubic-bezier(.2,.65,.2,1), transform 1s cubic-bezier(.2,.65,.2,1)}
-[data-reveal].in{opacity:1; transform:none}
-[data-reveal][data-delay="1"]{transition-delay:.09s}
-[data-reveal][data-delay="2"]{transition-delay:.18s}
-[data-reveal][data-delay="3"]{transition-delay:.27s}
-[data-reveal][data-delay="4"]{transition-delay:.36s}
-
-/* ---------- hero ---------- */
-.hero{position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; padding-bottom:clamp(28px,4vw,54px)}
-.hero-bg{position:absolute; inset:-12% 0 -6% 0; z-index:0; will-change:transform}
-.hero-bg img{width:100%; height:100%; object-fit:cover; object-position:center 42%; filter:brightness(1.03) contrast(1.01) saturate(1.04)}
-.hero-veil{position:absolute; inset:0; z-index:1; background:
-  radial-gradient(120% 80% at 82% 8%, rgba(232,160,178,.18), transparent 62%),
-  linear-gradient(180deg, rgba(255,253,251,.92) 0%, rgba(255,252,249,.38) 22%, rgba(255,250,247,.58) 66%, #FDFAF7 100%)}
-.hero-inner{position:relative; z-index:2; width:100%; max-width:1400px; margin-inline:auto; padding-inline:var(--pad)}
-.hero-eyebrow{display:flex; flex-wrap:wrap; align-items:center; gap:12px; color:var(--ink-2); font-family:var(--mono); font-size:10px; letter-spacing:.24em; text-transform:uppercase; margin:0 0 clamp(18px,3vw,34px)}
-.hero-eyebrow s{flex:0 0 34px; height:1px; background:var(--gold); text-decoration:none; opacity:.7}
-.hero-eyebrow__en{display:flex; align-items:center; gap:12px}
-.hero-title{margin:0; font-family:var(--serif); font-weight:300; font-size:clamp(64px,13.2vw,214px); line-height:.84; letter-spacing:.015em; text-transform:uppercase; color:var(--ink)}
-.hero-title .line{display:block; overflow:hidden; padding-bottom:.02em}
-.hero-title .line > span{display:block; transform:translateY(115%); transition:transform 1.5s cubic-bezier(.16,.84,.24,1)}
-.hero-title .line:nth-child(2) > span{transition-delay:.12s}
-body.loaded .hero-title .line > span{transform:none}
-.hero-title .line--2{display:flex; align-items:flex-end}
-.hero-foot{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:28px; margin-top:clamp(26px,4vw,44px); padding-top:22px; border-top:1px solid var(--line)}
-.hero-note{margin:0; color:var(--ink-2); font-size:clamp(13px,1.35vw,16px); line-height:1.85; letter-spacing:-.005em}
-.hero-note b{color:var(--ink); font-weight:600}
-.hero-meta{display:flex; gap:clamp(18px,3vw,44px)}
-.hero-meta div{font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim-3)}
-.hero-meta div b{display:block; font-family:var(--serif); font-weight:400; font-size:22px; letter-spacing:.04em; color:var(--ink); margin-top:4px}
-.scroll-hint{
-  position:absolute; right:var(--pad); bottom:clamp(150px,22vh,240px); z-index:3;
-  display:flex; flex-direction:column; align-items:center; gap:12px;
-  color:var(--dim-2); font-family:var(--mono); font-size:9px; letter-spacing:.26em;
-  writing-mode:vertical-rl; padding:0; transition:color .3s, transform .3s;
+/* ───────── stage / zoom tunnel ───────── */
+.track{position:relative; height:calc(var(--vh) * 7)}
+.stage{
+  position:sticky; top:0; height:var(--vh); overflow:hidden;
+  perspective:1500px; perspective-origin:50% 50%;
+  background:var(--bg);
 }
-.scroll-hint:hover{color:var(--rose); transform:translateY(3px)}
-.scroll-hint i{display:block; width:1px; height:64px; background:linear-gradient(var(--line-strong),transparent); position:relative; overflow:hidden}
-.scroll-hint i::after{content:""; position:absolute; top:-64px; left:0; width:1px; height:64px; background:var(--rose-2); animation:hintLine 2.6s cubic-bezier(.6,0,.3,1) infinite}
-@keyframes hintLine{0%{transform:translateY(0)}60%,100%{transform:translateY(128px)}}
-.hero-strand{position:absolute; right:0; top:0; height:100%; width:min(48vw,760px); z-index:1; pointer-events:none; opacity:.55}
-.hero-strand path{fill:none; stroke:url(#strandGrad); stroke-width:1; stroke-dasharray:2600; stroke-dashoffset:2600; animation:draw 3.6s cubic-bezier(.4,0,.2,1) .4s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-
-/* ---------- marquee ---------- */
-.marquee{border-block:1px solid var(--line); overflow:hidden; padding:16px 0; background:rgba(255,255,255,.55)}
-.marquee-track{display:flex; width:max-content; gap:0; animation:marq 52s linear infinite}
-.marquee span{display:inline-flex; align-items:center; gap:26px; padding-right:26px; font-family:var(--mono); font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--dim-2); white-space:nowrap}
-.marquee span i{color:var(--gold); font-style:normal; font-size:11px}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ---------- section shell ---------- */
-section{position:relative}
-.sec{padding-block:clamp(62px,8vw,124px); scroll-margin-top:64px}
-.sec + .sec{border-top:1px solid var(--line)}
-.sec-head{display:grid; grid-template-columns:170px 1fr; gap:clamp(24px,4vw,64px); align-items:start}
-.sec-idx{margin:0; font-family:var(--mono); font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-3); padding-top:.7em; display:flex; gap:10px; align-items:center}
-.sec-idx small{display:block; font-family:var(--sans); font-size:11px; letter-spacing:.28em; color:var(--dim-3); margin-top:0}
-.idx-box{display:flex; flex-direction:column; gap:10px}
-.idx-box small{font-family:var(--sans); font-size:11.5px; letter-spacing:.24em; color:var(--dim-3)}
-h2.title{margin:0; font-size:clamp(27px,3.9vw,52px); line-height:1.24; font-weight:600; letter-spacing:-.038em; max-width:19em; color:var(--ink)}
-h2.title em{font-family:var(--krserif); font-style:normal; font-weight:400; color:var(--rose); letter-spacing:-.01em}
-.lede{margin:clamp(20px,3vw,34px) 0 0; max-width:46em; color:var(--dim); font-size:clamp(14.5px,1.35vw,16.5px); line-height:1.95}
-.lede strong{color:var(--ink); font-weight:600}
-
-/* ---------- 01 brand ---------- */
-.principles{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.6vw,40px); margin-top:clamp(52px,7vw,96px)}
-.principle{border-top:1px solid var(--line); padding-top:22px}
-.principle .n{font-family:var(--mono); font-size:9.5px; letter-spacing:.24em; color:var(--gold-3); display:block; margin-bottom:26px}
-.principle h3{margin:0 0 12px; font-size:clamp(16px,1.55vw,19px); font-weight:600; letter-spacing:-.02em}
-.principle p{margin:0; color:var(--dim); font-size:14px; line-height:1.9}
-.quote{margin:clamp(48px,6vw,92px) 0 0; padding-top:clamp(30px,4vw,46px); border-top:1px solid var(--line); display:grid; grid-template-columns:170px 1fr; gap:clamp(24px,4vw,64px)}
-.quote blockquote{margin:0; font-family:var(--krserif); font-weight:400; font-size:clamp(20px,2.6vw,33px); line-height:1.75; letter-spacing:-.01em; color:var(--ink-2)}
-.quote cite{display:block; margin-top:20px; font-style:normal; font-family:var(--mono); font-size:9.5px; letter-spacing:.24em; color:var(--dim-3); text-transform:uppercase}
-
-/* ---------- 02 care ---------- */
-.care-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(26px,4vw,72px); margin-top:clamp(46px,6vw,84px); align-items:start}
-.care-media{position:relative; margin:0; aspect-ratio:4/5; overflow:hidden; background:var(--rose-3); box-shadow:var(--shadow-soft)}
-.care-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .9s ease, transform 1.6s cubic-bezier(.16,.84,.24,1); transform:scale(1.06)}
-.care-media img.on{opacity:1; transform:scale(1)}
-.care-media::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,253,251,.06),transparent 42%,rgba(255,253,251,.55)); pointer-events:none}
-.care-tag{position:absolute; left:16px; bottom:16px; z-index:2; font-family:var(--mono); font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-2); background:rgba(255,253,251,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:7px 11px}
-.care-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
-.care-list li{border-bottom:1px solid var(--line)}
-.care-item{display:grid; grid-template-columns:38px 1fr; gap:14px; width:100%; text-align:left; padding:clamp(18px,2.2vw,26px) 0; transition:padding-left .4s ease}
-.care-item .n{font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--dim-3); padding-top:.5em; transition:color .35s}
-.care-item h3{margin:0; font-size:clamp(17px,1.8vw,22px); font-weight:600; letter-spacing:-.02em; display:flex; align-items:center; gap:12px}
-.care-item h3::after{content:""; flex:1; height:1px; background:var(--line); transform:scaleX(0); transform-origin:left; transition:transform .5s ease}
-.care-item p{margin:8px 0 0; color:var(--dim); font-size:13.5px; line-height:1.85; opacity:.62; transition:opacity .4s ease, color .4s ease}
-.care-list li.is-on .care-item{padding-left:10px}
-.care-list li.is-on .care-item .n{color:var(--rose)}
-.care-list li.is-on .care-item h3::after{transform:scaleX(1); background:var(--gold-2)}
-.care-list li.is-on .care-item p{opacity:1; color:var(--dim)}
-
-/* ---------- 03 lab ---------- */
-.lab{position:relative; overflow:hidden; background:#FCF5F2; border-top:1px solid var(--line)}
-.lab-bg{position:absolute; top:0; bottom:0; right:0; left:auto; width:46%; z-index:0}
-.lab-bg img{width:100%; height:100%; object-fit:cover; object-position:center 58%; filter:brightness(1.08) contrast(.99) saturate(.96)}
-.lab-bg::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,#FCF5F2 0%,#FCF5F2 10%,rgba(252,245,242,.97) 22%,rgba(252,245,242,.80) 34%,rgba(252,245,242,.38) 50%,rgba(252,245,242,.12) 68%,rgba(252,245,242,.22) 100%), linear-gradient(0deg,#FCF5F2 0%,rgba(252,245,242,0) 34%)}
-.lab .wrap{position:relative; z-index:1}
-.lab-rows{margin-top:clamp(40px,5vw,72px); border-top:1px solid var(--line); max-width:760px}
-.lab-row{display:grid; grid-template-columns:minmax(170px,.85fr) 1.35fr; gap:clamp(14px,3vw,40px); padding:clamp(16px,1.8vw,22px) 0; border-bottom:1px solid var(--line); transition:background .4s, padding-left .4s}
-.lab-row:hover{padding-left:8px; background:rgba(255,255,255,.6)}
-.lab-row .nm{font-size:14.5px; font-weight:500; letter-spacing:-.01em}
-.lab-row .nm i{display:block; font-style:normal; font-family:var(--mono); font-size:9px; letter-spacing:.22em; color:var(--gold-3); margin-top:6px; text-transform:uppercase}
-.lab-row .ds{color:var(--dim-2); font-size:13.5px; line-height:1.8}
-.lab-note{margin:clamp(22px,3vw,32px) 0 0; font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; color:var(--dim-3); text-transform:uppercase}
-
-/* ---------- 04 network ---------- */
-.net-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,5vw,88px); margin-top:clamp(46px,6vw,84px); align-items:start}
-.big-set{display:grid; gap:clamp(26px,3.4vw,44px)}
-.big-item .big{font-family:var(--serif); font-weight:300; font-size:clamp(60px,7.6vw,116px); line-height:.86; letter-spacing:.01em; display:flex; align-items:baseline; gap:6px; color:var(--ink)}
-.big-item .big sup{font-family:var(--mono); font-size:.16em; letter-spacing:.14em; color:var(--rose); top:-2.4em; position:relative; text-transform:uppercase}
-.big-item p{margin:18px 0 0; color:var(--dim); font-size:13.5px; line-height:1.8; max-width:26em}
-.big-item p span{display:block; font-family:var(--mono); font-size:9px; letter-spacing:.2em; color:var(--dim-3); text-transform:uppercase; margin-top:6px}
-.net-map{border:1px solid var(--line); padding:clamp(20px,3vw,34px); background:linear-gradient(160deg,#FFFFFF,#FFF6F7 60%,#FFFDFB); box-shadow:var(--shadow-soft)}
-.net-map h3{margin:0 0 4px; font-size:13px; font-weight:600; letter-spacing:.01em}
-.net-map .cap{margin:0 0 22px; font-family:var(--mono); font-size:9px; letter-spacing:.2em; color:var(--dim-3); text-transform:uppercase}
-.dots{display:grid; grid-template-columns:repeat(7,1fr); gap:clamp(10px,1.3vw,15px); max-width:min(100%,252px); margin:0 auto clamp(24px,3vw,34px)}
-.dot{width:10px; height:10px; border-radius:50%; justify-self:center; background:rgba(31,27,28,.20); transition:background .35s ease, transform .35s ease, box-shadow .35s ease}
-.dot.dim{background:rgba(31,27,28,.08)}
-.dot.hot{background:var(--rose); transform:scale(1.28); box-shadow:0 0 0 4px rgba(192,105,126,.14)}
-.regions{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(18px,3vw,34px)}
-.regions li{border-bottom:1px solid rgba(31,27,28,.07)}
-.regions button{display:flex; justify-content:space-between; align-items:baseline; width:100%; padding:9px 0; font-size:12.5px; color:var(--dim); letter-spacing:.01em; transition:color .3s, padding-left .3s}
-.regions button b{font-family:var(--mono); font-size:11px; color:var(--dim-2); letter-spacing:.04em}
-.regions button:hover, .regions button.on{color:var(--ink); padding-left:6px}
-.regions button:hover b, .regions button.on b{color:var(--rose)}
-.dots-note{margin:clamp(18px,2vw,24px) 0 0; font-size:11.5px; color:var(--dim-3); line-height:1.7}
-
-/* ---------- 05 franchise ---------- */
-.fr-head{max-width:760px}
-.fr-grid{display:grid; grid-template-columns:.78fr 1.22fr; gap:clamp(26px,4vw,64px); margin-top:clamp(48px,6vw,88px); align-items:start}
-.tags{position:relative; display:flex; justify-content:center; gap:clamp(10px,1.6vw,22px); padding-top:34px}
-.tags::before{content:""; position:absolute; top:16px; left:0; right:0; height:1px; background:var(--line-strong)}
-.tag{
-  position:relative; width:clamp(58px,7vw,84px); height:clamp(240px,29vw,348px);
-  background:linear-gradient(168deg,#FFFDFA,#F7EFE4 62%,#EFE5D5);
-  color:#2C2522; display:flex; align-items:center; justify-content:center;
-  writing-mode:vertical-rl; text-orientation:upright; line-height:1.12;
-  font-family:var(--krserif); font-size:clamp(13px,1.35vw,16px); letter-spacing:.14em; padding:16px 0;
-  border:1px solid rgba(197,160,89,.42);
-  box-shadow:0 18px 34px -26px rgba(74,63,66,.55);
-  transform:translateY(0); transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, background .5s, border-color .5s;
-}
-.tag::before{content:""; position:absolute; top:-18px; left:50%; width:1px; height:18px; background:rgba(197,160,89,.55)}
-.tag::after{content:""; position:absolute; bottom:12px; left:50%; transform:translateX(-50%); width:9px; height:9px; background:var(--rose-2); box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.tag:hover{transform:translateY(-6px); box-shadow:0 22px 38px -26px rgba(74,63,66,.6)}
-.tag.on{transform:translateY(-12px); background:linear-gradient(168deg,#FFFFFF,#FDF7EC 62%,#FBF1E0); box-shadow:0 26px 44px -28px rgba(74,63,66,.6), 0 0 0 1px rgba(197,160,89,.6); border-color:rgba(197,160,89,.7)}
-.tag.on::before{background:var(--gold)}
-.tag.on::after{background:var(--gold)}
-.tag span{display:block}
-.panels{position:relative; min-height:clamp(340px,42vw,430px)}
-.panel{
-  display:none; background:var(--paper); color:var(--ink); padding:clamp(24px,3.4vw,46px);
-  box-shadow:var(--shadow-soft); border:1px solid var(--line);
-}
-.panel.on{display:block; animation:panelIn .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes panelIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
-.panel h3, .dive-card h3{margin:0; font-size:clamp(20px,2.2vw,27px); font-weight:600; letter-spacing:-.03em}
-.panel .p-sub, .dive-card .p-sub{margin:10px 0 clamp(20px,2.6vw,30px); font-size:13px; line-height:1.8; color:rgba(31,27,28,.60)}
-.steps{list-style:none; margin:0; padding:0; counter-reset:s}
-.steps li{display:grid; grid-template-columns:56px 1fr auto; gap:14px; align-items:baseline; padding:12px 0; border-top:1px solid rgba(31,27,28,.10)}
-.steps li:last-child{border-bottom:1px solid rgba(31,27,28,.10)}
-.steps .d{font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:rgba(31,27,28,.44)}
-.steps .t{font-size:14px; font-weight:500}
-.steps .s{font-size:12px; color:rgba(31,27,28,.5); text-align:right}
-.cost{width:100%; border-collapse:collapse; font-size:13.5px}
-.cost th,.cost td{text-align:left; padding:11px 0; border-top:1px solid rgba(31,27,28,.10); font-weight:400}
-.cost th{width:42%; color:rgba(31,27,28,.6); font-weight:400}
-.cost td{text-align:right; font-variant-numeric:tabular-nums; font-weight:500; line-height:1.5}
-.cost tr:last-child td, .cost tr:last-child th{border-bottom:1px solid rgba(31,27,28,.10)}
-.cost .tot th, .cost .tot td{font-weight:600; color:var(--ink)}
-.cost em{font-style:normal; color:rgba(31,27,28,.45); font-size:11.5px; font-weight:400; margin-left:6px}
-.p-note{margin:18px 0 0; font-size:11px; line-height:1.75; color:rgba(31,27,28,.46)}
-.p-list{list-style:none; margin:0; padding:0}
-.p-list li{padding:13px 0; border-top:1px solid rgba(31,27,28,.10); font-size:13.5px; line-height:1.75}
-.p-list li:last-child{border-bottom:1px solid rgba(31,27,28,.10)}
-.p-list b{font-weight:600; margin-right:10px}
-.p-body{margin:0; font-size:13.5px; line-height:1.9; color:rgba(31,27,28,.78)}
-.p-body + .p-body{margin-top:12px}
-
-/* ---------- 06 contact ---------- */
-.contact{position:relative; overflow:hidden; min-height:min(76svh,700px); display:flex; align-items:center; border-top:1px solid var(--line)}
-.contact-bg{position:absolute; inset:-10% 0; z-index:0}
-.contact-bg img{width:100%; height:100%; object-fit:cover; object-position:center 60%; filter:brightness(1.04) contrast(1.01)}
-.contact-bg::after{content:""; position:absolute; inset:0; background:radial-gradient(90% 70% at 50% 58%, rgba(255,252,250,.38), rgba(255,252,250,.62) 68%), linear-gradient(180deg,#FDFAF7 0%,rgba(255,251,248,.30) 26%,rgba(255,250,247,.72) 100%)}
-.contact .wrap{position:relative; z-index:1; text-align:center; padding-block:clamp(88px,12vw,150px)}
-.contact h2{margin:0; font-family:var(--krserif); font-weight:400; font-size:clamp(30px,5.4vw,74px); line-height:1.34; letter-spacing:-.02em}
-.contact h2 em{font-style:normal; color:var(--rose)}
-.contact p.sub{margin:26px auto 0; max-width:34em; color:var(--dim); font-size:14px; line-height:1.9}
-.cta-row{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:clamp(30px,4vw,46px)}
-.btn{display:inline-flex; align-items:center; gap:12px; padding:17px 30px; font-size:13.5px; letter-spacing:.04em; border:1px solid var(--line-strong); transition:background .35s, color .35s, border-color .35s, transform .35s}
-.btn:hover{transform:translateY(-2px)}
-.btn--solid{background:var(--ink); color:#FFF8F6; border-color:var(--ink)}
-.btn--solid:hover{background:var(--rose); border-color:var(--rose); color:#FFF9FA}
-.btn--ghost:hover{background:rgba(31,27,28,.05); border-color:var(--ink)}
-.contact .fine{margin:clamp(26px,3.4vw,40px) 0 0; font-size:11.5px; color:var(--dim-2); line-height:1.9; letter-spacing:.01em}
-
-/* ---------- footer ---------- */
-.foot{border-top:1px solid var(--line); padding-block:clamp(44px,6vw,72px) 40px; background:linear-gradient(180deg,#FBF4F0,#F9F1EC)}
-.foot-top{display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(28px,4vw,64px)}
-.foot-mark{font-family:var(--serif); font-size:clamp(26px,3vw,38px); letter-spacing:.2em; text-transform:uppercase; line-height:1; margin:0}
-.foot-mark span{display:block; font-family:var(--krserif); font-size:12px; letter-spacing:.3em; color:var(--dim-2); margin-top:14px; text-transform:none}
-.foot-info{font-size:12px; color:var(--dim-2); line-height:2.1; letter-spacing:.01em}
-.foot-info b{color:var(--ink-2); font-weight:500}
-.foot-bottom{display:flex; flex-wrap:wrap; gap:14px 30px; justify-content:space-between; margin-top:clamp(30px,4vw,54px); padding-top:22px; border-top:1px solid var(--line); font-family:var(--mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim-3)}
-.foot-bottom p{margin:0}
-
-/* =========================================================
-   CINEMATIC ZOOM-DIVE
-   ========================================================= */
-
-/* 1. section transition : the page itself dives */
-#page{
-  transform-origin:50% 50vh;
-  transition:transform .33s cubic-bezier(.16,.86,.24,1), opacity .3s ease;
-}
-body.dive-out #page{
-  transform:scale(1.075); opacity:0; will-change:transform,opacity;
-  transition:transform .24s cubic-bezier(.42,.02,.72,.12), opacity .24s ease;
-}
-body.dive-in #page{
-  transform:scale(.93); opacity:0; will-change:transform,opacity; transition:none;
-}
-body.dive-out .nav, body.dive-in .nav{opacity:0}
-body.dive-out .nav, body.dive-in .nav, body.dive-trail .nav{pointer-events:none}
-body.dive-locked{overflow:hidden; padding-right:var(--sbw,0px)}
-body.dive-locked .nav{padding-right:calc(var(--pad) + var(--sbw,0px))}
-body.dive-locked .progress{right:var(--sbw,0px)}
-
-/* 2. card zoom-dive overlay */
-.dive{position:fixed; inset:0; z-index:88; display:none}
-.dive.is-open{display:block}
-.dive-veil{
-  position:absolute; inset:0; cursor:zoom-out;
-  background:rgba(255,250,247,.62); opacity:0;
-  backdrop-filter:blur(0px) saturate(1); -webkit-backdrop-filter:blur(0px) saturate(1);
-  transition:opacity .42s ease, backdrop-filter .6s ease, -webkit-backdrop-filter .6s ease;
-}
-.dive.is-open .dive-veil{opacity:1; backdrop-filter:blur(16px) saturate(1.08); -webkit-backdrop-filter:blur(16px) saturate(1.08)}
-.dive-card{
-  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:min(980px,92vw); max-height:min(88vh,940px);
-  display:flex; flex-direction:column;
-  background:var(--bg); color:var(--ink);
-  border:1px solid rgba(31,27,28,.08);
-  box-shadow:0 60px 140px -60px rgba(74,63,66,.55), 0 0 0 1px rgba(197,160,89,.16);
-  visibility:hidden; opacity:0; overflow:hidden;
-  clip-path:inset(0 0 0 0);
-}
-.dive-card--paper{background:var(--paper)}
-.dive-x{
-  position:absolute; right:10px; top:10px; z-index:4; width:44px; height:44px;
+.scene{
+  position:absolute; inset:0; margin:0;
   display:flex; align-items:center; justify-content:center;
-  color:var(--ink-2); background:rgba(255,253,251,.88);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  transition:color .3s, background .3s;
+  padding:clamp(74px,11vh,116px) var(--pad) clamp(30px,5.5vh,54px);
+  background:transparent;
+  transform-origin:50% 50%;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  will-change:transform,opacity;
 }
-.dive-x::before,.dive-x::after{content:""; position:absolute; width:15px; height:1px; background:currentColor}
-.dive-x::before{transform:rotate(45deg)} .dive-x::after{transform:rotate(-45deg)}
-.dive-x:hover{color:var(--ink); background:rgba(31,27,28,.04)}
-.dive-inner{overflow:auto; overscroll-behavior:contain; max-height:inherit; -webkit-overflow-scrolling:touch}
-.dive-grid{display:grid; grid-template-columns:.86fr 1.14fr; min-height:100%}
-.dive-grid--solo{grid-template-columns:1fr}
-.dive-media{position:relative; margin:0; min-height:clamp(220px,34vh,420px); background:var(--rose-3); overflow:hidden}
-.dive-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-.dive-txt{padding:clamp(28px,3.4vw,52px)}
-.dive-kicker{margin:0 0 14px; font-family:var(--mono); font-size:9.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-3)}
-.dive-txt h3{margin:0 0 6px; font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.4vw,46px); line-height:1.08; letter-spacing:.01em}
-.dive-txt .dive-lead{margin:16px 0 0; color:var(--ink-2); font-size:14px; line-height:1.9}
-.dive-points{list-style:none; margin:clamp(20px,2.6vw,30px) 0 0; padding:0; border-top:1px solid var(--line)}
-.dive-points li{position:relative; padding:11px 0 11px 20px; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.8; color:var(--dim)}
-.dive-points li::before{content:""; position:absolute; left:0; top:1.35em; width:6px; height:6px; border-radius:50%; background:var(--gold-2)}
-.dive-note{margin:clamp(18px,2.4vw,26px) 0 0; font-family:var(--mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--dim-3)}
-.dive-cta{display:inline-flex; align-items:center; gap:10px; margin-top:clamp(20px,2.6vw,28px); padding:14px 24px; font-size:13px; background:var(--ink); color:#FFF8F6; transition:background .3s}
-.dive-cta:hover{background:var(--rose)}
-.dive-paperwrap{padding:clamp(28px,3.6vw,54px)}
-.dive-paperwrap h3{margin:0}
-@media (max-width:860px){
-  .dive-grid{grid-template-columns:1fr}
-  .dive-media{min-height:clamp(180px,26vh,300px); order:-1}
+.scene::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 70% at 50% -14%, rgba(255,240,243,.85) 0%, rgba(255,240,243,0) 58%);
 }
-@media (max-width:700px){
-  .dive-card{width:100vw; max-width:100vw; height:auto; max-height:100dvh; border:0}
-  .dive-x{right:8px; top:8px}
+.scene-in{
+  position:relative; z-index:1;
+  width:100%; max-width:1160px; margin-inline:auto;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  transform:translate3d(0,var(--ty,0px),0);
 }
 
-/* ---------- responsive ---------- */
-@media (max-width:1080px){
-  .sec-head{grid-template-columns:1fr; gap:18px}
-  .lab-bg{width:100%; opacity:.5}
-  .lab-rows{max-width:none}
-  .quote{grid-template-columns:1fr; gap:16px}
-  .care-grid{grid-template-columns:1fr}
-  .care-media{aspect-ratio:16/11; order:-1}
-  .net-grid{grid-template-columns:1fr}
-  .fr-grid{grid-template-columns:1fr}
-  .foot-top{grid-template-columns:1fr}
-  .principles{grid-template-columns:1fr; gap:0}
-  .principle{padding-block:22px}
+/* ───────── type ───────── */
+.eyebrow{
+  margin:0 0 clamp(14px,2.4vh,26px);
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--dim-2);
 }
-@media (max-width:860px){
+.eyebrow b{font-weight:400; color:var(--gold); letter-spacing:.22em}
+.eyebrow i{
+  font-family:var(--serif); font-style:italic; font-weight:400; text-transform:none;
+  font-size:clamp(15px,1.5vw,19px); letter-spacing:.01em; color:rgba(26,23,24,.66);
+}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--gold-soft)}
+.display{
+  margin:0; font-weight:700; letter-spacing:-.05em; line-height:1.1;
+  font-size:clamp(30px,5.2vw,74px); text-wrap:balance;
+}
+.display em{font-family:var(--krserif); font-style:normal; font-weight:400; color:var(--rose); letter-spacing:-.02em}
+.display .hl{font-family:var(--serif); font-weight:300; color:var(--rose); letter-spacing:0; padding-inline:.04em}
+.lead{
+  margin:clamp(14px,2.4vh,26px) 0 0; max-width:32em;
+  color:rgba(26,23,24,.68); font-size:clamp(14.5px,1.32vw,18px); line-height:1.78; letter-spacing:-.008em;
+}
+.lead b{color:var(--ink-2); font-weight:600}
+.brandline{
+  margin:0 0 clamp(10px,1.8vh,18px);
+  font-family:var(--serif); font-size:clamp(13px,1.35vw,16px); letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* hero */
+.hero .display{font-size:clamp(34px,6vw,84px)}
+.band{
+  margin:clamp(20px,3.4vh,38px) 0 0; width:100%;
+  border-radius:clamp(14px,1.8vw,24px); overflow:hidden; box-shadow:var(--shadow);
+  aspect-ratio:16/6; max-height:33vh; background:#F3E7E7;
+}
+.band img{width:100%; height:100%; object-fit:cover; object-position:center 46%}
+.stats{display:flex; justify-content:center; gap:clamp(20px,4.4vw,64px); margin-top:clamp(16px,2.8vh,30px)}
+.stats div{display:flex; flex-direction:column; gap:3px}
+.stats b{font-family:var(--serif); font-weight:400; font-size:clamp(18px,1.9vw,24px); letter-spacing:.02em; color:var(--ink)}
+.stats span{font-family:var(--mono); font-size:8.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim-2)}
+
+/* split scenes */
+.scene-in.split{
+  display:grid; grid-template-columns:1.06fr .94fr; gap:clamp(30px,5vw,76px);
+  align-items:center; text-align:left; max-width:1180px;
+}
+.split .copy{display:flex; flex-direction:column; align-items:flex-start}
+.split .lead{max-width:29em}
+.split figure{margin:0; width:100%; border-radius:clamp(14px,1.8vw,22px); overflow:hidden; box-shadow:var(--shadow); background:#F3E7E7}
+.split figure img{width:100%; height:100%; object-fit:cover}
+.portrait{aspect-ratio:4/5; max-height:62vh}
+.portrait img{object-position:center 40%}
+.principles{
+  display:flex; flex-wrap:wrap; gap:8px clamp(16px,2.4vw,30px);
+  margin:clamp(18px,3vh,32px) 0 0; padding:clamp(14px,2.2vh,20px) 0 0;
+  border-top:1px solid var(--line); width:100%;
+}
+.principles span{
+  font-size:12.5px; letter-spacing:-.005em; color:var(--dim);
+  display:inline-flex; align-items:baseline; gap:8px;
+}
+.principles span i{font-family:var(--mono); font-style:normal; color:var(--gold); font-size:8.5px; letter-spacing:.16em}
+
+/* care */
+.tabs{display:flex; justify-content:center; gap:clamp(10px,3vw,40px); margin:clamp(16px,2.8vh,30px) 0 0; width:100%}
+.tab{
+  position:relative; padding:6px 0 12px; color:var(--dim-2);
+  display:flex; flex-direction:column; gap:4px; align-items:center;
+  transition:color .4s var(--ease);
+}
+.tab em{font-family:var(--mono); font-style:normal; font-size:8.5px; letter-spacing:.2em; color:var(--gold); transition:opacity .4s}
+.tab b{font-size:clamp(14px,1.35vw,17px); font-weight:600; letter-spacing:-.02em}
+.tab::after{
+  content:""; position:absolute; left:50%; bottom:0; width:100%; height:1px; background:var(--rose);
+  transform:translateX(-50%) scaleX(0); transform-origin:center; transition:transform .5s var(--ease);
+}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink)}
+.tab.on::after{transform:translateX(-50%) scaleX(1)}
+.care-band{
+  position:relative; margin:clamp(14px,2.6vh,28px) 0 0; width:100%;
+  aspect-ratio:16/6.4; max-height:32vh; border-radius:clamp(14px,1.8vw,22px); overflow:hidden;
+  box-shadow:var(--shadow); background:#F3E7E7;
+}
+.care-band img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.04); transition:opacity 1s var(--ease), transform 1.8s var(--ease)}
+.care-band img.on{opacity:1; transform:scale(1)}
+.care-cap{margin:clamp(12px,2vh,20px) 0 0; color:var(--dim); font-size:clamp(13px,1.2vw,15px); letter-spacing:-.005em}
+
+/* numbers */
+.nums{display:flex; justify-content:center; align-items:flex-start; gap:clamp(22px,6vw,88px); margin:clamp(22px,4.4vh,48px) 0 0; flex-wrap:wrap}
+.stat{display:flex; flex-direction:column; align-items:center; gap:16px; min-width:0}
+.stat b{
+  font-family:var(--serif); font-weight:300; letter-spacing:-.015em; line-height:1; padding-bottom:.10em;
+  font-size:clamp(50px,9.2vw,116px); color:var(--ink); font-variant-numeric:tabular-nums;
+}
+.stat b em{font-style:normal; color:var(--rose)}
+.stat u{font-family:var(--mono); font-size:9px; letter-spacing:.26em; text-transform:uppercase; text-decoration:none; color:var(--gold)}
+.stat p{margin:5px 0 0; font-size:12.5px; color:var(--dim-2); line-height:1.65; max-width:15em}
+.link-btn{
+  margin-top:clamp(18px,3vh,34px); display:inline-flex; align-items:center; gap:9px;
+  font-size:12.5px; color:var(--ink-2); padding-bottom:5px; border-bottom:1px solid var(--line-2);
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.link-btn span{font-family:var(--mono); font-size:9px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase}
+.link-btn:hover{color:var(--rose); border-bottom-color:var(--rose-soft)}
+
+/* product list */
+.rows{width:100%; display:flex; flex-direction:column; margin-top:clamp(16px,2.8vh,28px); text-align:left}
+.row{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px; width:100%;
+  padding:clamp(8px,1.35vh,14px) 0; border-bottom:1px solid var(--line); text-align:left;
+  transition:border-color .35s var(--ease);
+}
+.row:first-child{border-top:1px solid var(--line)}
+.row b{font-size:clamp(13.5px,1.3vw,16px); font-weight:600; letter-spacing:-.02em; transition:color .35s var(--ease)}
+.row i{font-family:var(--mono); font-style:normal; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim-2); white-space:nowrap}
+.row:hover{border-bottom-color:var(--line-2)}
+.row:hover b{color:var(--rose)}
+
+/* franchise cards */
+.cards{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,1.4vw,16px);
+  width:100%; margin:clamp(18px,3.4vh,38px) 0 0;
+}
+.card{
+  display:flex; flex-direction:column; align-items:flex-start; gap:clamp(10px,2.2vh,18px);
+  padding:clamp(14px,2.4vh,24px) clamp(13px,1.5vw,20px);
+  background:var(--paper); border:1px solid rgba(26,23,24,.06); border-radius:clamp(12px,1.2vw,16px);
+  box-shadow:0 22px 44px -38px rgba(74,45,53,.6); text-align:left;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+.card em{font-family:var(--mono); font-style:normal; font-size:8.5px; letter-spacing:.22em; color:var(--gold)}
+.card b{font-size:clamp(14px,1.3vw,16.5px); font-weight:600; letter-spacing:-.03em; line-height:1.35}
+.card span{font-size:11px; color:var(--dim-2); letter-spacing:.01em; display:flex; align-items:center; gap:6px}
+.card span::after{content:"+"; font-family:var(--mono); color:var(--rose); font-size:11px}
+.card:hover{transform:translateY(-4px); border-color:rgba(188,106,124,.28); box-shadow:0 30px 54px -40px rgba(74,45,53,.65)}
+.card:hover b{color:var(--rose)}
+
+/* contact */
+.cta-row{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:clamp(20px,3.6vh,38px) 0 0}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:clamp(46px,6.4vh,54px); padding:0 clamp(22px,2.4vw,30px); border-radius:999px;
+  font-size:clamp(13px,1.15vw,15px); font-weight:600; letter-spacing:-.01em;
+  transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease);
+}
+.btn--solid{background:var(--ink); color:#FFF9F6}
+.btn--solid:hover{background:#2E2529; transform:translateY(-1px)}
+.btn--ghost{border:1px solid var(--line-2); color:var(--ink)}
+.btn--ghost:hover{border-color:var(--ink); background:var(--paper)}
+.btn small{font-family:var(--mono); font-size:9px; letter-spacing:.16em; font-weight:400; opacity:.55}
+.fine{
+  margin:clamp(22px,4vh,40px) 0 0; color:var(--dim-2); font-size:11px; line-height:1.95; letter-spacing:.005em;
+  max-width:40em;
+}
+.fine b{color:var(--dim); font-weight:500}
+
+/* dots + hint */
+.dots{
+  position:fixed; z-index:72; right:clamp(14px,2vw,26px); top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:13px;
+}
+.dots button{width:16px; height:16px; display:grid; place-items:center}
+.dots button::before{
+  content:""; display:block; width:4px; height:4px; border-radius:50%; background:rgba(26,23,24,.22);
+  transition:background .4s var(--ease), transform .4s var(--ease);
+}
+.dots button.on::before{background:var(--rose); transform:scale(1.5)}
+.dots button:hover::before{background:var(--ink)}
+.hint{
+  position:fixed; z-index:71; left:var(--pad); bottom:clamp(16px,2.6vh,28px);
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--dim-2);
+  transition:opacity .6s var(--ease); pointer-events:none;
+}
+.hint i{display:block; width:54px; height:1px; background:var(--line-2); position:relative; overflow:hidden}
+.hint i::after{content:""; position:absolute; top:0; left:-54px; width:54px; height:1px; background:var(--rose); animation:hintline 2.6s var(--ease) infinite}
+@keyframes hintline{0%{transform:translateX(0)}70%,100%{transform:translateX(108px)}}
+.hint.is-off{opacity:0}
+
+/* ───────── modal ───────── */
+.modal{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:clamp(14px,3vw,40px); opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s}
+.modal.on{opacity:1; visibility:visible}
+.modal-veil{position:absolute; inset:0; background:rgba(26,23,24,.34); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.sheet{
+  position:relative; width:min(680px,100%); max-height:84dvh; overflow:auto; -webkit-overflow-scrolling:touch;
+  background:var(--paper); border-radius:clamp(16px,2vw,22px); padding:clamp(22px,3.6vw,42px);
+  box-shadow:0 50px 120px -50px rgba(26,23,24,.55);
+  transform:translateY(18px) scale(.985); transition:transform .5s var(--ease);
+}
+.modal.on .sheet{transform:none}
+.sheet-x{
+  position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:50%;
+  display:grid; place-items:center; color:var(--dim); transition:background .3s, color .3s;
+}
+.sheet-x:hover{background:rgba(26,23,24,.05); color:var(--ink)}
+.sheet-x::before,.sheet-x::after{content:""; position:absolute; width:13px; height:1px; background:currentColor}
+.sheet-x::before{transform:rotate(45deg)} .sheet-x::after{transform:rotate(-45deg)}
+.sheet .m-eyebrow{font-family:var(--mono); font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); margin:0 0 10px}
+.sheet h3{margin:0; font-size:clamp(20px,2.4vw,26px); font-weight:700; letter-spacing:-.045em}
+.sheet .m-sub{margin:10px 0 0; color:var(--dim); font-size:13.5px; line-height:1.8}
+.sheet .m-note{margin:20px 0 0; padding-top:16px; border-top:1px solid var(--line); color:var(--dim-2); font-size:11.5px; line-height:1.9}
+.steps{list-style:none; margin:22px 0 0; padding:0}
+.steps li{display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line)}
+.steps li .d{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--gold)}
+.steps li .t{font-size:14px; font-weight:600; letter-spacing:-.02em}
+.steps li .s{font-size:11.5px; color:var(--dim-2); white-space:nowrap}
+.cost{width:100%; border-collapse:collapse; margin:22px 0 0}
+.cost th,.cost td{padding:11px 0; border-bottom:1px solid var(--line); font-size:13.5px; text-align:left; vertical-align:top}
+.cost th{font-weight:500; color:var(--ink-2)}
+.cost td{text-align:right; font-weight:600; letter-spacing:-.01em}
+.cost em{display:block; font-style:normal; font-weight:400; font-size:11px; color:var(--dim-2); margin-top:2px}
+.cost tr.tot th,.cost tr.tot td{border-bottom:0; padding-top:16px; font-size:15px; color:var(--ink)}
+.cost tr.tot td{color:var(--rose)}
+.m-list{list-style:none; margin:22px 0 0; padding:0}
+.m-list li{display:grid; grid-template-columns:62px 1fr; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.75; color:var(--dim)}
+.m-list li b{font-weight:600; color:var(--ink); font-size:12.5px}
+.m-list li:last-child{border-bottom:0}
+.m-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:10px 18px; margin:22px 0 0; padding:0; list-style:none}
+.m-cols li{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px}
+.m-cols li b{font-family:var(--serif); font-size:17px; font-weight:400; color:var(--rose)}
+.m-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:18px}
+.m-tags span{font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim-2); padding:5px 10px; border:1px solid var(--line); border-radius:999px}
+
+/* load-in */
+.hero .eyebrow,.hero .display,.hero .lead,.hero .band,.hero .stats{opacity:0; transform:translateY(16px); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease)}
+body.loaded .hero .eyebrow{opacity:1; transform:none; transition-delay:.1s}
+body.loaded .hero .display{opacity:1; transform:none; transition-delay:.2s}
+body.loaded .hero .lead{opacity:1; transform:none; transition-delay:.34s}
+body.loaded .hero .band{opacity:1; transform:none; transition-delay:.46s}
+body.loaded .hero .stats{opacity:1; transform:none; transition-delay:.58s}
+
+/* ───────── responsive ───────── */
+@media (max-width:1000px){
   .nav-links{display:none}
   .nav-toggle{display:flex}
-  .nav-mark{gap:0}
-  .nav-mark strong{font-size:16px; letter-spacing:.18em; white-space:nowrap}
+}
+@media (max-width:820px){
+  .scene{padding:clamp(68px,10vh,88px) var(--pad) clamp(26px,4.6vh,40px)}
+  .scene-in.split{grid-template-columns:1fr; gap:clamp(16px,2.6vh,26px); text-align:center}
+  .split .copy{align-items:center}
+  .split .lead{max-width:30em}
+  .split figure{order:-1; width:min(86%,340px); margin-inline:auto}
+  .portrait{max-height:26vh; aspect-ratio:1/1}
+  .principles{justify-content:center; gap:5px 16px; padding-top:14px; margin-top:16px}
+  .principles span{font-size:11px}
+}
+@media (max-width:760px){
+  .dots{right:auto; left:50%; top:auto; bottom:clamp(10px,1.8vh,16px); transform:translateX(-50%); flex-direction:row; gap:10px}
+  .hint{display:none}
   .nav-mark span{display:none}
-  .hero-title .line--2 em{display:none}
-  .nav-cta{display:none}
-  .hero-meta{display:none}
-  .scroll-hint{display:none}
-  .lab-row{grid-template-columns:1fr; gap:8px}
-  .regions{grid-template-columns:1fr}
-  .tags{gap:8px; padding-top:28px}
-  .tag{height:clamp(170px,38vw,220px); letter-spacing:.24em}
-  .foot-bottom{flex-direction:column; gap:10px}
+  .nav-cta{font-size:11.5px}
+  .display{letter-spacing:-.045em}
+  .hero .display{font-size:clamp(30px,8.4vw,44px)}
+  .band{aspect-ratio:16/9; max-height:30vh}
+  .stats{gap:22px}
+  .care-band{aspect-ratio:16/10; max-height:28vh}
+  .tabs{display:grid; grid-template-columns:repeat(2,1fr); gap:0 clamp(14px,5vw,24px); max-width:100%; margin-top:clamp(14px,2.2vh,22px)}
+  .tab{flex-direction:row; align-items:baseline; gap:7px; padding:clamp(7px,1.2vh,10px) 0; border-bottom:1px solid var(--line)}
+  .tab::after{display:none}
+  .tab em{font-size:8px}
+  .tab b{font-size:13.5px}
+  .tab.on em{color:var(--rose)}
+  .tab.on b{color:var(--ink)}
+  .nums{gap:clamp(16px,5vw,28px)}
+  .stat b{font-size:clamp(42px,11.6vw,58px)}
+  .stat p{font-size:11px; max-width:8.5em}
+  .row{padding:clamp(5px,0.9vh,9px) 0}
+  .rows{margin-top:clamp(10px,1.8vh,18px)}
+  .cards{grid-template-columns:repeat(2,1fr); gap:8px}
+  .card{gap:clamp(10px,2.2vh,16px); padding:13px 14px}
+  .fine{font-size:10.5px}
+  .sheet{max-height:86dvh}
+  .m-cols{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:520px){
-  .hero{min-height:92svh}
-  .hero-eyebrow{font-size:9px; letter-spacing:.18em}
-  .hero-eyebrow s{flex:0 0 18px}
-  .hero-eyebrow__en{display:none}
-  .hero-note{font-size:14px}
-  .hero-foot{gap:18px}
-  .care-tag{display:none}
-  .tag{width:52px; font-size:12.5px; letter-spacing:.2em}
-  .steps li{grid-template-columns:44px 1fr; }
-  .steps .s{display:none}
+@media (max-width:400px){
+  .nav-cta span{display:none}
+  .eyebrow{font-size:9px; letter-spacing:.24em}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
-  [data-reveal]{opacity:1; transform:none}
-  .hero-title .line > span{transform:none}
-  #page{transform:none !important; opacity:1 !important}
-  .dive-card{opacity:1 !important; clip-path:none !important}
+@media (max-height:700px) and (max-width:820px){
+  .band{max-height:24vh}
+  .care-band{max-height:22vh}
+  .split figure{max-height:24vh}
 }
+
+/* ───────── reduced motion / no-js ───────── */
+body.reduce .track{height:auto!important}
+body.reduce .stage{position:static; height:auto; overflow:visible; perspective:none}
+body.reduce .scene{position:relative; inset:auto; min-height:auto; padding-block:clamp(48px,9vw,96px); opacity:1!important; transform:none!important; visibility:visible!important}
+body.reduce .dots,body.reduce .progress,body.reduce .hint{display:none}
+body.reduce .hero .eyebrow,body.reduce .hero .display,body.reduce .hero .lead,body.reduce .hero .band,body.reduce .hero .stats{opacity:1; transform:none}
+noscript{display:block}
 </style>
+<noscript><style>
+.track{height:auto!important}
+.stage{position:static; height:auto; overflow:visible; perspective:none}
+.scene{position:relative; inset:auto; min-height:auto; padding-block:70px; opacity:1!important; transform:none!important; visibility:visible!important}
+.dots,.progress,.hint{display:none}
+</style></noscript>
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
 <header class="nav" id="nav">
-  <a class="nav-mark" href="#top" aria-label="아이드블랑 홈">
-    <strong>IE DE BLANC</strong>
-    <span>Hair Design Lab.</span>
+  <a class="nav-mark" href="#top" data-go="0" aria-label="아이드블랑 처음으로">
+    <strong>IE DE BLANC</strong><span>Hair Design Lab.</span>
   </a>
   <nav class="nav-links" aria-label="주요 메뉴">
-    <a href="#brand">브랜드</a>
-    <a href="#care">케어</a>
-    <a href="#lab">제품</a>
-    <a href="#network">네트워크</a>
-    <a href="#franchise">창업</a>
+    <a href="#brand" data-go="1">브랜드</a>
+    <a href="#care" data-go="2">케어</a>
+    <a href="#network" data-go="3">네트워크</a>
+    <a href="#lab" data-go="4">제품</a>
+    <a href="#franchise" data-go="5">창업</a>
   </nav>
-  <a class="nav-cta" href="tel:15779111"><i></i>가맹 상담</a>
-  <button class="nav-toggle" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><i></i></button>
+  <a class="nav-cta" href="tel:15779111"><i aria-hidden="true"></i>가맹 상담 <b>1577-9111</b></a>
+  <button class="nav-toggle" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i></button>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <ol>
-    <li><a href="#brand"><em>01</em>브랜드</a></li>
-    <li><a href="#care"><em>02</em>케어</a></li>
-    <li><a href="#lab"><em>03</em>제품</a></li>
-    <li><a href="#network"><em>04</em>네트워크</a></li>
-    <li><a href="#franchise"><em>05</em>창업</a></li>
-    <li><a href="#contact"><em>06</em>문의</a></li>
+    <li><button type="button" data-go="1"><em>01</em><b>브랜드</b></button></li>
+    <li><button type="button" data-go="2"><em>02</em><b>케어</b></button></li>
+    <li><button type="button" data-go="3"><em>03</em><b>네트워크</b></button></li>
+    <li><button type="button" data-go="4"><em>04</em><b>제품</b></button></li>
+    <li><button type="button" data-go="5"><em>05</em><b>창업</b></button></li>
+    <li><button type="button" data-go="6"><em>06</em><b>상담</b></button></li>
   </ol>
   <p class="menu-foot">(주)토리 · IE DE BLANC<br>1577-9111</p>
 </div>
 
-<div id="page">
+<div class="track" id="track">
+<div class="stage" id="stage">
 
-<main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" id="heroBg"><img src="assets/hero.jpg" alt="아이드블랑 살롱 내부" fetchpriority="high"></div>
-    <div class="hero-veil"></div>
-    <svg class="hero-strand" viewBox="0 0 760 1000" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="strandGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#E8A0B2" stop-opacity="0"/>
-          <stop offset="35%" stop-color="#C5A059" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#C0697E" stop-opacity=".18"/>
-        </linearGradient>
-      </defs>
-      <path d="M560 -40 C 470 180, 660 300, 540 470 C 430 620, 610 720, 500 900 C 460 960, 520 1000, 540 1040"/>
-      <path d="M640 -40 C 560 190, 730 320, 600 500 C 500 640, 680 760, 570 940"/>
-    </svg>
-
-    <div class="hero-inner">
-      <p class="hero-eyebrow"><s></s><span>아이드블랑 헤어디자인 라보라토리</span><span class="hero-eyebrow__en"><s></s> Hair Design Laboratory · Since 2011</span></p>
-      <h1 class="hero-title">
-        <span class="line"><span>IE DE</span></span>
-        <span class="line line--2"><span>BLANC</span></span>
-      </h1>
-      <div class="hero-foot">
-        <p class="hero-note">인턴 없는 <b>1:1 책임시술</b>.<br>기장과 숱으로 가격이 달라지지 않습니다.</p>
-        <div class="hero-meta">
-          <div>Salons<b>49</b></div>
-          <div>Founded<b>2011</b></div>
-          <div>Head Office<b>Ansan</b></div>
-        </div>
+  <!-- 00 HERO -->
+  <section class="scene hero" id="top" data-scene="0" aria-label="아이드블랑 소개">
+    <div class="scene-in">
+      <p class="eyebrow"><b>IE DE BLANC</b>헤어디자인 라보라토리 · Since 2011</p>
+      <h1 class="display">인턴 없는<br><em>1:1 책임시술.</em></h1>
+      <p class="lead">기장과 숱으로 가격이 달라지지 않습니다.</p>
+      <figure class="band"><img src="assets/hero.jpg" alt="아이드블랑 살롱 내부" fetchpriority="high"></figure>
+      <div class="stats">
+        <div><b>49</b><span>Salons</span></div>
+        <div><b>2011</b><span>Founded</span></div>
+        <div><b>250+</b><span>Network</span></div>
       </div>
     </div>
-    <button class="scroll-hint" id="scrollHint" type="button" aria-label="다음 섹션으로 이동">Scroll<i></i></button>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marq">
-      <span>1:1 Responsible Styling <i>✳</i></span>
-      <span>No Length Surcharge <i>✳</i></span>
-      <span>Salon-only Formula <i>✳</i></span>
-      <span>49 Salons in Korea <i>✳</i></span>
-      <span>Since 2011 <i>✳</i></span>
-      <span>Venel · Saekdam <i>✳</i></span>
-    </div>
-  </div>
-
   <!-- 01 BRAND -->
-  <section class="sec" id="brand">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-idx"><span class="idx-box">01<small>Brand</small></span></p>
-        <div>
-          <h2 class="title" data-reveal>머리는 자라고,<br><em>디자인은 남습니다.</em></h2>
-          <p class="lede" data-reveal data-delay="1">
-            아이드블랑은 미용실을 많이 여는 회사가 아니라, <strong>같은 기준으로 시술하는 회사</strong>를 만들려고 합니다.
-            지점마다 다른 손이 아니라 같은 원칙이 손님을 맞이하도록, 본사가 교육과 제품, 가격의 기준을 직접 관리합니다.
-          </p>
-          <p class="lede" data-reveal data-delay="2">
-            그래서 인턴이 대신하지 않습니다. 상담한 디자이너가 끝까지 책임지고 시술하고,
-            그 기준을 지점마다 같은 매뉴얼로 내려보냅니다.
-          </p>
+  <section class="scene" id="brand" data-scene="1" aria-label="브랜드 원칙">
+    <div class="scene-in split">
+      <div class="copy">
+        <p class="eyebrow"><b>01</b><i>The Principle</i></p>
+        <h2 class="display">머리는 자라고,<br><em>디자인은 남습니다.</em></h2>
+        <p class="lead">미용실을 많이 여는 회사가 아니라, 같은 기준으로 시술하는 회사를 만들려고 합니다. 본사가 교육과 제품, 가격의 기준을 직접 관리합니다.</p>
+        <div class="principles">
+          <span><i>01</i>1:1 책임시술</span>
+          <span><i>02</i>기장·숱 추가금 없음</span>
+          <span><i>03</i>살롱 전용 제품</span>
         </div>
       </div>
-
-      <div class="principles">
-        <article class="principle" data-reveal>
-          <span class="n">Principle 01</span>
-          <h3>1:1 책임시술</h3>
-          <p>인턴 없이, 상담한 디자이너가 시술과 마무리까지 책임집니다. 손님이 바뀌어도 결과가 흔들리지 않도록 한 사람이 끝까지 봅니다.</p>
-        </article>
-        <article class="principle" data-reveal data-delay="1">
-          <span class="n">Principle 02</span>
-          <h3>기장·숱 추가금 없음</h3>
-          <p>머리카락이 길거나 숱이 많다는 이유로 금액이 올라가지 않습니다. 표기된 가격이 곧 최종 금액입니다.</p>
-        </article>
-        <article class="principle" data-reveal data-delay="2">
-          <span class="n">Principle 03</span>
-          <h3>살롱 전용 제품</h3>
-          <p>본사가 직접 제조하고 유통하는 브넬·색담 라인을 매장에서 씁니다. 시술의 결과를 집에서 유지되는 것까지 봅니다.</p>
-        </article>
-      </div>
-
-      <div class="quote" data-reveal>
-        <p class="sec-idx idx-box"><span>Note</span></p>
-        <div>
-          <blockquote>
-            “손님이 다시 앉는 이유는 유행한 스타일이 아니라,<br>
-            내 얼굴과 내 생활에 맞는 모양이었기 때문입니다.”
-          </blockquote>
-          <cite>IE DE BLANC — Styling Principle</cite>
-        </div>
-      </div>
+      <figure class="portrait"><img src="assets/hair.jpg" alt="모발 결" loading="lazy"></figure>
     </div>
   </section>
 
   <!-- 02 CARE -->
-  <section class="sec" id="care">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-idx"><span class="idx-box">02<small>Care &amp; Style</small></span></p>
-        <div>
-          <h2 class="title" data-reveal>네 가지 시술, <em>하나의 기준</em>.</h2>
-          <p class="lede" data-reveal data-delay="1">커트부터 스타일링까지, 지점이 바뀌어도 같은 교육과 같은 제품으로 진행합니다. 상담에서 정한 방향을 시술 중에 바꾸지 않는 것도 기준입니다.</p>
-        </div>
+  <section class="scene" id="care" data-scene="2" aria-label="시술 케어">
+    <div class="scene-in">
+      <p class="eyebrow"><b>02</b><i>Care &amp; Style</i></p>
+      <h2 class="display">네 가지 시술, <em>하나의 기준</em>.</h2>
+      <div class="tabs" role="tablist" aria-label="시술 종류">
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-care="0"><em>01</em><b>커트</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-care="1"><em>02</em><b>컬러</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-care="2"><em>03</em><b>클리닉</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-care="3"><em>04</em><b>스타일링</b></button>
       </div>
-
-      <div class="care-grid">
-        <figure class="care-media" data-reveal>
-          <img src="assets/tool.jpg" alt="커트 도구" class="on" data-care-img="0">
-          <img src="assets/color.jpg" alt="컬러 스와치" data-care-img="1">
-          <img src="assets/hair.jpg" alt="모발 결" data-care-img="2">
-          <img src="assets/salon.jpg" alt="살롱 내부" data-care-img="3">
-          <figcaption class="care-tag" id="careTag">01 — Cut</figcaption>
-        </figure>
-
-        <ul class="care-list" id="careList">
-          <li class="is-on">
-            <button class="care-item" type="button" data-index="0" data-tag="01 — Cut">
-              <span class="n">01</span>
-              <span>
-                <h3>커트</h3>
-                <p>얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다. 사진보다 현장에서 오래 가는 모양으로 자릅니다.</p>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="care-item" type="button" data-index="1" data-tag="02 — Color">
-              <span class="n">02</span>
-              <span>
-                <h3>컬러</h3>
-                <p>본사 색담 컬러 라인으로 배합합니다. 톤을 올려도 모발의 결을 남기는 쪽으로, 탈색과 염색의 간격까지 설계합니다.</p>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="care-item" type="button" data-index="2" data-tag="03 — Clinic">
-              <span class="n">03</span>
-              <span>
-                <h3>클리닉</h3>
-                <p>브넬 클리닉 라인으로 결합과 수분을 나눠 넣습니다. 시술 전 처리와 후 처리의 배합을 매장 매뉴얼대로 맞춥니다.</p>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="care-item" type="button" data-index="3" data-tag="04 — Styling">
-              <span class="n">04</span>
-              <span>
-                <h3>스타일링</h3>
-                <p>드라이 방향과 제품 쓰는 순서까지 같이 알려드립니다. 다음 날 아침에 다시 재현할 수 있는 마무리만 남깁니다.</p>
-              </span>
-            </button>
-          </li>
-        </ul>
+      <div class="care-band">
+        <img class="on" src="assets/tool.jpg" alt="커트 도구" loading="lazy">
+        <img src="assets/color.jpg" alt="컬러 스와치" loading="lazy">
+        <img src="assets/hair.jpg" alt="모발 결" loading="lazy">
+        <img src="assets/salon.jpg" alt="살롱 내부" loading="lazy">
       </div>
+      <p class="care-cap" id="careCap">얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다.</p>
     </div>
   </section>
 
-  <!-- 03 LAB -->
-  <section class="sec lab" id="lab">
-    <div class="lab-bg"><img src="assets/product.jpg" alt=""></div>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-idx"><span class="idx-box">03<small>The Lab</small></span></p>
-        <div>
-          <h2 class="title" data-reveal>매장에서 쓰는 제품을,<br><em>본사가 만듭니다.</em></h2>
-          <p class="lede" data-reveal data-delay="1">아이드블랑의 본사는 헤어제품을 직접 제조하고 유통합니다. 현장에서 먼저 쓰고, 살롱의 손에 맞춰 고쳐온 라인을 매장에 내려보냅니다.</p>
-        </div>
+  <!-- 03 NETWORK / NUMBERS -->
+  <section class="scene" id="network" data-scene="3" aria-label="네트워크 규모">
+    <div class="scene-in">
+      <p class="eyebrow"><b>03</b><i>The Network</i></p>
+      <h2 class="display">전국 <span class="hl">49</span>개 살롱이<br>같은 기준으로.</h2>
+      <div class="nums">
+        <div class="stat"><b><span data-count="49">0</span></b><u>Salons</u><p>가맹점 · 2025년 말</p></div>
+        <div class="stat"><b><span data-count="250">0</span><em>+</em></b><u>Network</u><p>본사 제품이 들어간 살롱</p></div>
+        <div class="stat"><b><span data-count="45">0</span></b><u>Days</u><p>상담부터 개점까지</p></div>
       </div>
-
-      <div class="lab-rows">
-        <div class="lab-row" data-reveal><p class="nm">VENEL 클리닉케어 샴푸<i>Venel</i></p><p class="ds">두피 각질과 고영양에 집중한 후속 홈케어. 살롱 시술 뒤 집에서 쓰는 쪽으로 잡았습니다.</p></div>
-        <div class="lab-row" data-reveal data-delay="1"><p class="nm">VENEL 애씨드 샴푸<i>Venel</i></p><p class="ds">무실리콘·무설페이트·pH 5.5 약산성. 시술 직후 겉도는 모발의 진정과 데일리 수분을 담당합니다.</p></div>
-        <div class="lab-row" data-reveal data-delay="1"><p class="nm">오일플렉스<i>Bond · Cross-link</i></p><p class="ds">결합과 가교를 잡는 처리제. 약제에 섞을 때는 총량의 3~5% 이내로 제한합니다.</p></div>
-        <div class="lab-row" data-reveal data-delay="2"><p class="nm">CLPP + 오일플렉스 9:1<i>Finishing</i></p><p class="ds">시술 마무리 배합. 색이 빠진 모발의 표면을 정리하는 단계에 씁니다.</p></div>
-        <div class="lab-row" data-reveal data-delay="2"><p class="nm">임팩트 01 · 02 · 03<i>Impact</i></p><p class="ds">케라틴 전처리 · 콜라겐 경화 · 등전점과 잔류 알칼리 제거. 시술 단계별로 나눠 씁니다.</p></div>
-        <div class="lab-row" data-reveal data-delay="3"><p class="nm">색담 컬러<i>Saekdam</i></p><p class="ds">살롱 안에 들어가는 숍인숍 컬러 브랜드. 별도 간판 없이 매장 단위로 운영합니다.</p></div>
-      </div>
-      <p class="lab-note">본사 제조·유통 라인 · 매장 공급 기준</p>
+      <button class="link-btn" type="button" data-open="regions"><span>지역별</span>가맹점 보기</button>
     </div>
   </section>
 
-  <!-- 04 NETWORK -->
-  <section class="sec" id="network">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-idx"><span class="idx-box">04<small>Network</small></span></p>
-        <div>
-          <h2 class="title" data-reveal>전국 49개 살롱이<br><em>같은 기준으로</em> 움직입니다.</h2>
-          <p class="lede" data-reveal data-delay="1">2021년 가맹사업을 시작한 뒤 매년 매장이 늘었고, 2025년에는 계약 종료도 해지도 없었습니다. 지점이 늘어도 기준이 풀리지 않는 것이 본사가 보는 성과입니다.</p>
+  <!-- 04 LAB / PRODUCTS -->
+  <section class="scene" id="lab" data-scene="4" aria-label="본사 제품 라인">
+    <div class="scene-in split">
+      <div class="copy">
+        <p class="eyebrow"><b>04</b><i>The Lab</i></p>
+        <h2 class="display">매장에서 쓰는 제품을,<br><em>본사가 만듭니다.</em></h2>
+        <div class="rows">
+          <button class="row" type="button" data-open="p-venel-clinic"><b>VENEL 클리닉케어 샴푸</b><i>Venel</i></button>
+          <button class="row" type="button" data-open="p-venel-acid"><b>VENEL 애씨드 샴푸</b><i>Venel</i></button>
+          <button class="row" type="button" data-open="p-oilplex"><b>오일플렉스</b><i>Bond</i></button>
+          <button class="row" type="button" data-open="p-clpp"><b>CLPP + 오일플렉스 9:1</b><i>Finishing</i></button>
+          <button class="row" type="button" data-open="p-impact"><b>임팩트 01 · 02 · 03</b><i>Impact</i></button>
+          <button class="row" type="button" data-open="p-saekdam"><b>색담 컬러</b><i>Saekdam</i></button>
         </div>
       </div>
-
-      <div class="net-grid">
-        <div class="big-set">
-          <div class="big-item" data-reveal>
-            <div class="big"><span data-count="49">0</span><sup>Salons</sup></div>
-            <p>가맹점 수 · 2025년 말<span>공정거래위원회 정보공개서</span></p>
-          </div>
-          <div class="big-item" data-reveal data-delay="1">
-            <div class="big"><span data-count="250" data-suffix="+">0</span><sup>Network</sup></div>
-            <p>본사 제품과 컬러 라인이 들어간 전국 살롱 네트워크<span>본사 공급 기준</span></p>
-          </div>
-          <div class="big-item" data-reveal data-delay="2">
-            <div class="big"><span data-count="45">0</span><sup>Days</sup></div>
-            <p>상담부터 개점까지 걸리는 시간<span>정보공개서 9단계 기준</span></p>
-          </div>
-        </div>
-
-        <div class="net-map" data-reveal data-delay="1">
-          <h3>지역별 가맹점</h3>
-          <p class="cap">49 dots — one dot, one salon · 2025</p>
-          <div class="dots" id="dots" aria-hidden="true"></div>
-          <ul class="regions" id="regions">
-            <li><button type="button" data-r="경기"><span>경기</span><b>13</b></button></li>
-            <li><button type="button" data-r="대구"><span>대구</span><b>7</b></button></li>
-            <li><button type="button" data-r="충남"><span>충남</span><b>5</b></button></li>
-            <li><button type="button" data-r="서울"><span>서울</span><b>4</b></button></li>
-            <li><button type="button" data-r="경북"><span>경북</span><b>4</b></button></li>
-            <li><button type="button" data-r="경남"><span>경남</span><b>4</b></button></li>
-            <li><button type="button" data-r="충북"><span>충북</span><b>3</b></button></li>
-            <li><button type="button" data-r="부산"><span>부산</span><b>2</b></button></li>
-            <li><button type="button" data-r="인천"><span>인천</span><b>2</b></button></li>
-            <li><button type="button" data-r="울산"><span>울산</span><b>2</b></button></li>
-            <li><button type="button" data-r="광주"><span>광주</span><b>1</b></button></li>
-            <li><button type="button" data-r="대전"><span>대전</span><b>1</b></button></li>
-            <li><button type="button" data-r="강원"><span>강원</span><b>1</b></button></li>
-          </ul>
-          <p class="dots-note">지역을 누르면 해당 지역 매장이 표시됩니다. 수치는 공정거래위원회 정보공개서(2026년 등록, 2025년 실적) 기준입니다.</p>
-        </div>
-      </div>
+      <figure class="portrait"><img src="assets/product.jpg" alt="본사 제품 라인" loading="lazy"></figure>
     </div>
   </section>
 
   <!-- 05 FRANCHISE -->
-  <section class="sec" id="franchise">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-idx"><span class="idx-box">05<small>Franchise</small></span></p>
-        <div class="fr-head">
-          <h2 class="title" data-reveal>창업은,<br><em>시스템을 사는 일</em>입니다.</h2>
-          <p class="lede" data-reveal data-delay="1">상담부터 개점까지 평균 45일. 본사가 상권을 함께 보고, 같은 기준으로 매장을 세팅합니다. 아래 네 가지 중 궁금한 항목을 눌러 확인하세요.</p>
-        </div>
-      </div>
-
-      <div class="fr-grid">
-        <div class="tags" role="tablist" aria-label="창업 안내 항목">
-          <button class="tag on" role="tab" aria-selected="true" aria-controls="p-0" id="t-0" type="button"><span>가맹절차</span></button>
-          <button class="tag" role="tab" aria-selected="false" aria-controls="p-1" id="t-1" type="button"><span>창업비용</span></button>
-          <button class="tag" role="tab" aria-selected="false" aria-controls="p-2" id="t-2" type="button"><span>숍인숍</span></button>
-          <button class="tag" role="tab" aria-selected="false" aria-controls="p-3" id="t-3" type="button"><span>운영지원</span></button>
-        </div>
-
-        <div class="panels">
-          <article class="panel on" id="p-0" role="tabpanel" aria-labelledby="t-0">
-            <h3>가맹 절차</h3>
-            <p class="p-sub">문의부터 개점까지 9단계, 평균 45일가량 걸립니다. 상권 분석과 도면 협의가 겹치지 않게 일정을 먼저 잡습니다.</p>
-            <ol class="steps">
-              <li><span class="d">D-45</span><span class="t">가맹 문의 · 상담</span><span class="s">정보공개서 제공</span></li>
-              <li><span class="d">D-45</span><span class="t">입지 선정 · 상권 분석</span><span class="s">현장 조사</span></li>
-              <li><span class="d">D-34</span><span class="t">가맹계약 체결</span><span class="s">가맹금 예치</span></li>
-              <li><span class="d">D-27</span><span class="t">점포 실측 · 설계</span><span class="s">도면 협의</span></li>
-              <li><span class="d">D-24</span><span class="t">공사 착수 · 인테리어</span><span class="s">약 20일</span></li>
-              <li><span class="d">D-7</span><span class="t">점포 운영 교육 · 홍보</span><span class="s">2일</span></li>
-              <li><span class="d">D-day</span><span class="t">개점 · 영업 시작</span><span class="s">예치가맹금 수령</span></li>
-            </ol>
-            <p class="p-note">계약 전 정보공개서를 먼저 드립니다. 가맹사업법에 따라 정보공개서를 받은 날부터 14일이 지나야 계약과 가맹금 수령이 가능합니다.</p>
-          </article>
-
-          <article class="panel" id="p-1" role="tabpanel" aria-labelledby="t-1">
-            <h3>창업 비용</h3>
-            <p class="p-sub">공정거래위원회에 등록된 정보공개서 기준 금액입니다. 실제 견적은 입지와 면적, 본사 협의로 확정됩니다.</p>
-            <table class="cost">
-              <tbody>
-                <tr><th>가맹비</th><td>1,100만원</td></tr>
-                <tr><th>교육비</th><td>110만원</td></tr>
-                <tr><th>보증금 <em>계약 종료 시 반환</em></th><td>500만원</td></tr>
-                <tr><th>인테리어 <em>기준 231㎡</em></th><td>1억 1,000만원<br>~ 1억 3,000만원</td></tr>
-                <tr class="tot"><th>총 창업비용</th><td>약 2억 578만원</td></tr>
-              </tbody>
-            </table>
-            <p class="p-note">계약 기간은 최초 1년, 연장 2년입니다. 임대 보증금·권리금·운영자금은 위 금액에 포함되지 않습니다. 2025년 가맹점 평균 매출액은 연 2억 9,981만원(정보공개서)이며, 매출은 입지와 규모에 따라 차이가 큽니다.</p>
-          </article>
-
-          <article class="panel" id="p-2" role="tabpanel" aria-labelledby="t-2">
-            <h3>숍인숍</h3>
-            <p class="p-body">이미 매장을 운영하고 있다면, 새로 간판을 다는 방식보다 <b>컬러 라인을 얹는 방식</b>이 빠를 때가 많습니다. 본사의 색담 컬러 브랜드는 기존 살롱 안에 들어가는 숍인숍 구조로 운영됩니다.</p>
-            <ul class="p-list">
-              <li><b>공간</b>염색실이나 컬러 바 하나면 시작할 수 있습니다. 매장 구조를 크게 바꾸지 않습니다.</li>
-              <li><b>제품</b>본사가 공급하는 컬러 라인과 산화제를 매장 단위로 운영합니다.</li>
-              <li><b>교육</b>배합과 톤 설계를 본사 기준으로 교육합니다.</li>
-              <li><b>확장</b>컬러 매출이 자리를 잡으면 아이드블랑 가맹 전환을 따로 상담합니다.</li>
-            </ul>
-          </article>
-
-          <article class="panel" id="p-3" role="tabpanel" aria-labelledby="t-3">
-            <h3>운영 지원</h3>
-            <p class="p-sub">매장이 문을 연 뒤에 실제로 손이 가는 부분을 본사가 맡습니다.</p>
-            <ul class="p-list">
-              <li><b>교육</b>1:1 책임시술 기준과 시술 매뉴얼. 신규 디자이너 승급 교육까지 같은 기준으로 진행합니다.</li>
-              <li><b>제품</b>브넬·색담 라인을 본사에서 직접 공급합니다. 매장별 재고와 발주는 핸즈 수발주로 처리합니다.</li>
-              <li><b>마케팅</b>네이버 플레이스와 블로그·검색 노출 세팅, 매장별 콘텐츠 가이드를 지원합니다.</li>
-              <li><b>평가</b>연말 아이드블랑 어워즈로 지점 성과를 공유합니다. 잘된 매장의 운영 방식을 다시 매뉴얼에 넣습니다.</li>
-            </ul>
-          </article>
-        </div>
+  <section class="scene" id="franchise" data-scene="5" aria-label="가맹 창업 안내">
+    <div class="scene-in">
+      <p class="eyebrow"><b>05</b><i>Franchise</i></p>
+      <h2 class="display">창업은,<br><em>시스템을 사는 일입니다.</em></h2>
+      <p class="lead">상담부터 개점까지 평균 45일. 네 가지 중 궁금한 항목을 눌러 확인하세요.</p>
+      <div class="cards">
+        <button class="card" type="button" data-open="f-steps"><em>01</em><b>가맹 절차</b><span>9단계 · 45일</span></button>
+        <button class="card" type="button" data-open="f-cost"><em>02</em><b>창업 비용</b><span>정보공개서 기준</span></button>
+        <button class="card" type="button" data-open="f-shop"><em>03</em><b>숍인숍</b><span>컬러 라인</span></button>
+        <button class="card" type="button" data-open="f-support"><em>04</em><b>운영 지원</b><span>교육·제품·마케팅</span></button>
       </div>
     </div>
   </section>
 
   <!-- 06 CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-bg"><img src="assets/salon.jpg" alt=""></div>
-    <div class="wrap">
-      <h2 data-reveal>당신의 동네에,<br><em>다음 매장</em>을.</h2>
-      <p class="sub" data-reveal data-delay="1">상권을 보고 싶은 동네가 있다면 알려주세요. 본사에서 함께 보고, 숫자로 설명드립니다.</p>
-      <div class="cta-row" data-reveal data-delay="2">
-        <a class="btn btn--solid" href="tel:15779111">가맹 상담 1577-9111</a>
+  <section class="scene" id="contact" data-scene="6" aria-label="가맹 상담 문의">
+    <div class="scene-in">
+      <p class="eyebrow"><b>06</b><i>Contact</i></p>
+      <h2 class="display">당신의 동네에,<br><em>다음 매장을.</em></h2>
+      <p class="lead">상권을 보고 싶은 동네가 있다면 알려주세요.<br>본사에서 숫자로 설명드립니다.</p>
+      <div class="cta-row">
+        <a class="btn btn--solid" href="tel:15779111">가맹 상담 <small>1577-9111</small></a>
         <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EB%A1%9C%20204" target="_blank" rel="noopener">본사 위치 보기</a>
       </div>
-      <p class="fine">경기도 안산시 단원구 한양대학로 204 · (주)토리 아이드블랑 본사<br>가맹계약 전에 정보공개서를 제공합니다.<br>가까운 지점 예약은 네이버에서 ‘아이드블랑 + 지역명’으로 검색하세요.</p>
+      <p class="fine">
+        <b>(주)토리</b> · 대표 이영주 · 사업자등록번호 140-81-55476<br>
+        경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 1577-9111<br>
+        가맹계약 전에 정보공개서를 제공합니다. · © 2026 IE DE BLANC
+      </p>
     </div>
   </section>
-</main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <p class="foot-mark">IE DE BLANC<span>아이드블랑 헤어디자인 라보라토리</span></p>
-      </div>
-      <div class="foot-info">
-        <b>(주)토리</b> · 대표 이영주 · 사업자등록번호 140-81-55476<br>
-        경기도 안산시 단원구 한양대학로 204 (고잔동)<br>
-        대표전화 <b>1577-9111</b> · 가맹사업 개시 2021.01.01 · 정보공개서 등록번호 20211929
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <p>© 2026 IE DE BLANC. All rights reserved.</p>
-      <p>가맹점 수·비용·매출은 공정거래위원회 정보공개서(2026년 등록, 2025년 실적) 기준</p>
-    </div>
-  </div>
-</footer>
+</div><!-- /stage -->
+</div><!-- /track -->
 
-</div><!-- /#page -->
+<nav class="dots" id="dots" aria-label="장면 이동"></nav>
 
-<div class="dive" id="dive" aria-hidden="true">
-  <div class="dive-veil"></div>
-  <div class="dive-card" id="diveCard" role="dialog" aria-modal="true" aria-label="상세 보기" aria-hidden="true" tabindex="-1">
-    <button class="dive-x" id="diveX" type="button" aria-label="닫기"></button>
-    <div class="dive-inner" id="diveInner"></div>
+<div class="hint" id="hint" aria-hidden="true">Scroll<i></i></div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-veil" data-close></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <button class="sheet-x" type="button" data-close aria-label="닫기"></button>
+    <div id="sheetBody"></div>
   </div>
 </div>
 
 <script>
 (function(){
   "use strict";
+
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  var NUM_SCENE = 3, numRun = false;
+  var N = scenes.length;
+  var track = document.getElementById("track");
+  var stage = document.getElementById("stage");
+  var bar = document.getElementById("bar");
+  var nav = document.getElementById("nav");
+  var dotsBox = document.getElementById("dots");
+  var hint = document.getElementById("hint");
+  var vh = window.innerHeight;
+
+  var T = 0.65;        // half-travel of one scene transition, in scene units
+  var IN_Z = -1250;    // entering depth  (≈0.55× at far end)
+  var OUT_Z = 1250;    // exiting height (≈1.65× when faded out)
+  var PERSP = 1500;
+
+  if (reduce) document.body.classList.add("reduce");
   document.body.classList.add("loaded");
 
-  /* nav state + progress */
-  var nav = document.getElementById("nav");
-  var bar = document.getElementById("bar");
-  var heroBg = document.getElementById("heroBg");
-  var ticking = false;
-  function onScroll(){
-    var y = window.scrollY || window.pageYOffset;
-    nav.classList.toggle("is-stuck", y > 40);
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
-    if (heroBg && !reduce && y < window.innerHeight * 1.3) {
-      heroBg.style.transform = "translate3d(0," + (y * 0.18) + "px,0)";
-    }
-    ticking = false;
+  /* ---------- viewport + track ---------- */
+  function layout(){
+    vh = window.innerHeight;
+    document.documentElement.style.setProperty("--vh", vh + "px");
+    track.style.height = (reduce ? "" : (N * vh) + "px");
+    render();
   }
-  window.addEventListener("scroll", function(){
-    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
-  }, {passive:true});
-  onScroll();
 
-  /* menu */
+  /* ---------- dots ---------- */
+  var dotEls = [];
+  scenes.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", (i + 1) + "번째 장면으로 이동");
+    b.addEventListener("click", function(){ goTo(i); });
+    dotsBox.appendChild(b);
+    dotEls.push(b);
+  });
+
+  /* ---------- scroll → zoom ---------- */
+  var p = 0, active = -1, queued = false;
+
+  function smoothstep(a, b, x){
+    var t = (x - a) / (b - a);
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    return t * t * (3 - 2 * t);
+  }
+
+  function place(el, z, op){
+    el.style.transform = "translate3d(0,0," + z.toFixed(1) + "px)";
+    el.style.opacity = op.toFixed(3);
+  }
+
+  function render(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    p = Math.max(0, Math.min(N - 1, y / vh));
+
+    if (bar) bar.style.width = (N > 1 ? (p / (N - 1)) * 100 : 0).toFixed(2) + "%";
+    if (nav) nav.classList.toggle("is-stuck", y > vh * 0.06);
+    if (hint) hint.classList.toggle("is-off", p > 0.08);
+
+    if (reduce) return;
+
+    for (var i = 0; i < N; i++){
+      var el = scenes[i];
+      var d = p - i;
+      var ad = Math.abs(d);
+
+      if (ad >= 0.72){
+        el.style.visibility = "hidden";
+        el.style.opacity = "0";
+        el.style.transform = "translate3d(0,0," + (d > 0 ? OUT_Z : IN_Z) + "px)";
+        el.setAttribute("aria-hidden", "true");
+        if ("inert" in el) el.inert = true;
+        continue;
+      }
+
+      var t = Math.min(1, ad / 0.65), z, ty, op;
+      if (d >= 0){
+        z = OUT_Z * Math.pow(t, 3.0);
+        ty = -14 * smoothstep(0.10, 0.90, t);
+        /* 현재 장면: 넘어가며 카메라 쪽으로 커지고, 마지막 구간에서만 빠르게 사라진다 */
+        op = 1 - smoothstep(0.28, 0.50, ad);
+      } else {
+        z = IN_Z * Math.pow(t, 1.35);
+        ty = 18 * smoothstep(0.20, 1.0, t);
+        /* 다음 장면: 안쪽 깊은 곳에서 희미하게 나타나 0.66배쯤에서 또렷해진다 */
+        op = 1 - smoothstep(0.50, 0.72, ad);
+      }
+
+      el.style.visibility = "visible";
+      place(el, z, op);
+      el.style.setProperty("--ty", ty.toFixed(1) + "px");
+      el.style.zIndex = d >= 0 ? "60" : "40";
+      el.setAttribute("aria-hidden", ad > 0.34 ? "true" : "false");
+      if ("inert" in el) el.inert = ad > 0.34;
+    }
+
+    var near = Math.round(p);
+    if (near !== active){
+      active = near;
+      updateChrome(active);
+    }
+    if (NUM_SCENE > -1){
+      var nd = Math.abs(p - NUM_SCENE);
+      if (nd < 0.42 && !numRun){ numRun = true; countUp(); }
+      else if (nd > 0.62 && numRun){ numRun = false; }
+    }
+  }
+
+  function updateChrome(i){
+    dotEls.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+    document.querySelectorAll(".nav-links a").forEach(function(a){
+      a.classList.toggle("is-on", Number(a.getAttribute("data-go")) === i);
+    });
+
+  }
+
+  /* ---------- count up ---------- */
+  function countUp(){
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var to = Number(el.getAttribute("data-count"));
+      var t0 = performance.now(), dur = 1100;
+      function step(now){
+        var k = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e).toLocaleString("en-US");
+        if (k < 1) requestAnimationFrame(step);
+      }
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- go ---------- */
+  var isSmooth = true;
+  function goTo(i){
+    i = Math.max(0, Math.min(N - 1, i));
+    closeMenu();
+    window.scrollTo({ top: i * vh, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  document.addEventListener("click", function(e){
+    var g = e.target.closest("[data-go]");
+    if (g){
+      e.preventDefault();
+      goTo(Number(g.getAttribute("data-go")));
+    }
+  });
+
+  window.addEventListener("scroll", function(){
+    if (!queued){ queued = true; requestAnimationFrame(function(){ queued = false; render(); }); }
+  }, { passive: true });
+  window.addEventListener("resize", layout, { passive: true });
+  window.addEventListener("orientationchange", function(){ setTimeout(layout, 180); });
+
+  /* ---------- menu ---------- */
   var menuBtn = document.getElementById("menuBtn");
   var menu = document.getElementById("menu");
-  function setMenu(open){
-    document.body.classList.toggle("menu-open", open);
+  function closeMenu(){
+    document.body.classList.remove("menu-open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    if (menu) menu.setAttribute("aria-hidden", "true");
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function(){
+    var open = document.body.classList.toggle("menu-open");
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
     menu.setAttribute("aria-hidden", open ? "false" : "true");
-  }
-  menuBtn.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
-  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
-
-  /* reveal */
-  var revs = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduce) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, {rootMargin:"0px 0px -12% 0px", threshold:.12});
-    revs.forEach(function(el){ io.observe(el); });
-  } else {
-    revs.forEach(function(el){ el.classList.add("in"); });
-  }
-
-  /* count up */
-  var counters = document.querySelectorAll("[data-count]");
-  function runCount(el){
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    var suffix = el.getAttribute("data-suffix") || "";
-    if (isNaN(target)) return;
-    if (reduce || target === 0) { el.textContent = target + suffix; return; }
-    var start = performance.now(), dur = 1400;
-    function step(t){
-      var p = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  if ("IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { runCount(en.target); cio.unobserve(en.target); }
-      });
-    }, {threshold:.5});
-    counters.forEach(function(el){ cio.observe(el); });
-  } else {
-    counters.forEach(runCount);
-  }
-
-  /* care list / image switch */
-  var imgs = document.querySelectorAll("[data-care-img]");
-  var careItems = document.querySelectorAll(".care-item");
-  var careTag = document.getElementById("careTag");
-  function selectCare(i){
-    imgs.forEach(function(im){ im.classList.toggle("on", im.getAttribute("data-care-img") === String(i)); });
-    document.querySelectorAll("#careList li").forEach(function(li){
-      li.classList.toggle("is-on", li.querySelector(".care-item").getAttribute("data-index") === String(i));
-    });
-    var btn = document.querySelector('.care-item[data-index="' + i + '"]');
-    if (btn && careTag) careTag.textContent = btn.getAttribute("data-tag");
-  }
-  careItems.forEach(function(btn){
-    var i = btn.getAttribute("data-index");
-    btn.addEventListener("mouseenter", function(){ selectCare(i); });
-    btn.addEventListener("focus", function(){ selectCare(i); });
-    btn.addEventListener("click", function(){ selectCare(i); });
   });
 
-  /* dots + regions */
-  var regionData = [
-    ["경기",13],["대구",7],["충남",5],["서울",4],["경북",4],["경남",4],["충북",3],
-    ["부산",2],["인천",2],["울산",2],["광주",1],["대전",1],["강원",1]
+  /* ---------- care tabs ---------- */
+  var careImgs = document.querySelectorAll(".care-band img");
+  var careCap = document.getElementById("careCap");
+  var careCopy = [
+    "얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다.",
+    "색담 컬러 라인으로 배합하고, 탈색과 염색의 간격까지 설계합니다.",
+    "브넬 클리닉 라인으로 결합과 수분을 나눠 넣습니다.",
+    "다음 날 아침에도 재현되는 마무리만 남깁니다."
   ];
-  var dotsWrap = document.getElementById("dots");
-  var dotEls = [];
-  if (dotsWrap) {
-    regionData.forEach(function(r){
-      for (var i = 0; i < r[1]; i++) {
-        var d = document.createElement("span");
-        d.className = "dot" + (r[0] === "" ? " dim" : "");
-        d.setAttribute("data-r", r[0]);
-        dotsWrap.appendChild(d);
-        dotEls.push(d);
-      }
-    });
-  }
-  document.querySelectorAll("#regions button").forEach(function(btn){
-    function hi(on){
-      var r = btn.getAttribute("data-r");
-      btn.classList.toggle("on", on);
-      dotEls.forEach(function(d){
-        var hit = d.getAttribute("data-r") === r;
-        d.classList.toggle("hot", on && hit);
-        d.classList.toggle("dim", on && !hit);
-      });
-    }
-    btn.addEventListener("mouseenter", function(){ hi(true); });
-    btn.addEventListener("mouseleave", function(){ hi(false); });
+  document.querySelectorAll("[data-care]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var was = btn.classList.contains("on");
-      document.querySelectorAll("#regions button").forEach(function(b){ b.classList.remove("on"); });
-      dotEls.forEach(function(d){ d.classList.remove("hot","dim"); });
-      if (!was) hi(true);
-    });
-  });
-
-  /* franchise tabs */
-  var tags = document.querySelectorAll(".tag");
-  var panels = document.querySelectorAll(".panel");
-  function selectTab(i){
-    tags.forEach(function(t, k){
-      t.classList.toggle("on", k === i);
-      t.setAttribute("aria-selected", k === i ? "true" : "false");
-    });
-    panels.forEach(function(p, k){ p.classList.toggle("on", k === i); });
-  }
-  tags.forEach(function(t, i){
-    t.addEventListener("click", function(){ selectTab(i); });
-    t.addEventListener("keydown", function(e){
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); selectTab((i + 1) % tags.length); tags[(i + 1) % tags.length].focus(); }
-      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); var p = (i - 1 + tags.length) % tags.length; selectTab(p); tags[p].focus(); }
-    });
-  });
-
-  /* marquee duplicate for seamless loop */
-  var marq = document.getElementById("marq");
-  if (marq) { marq.innerHTML += marq.innerHTML; }
-})();
-</script>
-<script>
-/* ============================================================
-   CINEMATIC ZOOM-DIVE — click dives into the destination
-   ============================================================ */
-(function(){
-  "use strict";
-
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduce = reduceMQ.matches;
-  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", function(e){ reduce = e.matches; });
-
-  var fineMQ = window.matchMedia("(hover:hover) and (pointer:fine)");
-  var page = document.getElementById("page");
-  var OUT_MS = 230, IN_MS = 330, CARD_MS = 540;
-  var diving = false;
-
-  /* ---------- 1. section dive (nav · mobile menu · hero · CTA) ---------- */
-  function targetY(el){
-    var navEl = document.getElementById("nav");
-    var off = navEl ? Math.round(navEl.getBoundingClientRect().height) + 14 : 72;
-    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    return Math.max(0, Math.min(top, max));
-  }
-  function scrollInstant(y){
-    var html = document.documentElement, prev = html.style.scrollBehavior;
-    html.style.scrollBehavior = "auto";
-    window.scrollTo(0, y);
-    html.style.scrollBehavior = prev;
-  }
-  function setOrigin(y){
-    if (page) page.style.transformOrigin = "50% " + Math.round(y + window.innerHeight / 2) + "px";
-  }
-  function diveTo(el){
-    if (!el) return;
-    if (reduce) { scrollInstant(targetY(el)); return; }
-    if (diving) return;
-    diving = true;
-    setOrigin(window.pageYOffset || 0);
-    document.body.classList.add("dive-out");
-    window.setTimeout(function(){
-      var y = targetY(el);
-      scrollInstant(y);
-      setOrigin(y);
-      document.body.classList.remove("dive-out");
-      document.body.classList.add("dive-in");
-      void page.offsetWidth;
-      requestAnimationFrame(function(){
-        document.body.classList.remove("dive-in");
-        window.setTimeout(function(){ diving = false; }, IN_MS + 60);
+      var i = Number(btn.getAttribute("data-care"));
+      document.querySelectorAll("[data-care]").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
       });
-    }, OUT_MS);
-  }
-
-  document.querySelectorAll('.nav a[href^="#"], .menu a[href^="#"]').forEach(function(a){
-    a.addEventListener("click", function(e){
-      var href = a.getAttribute("href");
-      var el = href && href.length > 1 ? document.getElementById(href.slice(1)) : null;
-      if (!el) return;
-      e.preventDefault();
-      if (a.closest(".menu")) window.setTimeout(function(){ diveTo(el); }, 250);
-      else diveTo(el);
+      careImgs.forEach(function(img, k){ img.classList.toggle("on", k === i); });
+      if (careCap) careCap.textContent = careCopy[i];
     });
   });
 
-  var hint = document.getElementById("scrollHint");
-  if (hint) hint.addEventListener("click", function(){ diveTo(document.getElementById("brand")); });
+  /* ---------- modal ---------- */
+  var modal = document.getElementById("modal");
+  var sheet = document.getElementById("sheet");
+  var sheetBody = document.getElementById("sheetBody");
+  var lastFocus = null;
 
-  var navCta = document.querySelector(".nav-cta");
-  if (navCta) navCta.addEventListener("click", function(e){
-    if (!fineMQ.matches) return;                 /* touch : keep tel: */
-    e.preventDefault();
-    diveTo(document.getElementById("contact"));
-  });
+  var M = {
+    "regions": {
+      eyebrow: "Network",
+      title: "지역별 가맹점",
+      sub: "49개 살롱 · 2025년 말 기준. 공정거래위원회 정보공개서(2026년 등록, 2025년 실적) 기준입니다.",
+      body: '<ul class="m-cols">' +
+        [["경기",13],["대구",7],["충남",5],["서울",4],["경북",4],["경남",4],["충북",3],["부산",2],["인천",2],["울산",2],["광주",1],["대전",1],["강원",1]]
+          .map(function(r){ return '<li><span>' + r[0] + '</span><b>' + r[1] + '</b></li>'; }).join("") +
+        '</ul>'
+    },
+    "p-venel-clinic": { eyebrow: "Venel", title: "VENEL 클리닉케어 샴푸", sub: "두피 각질과 고영양에 집중한 후속 홈케어. 살롱 시술 뒤 집에서 쓰는 쪽으로 잡았습니다." },
+    "p-venel-acid": { eyebrow: "Venel", title: "VENEL 애씨드 샴푸", sub: "무실리콘·무설페이트·pH 5.5 약산성. 시술 직후 겉도는 모발의 진정과 데일리 수분을 담당합니다." },
+    "p-oilplex": { eyebrow: "Bond · Cross-link", title: "오일플렉스", sub: "결합과 가교를 잡는 처리제. 약제에 섞을 때는 총량의 3~5% 이내로 제한합니다." },
+    "p-clpp": { eyebrow: "Finishing", title: "CLPP + 오일플렉스 9:1", sub: "시술 마무리 배합. 색이 빠진 모발의 표면을 정리하는 단계에 씁니다." },
+    "p-impact": { eyebrow: "Impact 01 · 02 · 03", title: "임팩트", sub: "케라틴 전처리 · 콜라겐 경화 · 등전점과 잔류 알칼리 제거. 시술 단계별로 나눠 씁니다." },
+    "p-saekdam": { eyebrow: "Saekdam", title: "색담 컬러", sub: "살롱 안에 들어가는 숍인숍 컬러 브랜드. 별도 간판 없이 매장 단위로 운영합니다." },
+    "f-steps": {
+      eyebrow: "Franchise 01",
+      title: "가맹 절차",
+      sub: "문의부터 개점까지 9단계, 평균 45일가량 걸립니다. 상권 분석과 도면 협의가 겹치지 않게 일정을 먼저 잡습니다.",
+      body: '<ol class="steps">' +
+        [["D-45","가맹 문의 · 상담","정보공개서 제공"],["D-45","입지 선정 · 상권 분석","현장 조사"],["D-34","가맹계약 체결","가맹금 예치"],["D-27","점포 실측 · 설계","도면 협의"],["D-24","공사 착수 · 인테리어","약 20일"],["D-7","점포 운영 교육 · 홍보","2일"],["D-day","개점 · 영업 시작","예치가맹금 수령"]]
+          .map(function(s){ return '<li><span class="d">' + s[0] + '</span><span class="t">' + s[1] + '</span><span class="s">' + s[2] + '</span></li>'; }).join("") +
+        '</ol><p class="m-note">계약 전 정보공개서를 먼저 드립니다. 가맹사업법에 따라 정보공개서를 받은 날부터 14일이 지나야 계약과 가맹금 수령이 가능합니다.</p>'
+    },
+    "f-cost": {
+      eyebrow: "Franchise 02",
+      title: "창업 비용",
+      sub: "공정거래위원회에 등록된 정보공개서 기준 금액입니다. 실제 견적은 입지와 면적, 본사 협의로 확정됩니다.",
+      body: '<table class="cost"><tbody>' +
+        '<tr><th>가맹비</th><td>1,100만원</td></tr>' +
+        '<tr><th>교육비</th><td>110만원</td></tr>' +
+        '<tr><th>보증금<em>계약 종료 시 반환</em></th><td>500만원</td></tr>' +
+        '<tr><th>인테리어<em>기준 231㎡</em></th><td>1억 1,000만원<br>~ 1억 3,000만원</td></tr>' +
+        '<tr class="tot"><th>총 창업비용</th><td>약 2억 578만원</td></tr>' +
+        '</tbody></table><p class="m-note">계약 기간은 최초 1년, 연장 2년입니다. 임대 보증금·권리금·운영자금은 위 금액에 포함되지 않습니다. 2025년 가맹점 평균 매출액은 연 2억 9,981만원(정보공개서)이며, 매출은 입지와 규모에 따라 차이가 큽니다.</p>'
+    },
+    "f-shop": {
+      eyebrow: "Franchise 03",
+      title: "숍인숍",
+      sub: "이미 매장을 운영하고 있다면, 새로 간판을 다는 방식보다 컬러 라인을 얹는 방식이 빠를 때가 많습니다.",
+      body: '<ul class="m-list">' +
+        '<li><b>공간</b><span>염색실이나 컬러 바 하나면 시작할 수 있습니다. 매장 구조를 크게 바꾸지 않습니다.</span></li>' +
+        '<li><b>제품</b><span>본사가 공급하는 컬러 라인과 산화제를 매장 단위로 운영합니다.</span></li>' +
+        '<li><b>교육</b><span>배합과 톤 설계를 본사 기준으로 교육합니다.</span></li>' +
+        '<li><b>확장</b><span>컬러 매출이 자리를 잡으면 아이드블랑 가맹 전환을 따로 상담합니다.</span></li>' +
+        '</ul>'
+    },
+    "f-support": {
+      eyebrow: "Franchise 04",
+      title: "운영 지원",
+      sub: "매장이 문을 연 뒤에 실제로 손이 가는 부분을 본사가 맡습니다.",
+      body: '<ul class="m-list">' +
+        '<li><b>교육</b><span>1:1 책임시술 기준과 시술 매뉴얼. 신규 디자이너 승급 교육까지 같은 기준으로 진행합니다.</span></li>' +
+        '<li><b>제품</b><span>브넬·색담 라인을 본사에서 직접 공급합니다. 매장별 재고와 발주는 핸즈 수발주로 처리합니다.</span></li>' +
+        '<li><b>마케팅</b><span>네이버 플레이스와 블로그·검색 노출 세팅, 매장별 콘텐츠 가이드를 지원합니다.</span></li>' +
+        '<li><b>평가</b><span>연말 아이드블랑 어워즈로 지점 성과를 공유합니다. 잘된 매장의 운영 방식을 다시 매뉴얼에 넣습니다.</span></li>' +
+        '</ul>'
+    }
+  };
 
-  /* ---------- 2. card zoom-dive ---------- */
-  var dive = document.getElementById("dive");
-  var card = document.getElementById("diveCard");
-  var inner = document.getElementById("diveInner");
-  var closeBtn = document.getElementById("diveX");
-  var isOpen = false, lastFocus = null, originRect = null;
-
-  function insetFrom(o, r){
-    var top = Math.max(0, Math.min(r.height, o.top - r.top));
-    var left = Math.max(0, Math.min(r.width, o.left - r.left));
-    var bottom = Math.max(0, Math.min(r.height, r.bottom - (o.top + o.height)));
-    var right = Math.max(0, Math.min(r.width, r.right - (o.left + o.width)));
-    return "inset(" + Math.round(top) + "px " + Math.round(right) + "px " + Math.round(bottom) + "px " + Math.round(left) + "px)";
-  }
-
-  function openDive(originEl, html, theme){
-    if (!dive || !card) return;
-    if (isOpen) return;
+  function openModal(key){
+    var d = M[key];
+    if (!d) return;
     lastFocus = document.activeElement;
-    if (typeof html === "string") inner.innerHTML = html;
-    else { inner.innerHTML = ""; inner.appendChild(html); }
-    card.className = "dive-card" + (theme === "paper" ? " dive-card--paper" : "");
-    dive.style.display = "block";
-    card.style.visibility = "visible";
-    card.style.opacity = "1";
-    inner.scrollTop = 0;
+    sheetBody.innerHTML =
+      '<p class="m-eyebrow">' + d.eyebrow + '</p>' +
+      '<h3 id="sheetTitle">' + d.title + '</h3>' +
+      '<p class="m-sub">' + d.sub + '</p>' +
+      (d.body || '');
+    sheet.scrollTop = 0;
+    modal.classList.add("on");
+    modal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("modal-open");
+    setTimeout(function(){ sheet.focus(); }, 60);
+  }
+  function closeModal(){
+    modal.classList.remove("on");
+    modal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
 
-    var o = originRect = originEl.getBoundingClientRect();
-
-    card.style.transition = "none";
-    card.style.transform = "translate(-50%,-50%)";
-    card.style.clipPath = "inset(0 0 0 0)";
-    inner.style.transition = "none";
-    inner.style.opacity = "0";
-    inner.style.transform = "translateY(12px)";
-    void card.offsetWidth;
-
-    var r = card.getBoundingClientRect();
-    var from = insetFrom(o, r);
-    var dx = Math.max(-70, Math.min(70, (o.left + o.width / 2 - (r.left + r.width / 2)) * 0.12));
-    var dy = Math.max(-46, Math.min(46, (o.top + o.height / 2 - (r.top + r.height / 2)) * 0.12));
-
-    if (reduce) {
-      card.style.clipPath = "inset(0 0 0 0)";
-      inner.style.opacity = "1";
-      inner.style.transform = "none";
-    } else {
-      card.style.clipPath = from;
-      card.style.transform = "translate(-50%,-50%) translate(" + Math.round(dx) + "px," + Math.round(dy) + "px) scale(.962)";
-      void card.offsetWidth;
-      card.style.transition = "clip-path " + CARD_MS + "ms cubic-bezier(.2,.86,.24,1), transform " + CARD_MS + "ms cubic-bezier(.2,.86,.24,1)";
-      inner.style.transition = "opacity .34s ease " + (CARD_MS - 250) + "ms, transform .52s cubic-bezier(.2,.86,.24,1) " + (CARD_MS - 320) + "ms";
-      card.style.clipPath = "inset(0 0 0 0)";
-      card.style.transform = "translate(-50%,-50%) translate(0px,0px) scale(1)";
-      inner.style.opacity = "1";
-      inner.style.transform = "none";
+  document.addEventListener("click", function(e){
+    var o = e.target.closest("[data-open]");
+    if (o){ e.preventDefault(); openModal(o.getAttribute("data-open")); return; }
+    if (e.target.closest("[data-close]")) closeModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){
+      if (modal.classList.contains("on")) closeModal();
+      closeMenu();
     }
-
-    isOpen = true;
-    dive.classList.add("is-open");
-    dive.setAttribute("aria-hidden", "false");
-    document.body.classList.add("dive-locked");
-    if (closeBtn) window.setTimeout(function(){ closeBtn.focus({preventScroll:true}); }, reduce ? 0 : 140);
-  }
-
-  function finishClose(){
-    isOpen = false;
-    dive.classList.remove("is-open");
-    dive.style.display = "none";
-    card.style.visibility = "hidden";
-    card.style.opacity = "0";
-    document.body.classList.remove("dive-locked");
-    dive.setAttribute("aria-hidden", "true");
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
-  }
-
-  function closeDive(){
-    if (!isOpen) return;
-    if (reduce) { finishClose(); return; }
-    isOpen = false;
-    var r = card.getBoundingClientRect();
-    var back = originRect ? insetFrom(originRect, r) : "inset(46% 46% 46% 46%)";
-    card.style.transition = "clip-path .40s cubic-bezier(.4,0,.72,.3), transform .40s cubic-bezier(.4,0,.72,.3)";
-    inner.style.transition = "opacity .22s ease";
-    inner.style.opacity = "0";
-    card.style.clipPath = back;
-    card.style.transform = "translate(-50%,-50%) scale(.978)";
-    dive.classList.remove("is-open");
-    window.setTimeout(finishClose, 420);
-  }
-
-  if (closeBtn) closeBtn.addEventListener("click", closeDive);
-  if (dive) dive.addEventListener("click", function(e){
-    if (e.target === dive || (e.target.classList && e.target.classList.contains("dive-veil"))) closeDive();
   });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && isOpen) closeDive(); });
 
-  /* ---------- 3. content ---------- */
-  var CARE = [
-    { k:"Signature Care 01 · Cut", t:"커트", img:"assets/tool.jpg",
-      lead:"얼굴형과 모질, 아침에 혼자 손질하는 습관을 먼저 봅니다. 사진보다 현장에서 오래 가는 모양으로 자릅니다.",
-      pts:["상담에서 정한 방향을 시술 중에 바꾸지 않습니다.",
-           "기장과 숱으로 인한 추가금이 없습니다. 표기된 가격이 최종 금액입니다.",
-           "사진을 그대로 옮기기보다, 다음 날 혼자 손질할 수 있는 모양으로 다듬습니다."],
-      note:"1:1 Responsible Styling — IE DE BLANC" },
-    { k:"Signature Care 02 · Color", t:"컬러", img:"assets/color.jpg",
-      lead:"본사 색담 컬러 라인으로 배합합니다. 톤을 올려도 모발의 결을 남기는 쪽으로, 탈색과 염색의 간격까지 설계합니다.",
-      pts:["본사가 직접 만드는 색담 컬러로 매장 단위 배합합니다.",
-           "톤을 올려도 모발의 결을 남기는 방향으로 잡습니다.",
-           "탈색과 염색의 간격까지 상담에서 함께 정합니다."],
-      note:"Saekdam Color — In-shop Line" },
-    { k:"Signature Care 03 · Clinic", t:"클리닉", img:"assets/hair.jpg",
-      lead:"브넬 클리닉 라인으로 결합과 수분을 나눠 넣습니다. 시술 전 처리와 후 처리의 배합을 매장 매뉴얼대로 맞춥니다.",
-      pts:["결합과 수분을 단계로 나눠 넣습니다.",
-           "시술 전 처리와 후 처리의 배합을 매뉴얼대로 맞춥니다.",
-           "매장에서 쓴 제품을 집에서 이어 쓸 수 있게 안내합니다."],
-      note:"Venel Clinic Care" },
-    { k:"Signature Care 04 · Styling", t:"스타일링", img:"assets/salon.jpg",
-      lead:"드라이 방향과 제품 쓰는 순서까지 같이 알려드립니다. 다음 날 아침에 다시 재현할 수 있는 마무리만 남깁니다.",
-      pts:["드라이 방향과 제품 쓰는 순서를 함께 안내합니다.",
-           "다음 날 혼자 재현할 수 있는 마무리만 남깁니다.",
-           "상담한 디자이너가 마무리까지 봅니다."],
-      note:"Finish & Home Care" }
-  ];
-
-  var LAB = [
-    { k:"The Lab · Venel", t:"VENEL 클리닉케어 샴푸", img:"assets/product.jpg",
-      lead:"두피 각질과 고영양에 집중한 후속 홈케어. 살롱 시술 뒤 집에서 쓰는 쪽으로 잡았습니다.",
-      pts:["두피 각질과 고영양 케어에 집중한 라인입니다.","시술 뒤 홈케어 단계에 이어 씁니다.","본사가 직접 제조해 매장에 공급합니다."],
-      note:"Venel · Home Care" },
-    { k:"The Lab · Venel", t:"VENEL 애씨드 샴푸", img:"assets/product.jpg",
-      lead:"무실리콘·무설페이트·pH 5.5 약산성. 시술 직후 겉도는 모발의 진정과 데일리 수분을 담당합니다.",
-      pts:["무실리콘 · 무설페이트 · pH 5.5 약산성","시술 직후 겉도는 모발의 진정","데일리 수분 담당"],
-      note:"Venel · Daily Care" },
-    { k:"The Lab · Bond", t:"오일플렉스",
-      lead:"결합과 가교를 잡는 처리제. 약제에 섞을 때는 총량의 3~5% 이내로 제한합니다.",
-      pts:["결합과 가교를 잡는 처리제입니다.","약제에 섞을 때는 총량의 3~5% 이내로 제한합니다."],
-      note:"Bond · Cross-link" },
-    { k:"The Lab · Finishing", t:"CLPP + 오일플렉스 9:1",
-      lead:"시술 마무리 배합. 색이 빠진 모발의 표면을 정리하는 단계에 씁니다.",
-      pts:["시술 마무리 단계의 배합입니다.","색이 빠진 모발의 표면을 정리하는 단계에 씁니다."],
-      note:"Finishing Blend" },
-    { k:"The Lab · Impact", t:"임팩트 01 · 02 · 03",
-      lead:"케라틴 전처리 · 콜라겐 경화 · 등전점과 잔류 알칼리 제거. 시술 단계별로 나눠 씁니다.",
-      pts:["01 — 케라틴 전처리","02 — 콜라겐 경화","03 — 등전점과 잔류 알칼리 제거"],
-      note:"Impact · Step System" },
-    { k:"The Lab · Saekdam", t:"색담 컬러",
-      lead:"살롱 안에 들어가는 숍인숍 컬러 브랜드. 별도 간판 없이 매장 단위로 운영합니다.",
-      pts:["기존 살롱 안에 들어가는 숍인숍 구조입니다.","별도 간판 없이 매장 단위로 운영합니다.","컬러 매출이 자리를 잡으면 가맹 전환을 따로 상담합니다."],
-      note:"Saekdam · In-shop" }
-  ];
-
-  function cardHTML(d){
-    var pts = d.pts ? '<ul class="dive-points">' + d.pts.map(function(p){ return "<li>" + p + "</li>"; }).join("") + "</ul>" : "";
-    var txt = '<div class="dive-txt">'
-      + '<p class="dive-kicker">' + d.k + '</p>'
-      + '<h3>' + d.t + '</h3>'
-      + '<p class="dive-lead">' + d.lead + '</p>'
-      + pts
-      + (d.note ? '<p class="dive-note">' + d.note + '</p>' : '')
-      + '</div>';
-    if (!d.img) return '<div class="dive-grid dive-grid--solo">' + txt + '</div>';
-    return '<div class="dive-grid"><figure class="dive-media"><img src="' + d.img + '" alt=""></figure>' + txt + '</div>';
-  }
-
-  document.querySelectorAll(".care-item").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var i = parseInt(btn.getAttribute("data-index"), 10);
-      if (CARE[i]) openDive(btn, cardHTML(CARE[i]), "ink");
+  /* ---------- init ---------- */
+  if (reduce){
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      el.textContent = Number(el.getAttribute("data-count")).toLocaleString("en-US");
     });
-  });
-
-  document.querySelectorAll(".lab-row").forEach(function(row, i){
-    row.setAttribute("role", "button");
-    row.setAttribute("tabindex", "0");
-    row.setAttribute("aria-label", (LAB[i] ? LAB[i].t : "제품") + " 상세 보기");
-    row.style.cursor = "pointer";
-    row.addEventListener("click", function(){ if (LAB[i]) openDive(row, cardHTML(LAB[i]), "ink"); });
-    row.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (LAB[i]) openDive(row, cardHTML(LAB[i]), "ink"); }
-    });
-  });
-
-  document.querySelectorAll(".tag").forEach(function(tag, i){
-    tag.addEventListener("click", function(){
-      var pid = tag.getAttribute("aria-controls");
-      var panel = pid ? document.getElementById(pid) : null;
-      if (!panel) return;
-      var wrap = document.createElement("div");
-      wrap.className = "dive-paperwrap";
-      wrap.innerHTML = '<p class="dive-kicker">Franchise · 0' + (i + 1) + '</p>' + panel.innerHTML
-        + '<p class="dive-note">정보공개서(2026년 등록, 2025년 실적) 기준 · (주)토리 아이드블랑</p>';
-      openDive(tag, wrap, "paper");
-    });
-  });
-
-  /* 가맹 상담 CTA : desktop zoom-dive, touch keeps tel: */
-  var contactCta = document.querySelector(".contact .btn--solid");
-  if (contactCta) contactCta.addEventListener("click", function(e){
-    if (!fineMQ.matches) return;
-    e.preventDefault();
-    var wrap = document.createElement("div");
-    wrap.className = "dive-paperwrap";
-    wrap.innerHTML =
-      '<p class="dive-kicker">Franchise Consultation</p>'
-      + '<h3>가맹 상담</h3>'
-      + '<p class="p-sub">상권을 보고 싶은 동네가 있다면 알려주세요. 본사에서 함께 보고, 숫자로 설명드립니다.</p>'
-      + '<a class="dive-cta" href="tel:15779111">전화 1577-9111</a>'
-      + '<ul class="p-list" style="margin-top:26px">'
-      + '<li><b>상담</b>문의 후 정보공개서를 먼저 제공합니다.</li>'
-      + '<li><b>절차</b>상담부터 개점까지 9단계, 평균 45일.</li>'
-      + '<li><b>비용</b>총 창업비용 약 2억 578만원 · 인테리어(기준 231㎡) 포함, 정보공개서 기준.</li>'
-      + '<li><b>본사</b>경기도 안산시 단원구 한양대학로 204</li>'
-      + '</ul>'
-      + '<p class="dive-note">정보공개서 등록번호 20211929 · 수령일로부터 14일이 지나야 계약과 가맹금 수령이 가능합니다.</p>';
-    openDive(contactCta, wrap, "paper");
-  });
+  }
+  layout();
+  if (!reduce){
+    window.scrollTo(0, 0);
+    render();
+    window.addEventListener("load", layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+    setTimeout(function(){ layout(); }, 400);
+  }
 })();
 </script>
-
 </body>
 </html>
