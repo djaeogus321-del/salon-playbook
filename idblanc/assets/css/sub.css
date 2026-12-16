@@ -371,7 +371,7 @@ ul{padding:0;list-style:none}
 
 /* ───────── 매장 상세 ───────── */
 .store-hero{position:relative;background:var(--stone);border-bottom:1px solid var(--line)}
-.store-hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(36px,5vw,64px) 0}
+.store-hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(36px,5vw,64px)}
 .store-hero h1{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.045em;line-height:1.2}
 .store-hero .store-en{margin-top:12px;font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
 .store-hero .store-sub{margin-top:16px;font-size:15.5px;line-height:1.9;color:var(--ink-soft)}
@@ -480,7 +480,7 @@ ul{padding:0;list-style:none}
   .bento{gap:8px}
   .qf-wrap{padding:22px 18px 24px}
   .qf-btn{width:100%}
-  .store-hero-in{padding:30px 0 36px}
+  .store-hero-in{padding-block:30px 36px}
   .store-hero .store-acts .btn{flex:1 1 100%}
   .nearby{grid-template-columns:1fr}
   .site-foot{padding:46px 0 26px}
