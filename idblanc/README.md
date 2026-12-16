@@ -60,12 +60,36 @@
 `bookingUrl`이 `null`이면 카드에서 예약 버튼이 자동으로 숨겨집니다.
 `verified`가 `false`인 항목은 화면에 노출하지 않는 것을 원칙으로 합니다.
 
+## 고객 문의 게시판 (비공개 접수, 2026-12-16)
+
+- 동작: `index.html`의 `#contact` 섹션(`Contact — 08`, 헤더 내비 `Contact` · VISIT · 푸터에서 진입)에서 누구나 로그인 없이 작성 → `fetch(..., {mode:"no-cors"})`로 Google Form `formResponse`에 직접 POST(실패 시 숨은 iframe 폴백). 응답은 Google에만 저장되고 홈페이지에는 **어떤 문의 목록도 표시하지 않는다**.
+- Google Form: `아이드블랑 고객 문의·불편 접수 (비공개)` — ID `1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY` (`djaeogus321@gmail.com`)
+  - 공개 응답 주소: `https://docs.google.com/forms/d/e/1FAIpQLSdpZK75EdXsfPQq5AocsjenJKCdRLXCY2FVYwY4mgmbdTa0kg/viewform`
+  - `formResponse` 주소: `.../d/e/1FAIpQLSdpZK75EdXsfPQq5AocsjenJKCdRLXCY2FVYwY4mgmbdTa0kg/formResponse`
+  - 설정: 이메일 주소 수집 **안 함**, 응답 횟수 1회 제한 **꺼짐**(로그인 불필요) — 응답자가 구글 로그인 없이 제출 가능.
+  - 문항(모두 필수, 방문일만 선택): 문의 유형(택1) · 방문 지점(58개+`본사/기타` 드롭다운) · 방문일(선택) · 작성자 성함 · 연락처(휴대폰/이메일) · 문의 제목 · 문의·불편 내용 · 개인정보 수집·이용 동의.
+- 필드 매핑 (`index.html` 스크립트의 `ENTRY`):
+
+  | 항목 | entry |
+  | --- | --- |
+  | 문의 유형 | `entry.367261054` |
+  | 방문 지점 | `entry.1163396911` |
+  | 방문일 | `entry.1009884650_year` / `_month` / `_day` |
+  | 작성자 성함 | `entry.2125106773` |
+  | 연락처 | `entry.1226498945` |
+  | 문의 제목 | `entry.734597059` |
+  | 문의·불편 내용 | `entry.2093722740` |
+  | 개인정보 동의 | `entry.1676488104` (값: `개인정보 수집·이용에 동의합니다`) |
+
+- 관리자 확인: 같은 폼에 연결된 Google Sheet(대현 님 `djaeogus321@gmail.com` 계정 전용, 비공개 — 링크는 핸드오프 보고 참고). 시트에 자동 저장되고, 폼 편집 화면의 `응답` 탭에서도 볼 수 있다.
+- 방문 지점 목록은 `stores.json`을 그대로 읽어 채우므로 매장 목록 갱신 시 드롭다운도 자동 반영된다(폼 문항의 선택지는 별도라 지점이 늘면 Google Form 선택지도 함께 추가할 것).
+
 ## 디자인 규칙 (2026-12-16 준오스타일 전면 개편)
 
 대현 님 지시: `그냥 기존꺼 기획 엎어버리고 준오스타일로 바꿔줄수있어?` (참고: `https://www.junohair.com/junohair#juno`).
 
 - 기존 기획서 문구·구성은 전부 폐기: `하얀 바탕 위에, 머리를 그립니다` · `블랑, 하얀 바탕이라는 뜻입니다` · `동네 미용실` · `아이드블랑이 지키는 세 가지` · 텍스트 나열식 시술/후기/제품 목록 → 모두 제거.
-- 구조: 다크 유틸리티 바(36px) → 화이트 스티키 헤더(워드마크 + 영문 대문자 내비 `ABOUT · SALON · COLLECTION · SERVICE · VENEL · STORE` + 로즈 `매장 찾기`) → **풀블리드 히어로 슬라이더 4장**(자동 6.5초, 좌우 화살표·하단 인디케이터·`01 / 04`) → 팩트 스트립(58 / 2020 / 05 / VENEL) → **ABOUT**(필소피 + 엠블럼 + 3원칙) → **풀블리드 스테이트먼트 밴드**(`BLANC`) → **SALON** 비대칭 7컷 모자이크(보정된 매장 사진) → **COLLECTION** 14컷 룩북(ALL·CUT·WAVE·COLOR·MEN 필터) → **SERVICE** 다크 섹션(5개 시술, 행에 마우스/포커스하면 우측 이미지 스왑) → **VENEL** 제품 3×3 카탈로그 → **VOICE** 리뷰 슬라이더(다크) → **STORE** 매장 찾기(`stores.json` 58곳, 시·도/시·군·구/검색, 12곳씩 더 보기) → **VISIT** CTA → 다크 푸터(`㈜베르보`).
+- 구조: 다크 유틸리티 바(36px) → 화이트 스티키 헤더(워드마크 + 영문 대문자 내비 `ABOUT · SALON · COLLECTION · SERVICE · VENEL · STORE · CONTACT` + 로즈 `매장 찾기`) → **풀블리드 히어로 슬라이더 4장**(자동 6.5초, 좌우 화살표·하단 인디케이터·`01 / 04`) → 팩트 스트립(58 / 2020 / 05 / VENEL) → **ABOUT**(필소피 + 엠블럼 + 3원칙) → **풀블리드 스테이트먼트 밴드**(`BLANC`) → **SALON** 비대칭 7컷 모자이크(보정된 매장 사진) → **COLLECTION** 14컷 룩북(ALL·CUT·WAVE·COLOR·MEN 필터) → **SERVICE** 다크 섹션(5개 시술, 행에 마우스/포커스하면 우측 이미지 스왑) → **VENEL** 제품 3×3 카탈로그 → **VOICE** 리뷰 슬라이더(다크) → **STORE** 매장 찾기(`stores.json` 58곳, 시·도/시·군·구/검색, 12곳씩 더 보기) → **CONTACT** 비공개 고객문의(`#contact`) → **VISIT** CTA → 다크 푸터(`㈜베르보`).
 - 컬러: Paper `#FFFFFF` / Stone `#F6F4F1` / Ink `#111111` / Muted `#6F6A64` / Line `#E4E0DA` / Rose `#BE8592`(포인트, 버튼) / Rose deep `#A26876`. 밴드 리듬: 화이트 → 스톤 → 다크(사진) → 화이트 → 스톤 → 다크(#0F0F0F) → 화이트 → 다크(사진) → 화이트 → 다크(사진) → 블랙.
 - 서체: 영문 대제목 `IDB Display`(Cormorant Garamond, 300–500, 대문자 자간 넓게) + 한글 제목·본문 `Pretendard Variable`(한글 대제목은 굵은 고딕 700 — 준오헤어식). `Noto Serif KR` 서브셋은 파일만 유지(새 카피 글자 미포함 가능). 외부 폰트 CDN은 Google Fonts가 이 환경에서 로드되지 않아 Pretendard는 jsdelivr로 불러온다.
 - 유지 요소: 공식 로고 2종(`emblem.png`·`wordmark.png`), 핑크 포인트 버튼 `#BE8592`, 겨울 눈 `#snow`, 푸터 `㈜베르보`, `stores.json` 58곳.

@@ -433,6 +433,98 @@ select{cursor:pointer;padding-right:42px}
 .empty{padding:40px 0;color:var(--muted);font-size:15px}
 .store-note{margin-top:30px}
 
+/* ───────── CONTACT 비공개 고객문의 ───────── */
+.contact{position:relative;overflow:hidden}
+.ct-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,6vw,88px);align-items:start}
+.ct-intro .display{margin-top:14px}
+.ct-title{font-size:clamp(40px,4.4vw,64px);line-height:1.02}
+.ct-kr{margin-top:22px;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.38;color:var(--ink)}
+.ct-lead{margin-top:18px;max-width:31em;font-size:15.5px;line-height:1.92;color:var(--ink-soft)}
+.ct-lead b{font-weight:600;color:var(--ink)}
+.ct-points{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink)}
+.ct-points li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ct-points .n{flex:0 0 auto;font-family:var(--display);font-size:15px;letter-spacing:.12em;color:var(--rose-deep);padding-top:3px}
+.ct-points b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.ct-points p{margin-top:4px;font-size:13px;line-height:1.75;color:var(--muted)}
+.ct-alt{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ct-alt small{font-size:12.5px;color:var(--muted)}
+.ct-alt a{font-family:var(--display);font-size:24px;letter-spacing:.08em;color:var(--ink);border-bottom:1px solid var(--rose);padding-bottom:2px;transition:color .3s ease,border-color .3s ease}
+.ct-alt a:hover{color:var(--rose-deep);border-color:var(--rose-deep)}
+.ct-card{background:#fff;border:1px solid var(--line);padding:clamp(24px,3.2vw,46px);box-shadow:0 40px 70px -60px rgba(17,17,17,.5)}
+.ct-card-head{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ct-card-en{font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
+.ct-card-head h3{margin-top:10px;font-size:clamp(21px,2.2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.ct-priv{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:13px;line-height:1.65;color:var(--ink-soft)}
+.ct-priv svg{flex:0 0 auto;width:15px;height:15px;margin-top:3px;fill:none;stroke:var(--rose-deep);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ct-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:26px}
+.ct-f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ct-f--full{grid-column:1 / -1}
+.ct-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.ct-label .req{color:var(--rose-deep);font-weight:500}
+.ct-label .opt{font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0}
+.ct-input,.ct-select,.ct-textarea{
+  width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:0;
+  background:#fff;font:inherit;font-size:14.5px;color:var(--ink);letter-spacing:-.01em;
+  transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease;
+}
+.ct-sel{position:relative}
+.ct-sel::after{
+  content:"";position:absolute;right:16px;top:50%;width:6px;height:6px;margin-top:-5px;
+  border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);
+  transform:rotate(45deg);pointer-events:none;
+}
+.ct-select{padding-right:38px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ct-textarea{height:auto;min-height:150px;padding:13px 14px;line-height:1.7;resize:vertical}
+.ct-input::placeholder,.ct-textarea::placeholder{color:#A9A39C}
+.ct-input:focus,.ct-select:focus,.ct-textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(190,133,146,.2)}
+.ct-input[type=date]{-webkit-appearance:none;appearance:none}
+.ct-input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.ct-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ct-type{position:relative;display:block}
+.ct-type input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ct-type span{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;
+  border:1px solid var(--line-2);border-radius:999px;background:#fff;
+  font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ink-soft);text-align:center;cursor:pointer;
+  transition:border-color .25s ease,background-color .25s ease,color .25s ease;
+}
+.ct-type:hover span{border-color:var(--rose)}
+.ct-type input:checked + span{border-color:var(--rose);background:var(--rose);color:#fff}
+.ct-type input:checked:hover + span{border-color:var(--rose-deep);background:var(--rose-deep)}
+.ct-type input:focus-visible + span{outline:2px solid var(--rose);outline-offset:2px}
+.ct-agree-box{border:1px solid var(--line);background:#FAF8F5;padding:16px 16px 12px}
+.ct-agree{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6;color:var(--ink);cursor:pointer}
+.ct-agree input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:var(--rose);cursor:pointer}
+.ct-agree b{font-weight:600}
+.ct-priv-more{margin-top:10px;border-top:1px dashed var(--line-2);padding-top:10px}
+.ct-priv-more summary{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;list-style:none}
+.ct-priv-more summary::-webkit-details-marker{display:none}
+.ct-priv-more summary::after{content:"+";font-size:14px;line-height:1;color:var(--rose-deep)}
+.ct-priv-more[open] summary::after{content:"–"}
+.ct-priv-more ul{list-style:none;margin:10px 0 0;padding:0;font-size:12px;line-height:1.75;color:var(--muted)}
+.ct-priv-more li{position:relative;padding-left:10px}
+.ct-priv-more li::before{content:"";position:absolute;left:0;top:9px;width:3px;height:3px;border-radius:50%;background:var(--rose)}
+.ct-priv-more b{color:var(--ink-soft);font-weight:500}
+.ct-err{display:none;margin:0;font-size:12px;line-height:1.5;color:#B0453F}
+.ct-f.is-invalid .ct-err{display:block}
+.ct-f.is-invalid .ct-input,.ct-f.is-invalid .ct-select,.ct-f.is-invalid .ct-textarea{border-color:#C6554E;background:#FFFBFA}
+.ct-f.is-invalid .ct-type span{border-color:#C6554E}
+.ct-f.is-invalid .ct-agree-box{border-color:#C6554E}
+.ct-form-err{grid-column:1 / -1;display:none;margin:0;padding:12px 14px;border:1px solid #E7C3BF;background:#FFF5F4;font-size:12.5px;line-height:1.65;color:#8E3A34}
+.ct-form-err.is-on{display:block}
+.ct-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:4px}
+.ct-btn{min-width:220px;height:54px;padding:0 32px;font-size:14.5px}
+.ct-btn[disabled]{opacity:.6;cursor:wait}
+.ct-footnote{flex:1 1 220px;font-size:12px;line-height:1.65;color:var(--muted)}
+.ct-done{padding:clamp(12px,2.6vw,34px) 0 clamp(6px,1.4vw,18px);text-align:center;outline:none}
+.ct-done-ico{width:64px;height:64px;margin:0 auto;border-radius:50%;border:1px solid var(--rose);display:flex;align-items:center;justify-content:center}
+.ct-done-ico svg{width:26px;height:26px;fill:none;stroke:var(--rose-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct-done-en{margin-top:20px;font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
+.ct-done h3{margin-top:12px;font-size:clamp(21px,2.2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.4}
+.ct-done p{margin:12px auto 0;max-width:24em;font-size:14.5px;line-height:1.85;color:var(--ink-soft)}
+.ct-done .btn{margin-top:26px}
+.ct-form[hidden],.ct-done[hidden]{display:none}
+
 /* ───────── VISIT CTA ───────── */
 .visit{position:relative;overflow:hidden;background:#141312;color:#fff;text-align:center;padding:clamp(88px,12vw,168px) 0}
 .visit-bg{position:absolute;inset:0}
@@ -485,6 +577,8 @@ select{cursor:pointer;padding-right:42px}
   .look-grid{grid-template-columns:repeat(3,1fr)}
   .stores{grid-template-columns:repeat(2,1fr);gap:0 28px}
   .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .ct-grid{grid-template-columns:1fr;gap:40px}
+  .ct-intro{max-width:640px}
   .about-grid{grid-template-columns:1fr;gap:36px}
   .about-emblem{aspect-ratio:16/10}
   .about-emblem img{width:auto;height:78%;max-height:280px}
@@ -563,6 +657,10 @@ select{cursor:pointer;padding-right:42px}
   .p-meta{font-size:12.5px}
   .p-go{display:none}
   .v-quote{font-size:17.5px;line-height:1.7}
+  .ct-card{padding:24px 18px 26px}
+  .ct-form{grid-template-columns:1fr;gap:16px}
+  .ct-types{grid-template-columns:repeat(2,1fr)}
+  .ct-btn{width:100%}
   .visit{padding:84px 0}
   .visit-cta .btn{flex:1 1 100%}
   .site-foot{padding:52px 0 28px}
@@ -610,6 +708,7 @@ select{cursor:pointer;padding-right:42px}
       <a href="#service">Service</a>
       <a href="#product">Venel</a>
       <a href="#store">Store</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="head-act">
       <a class="btn btn--rose btn--sm" href="#store">매장 찾기</a>
@@ -632,6 +731,7 @@ select{cursor:pointer;padding-right:42px}
     <a href="#service">Service<small>시술</small></a>
     <a href="#product">Venel<small>제품</small></a>
     <a href="#store">Store<small>매장 찾기</small></a>
+    <a href="#contact">Contact<small>고객 문의</small></a>
   </nav>
   <div class="mnav-foot">
     <a class="tel" href="tel:15779111">1577-9111</a>
@@ -1038,18 +1138,145 @@ select{cursor:pointer;padding-right:42px}
     </div>
   </section>
 
+  <!-- CONTACT — 비공개 고객문의 -->
+  <section class="sec sec--stone contact" id="contact">
+    <div class="wrap">
+      <div class="ct-grid">
+        <div class="ct-intro reveal">
+          <p class="kicker">Contact — 08</p>
+          <h2 class="display h-sm ct-title">Tell us,<br>privately</h2>
+          <p class="ct-kr">불편했던 일도, 궁금한 점도<br>비공개로 접수합니다.</p>
+          <p class="ct-lead">매장 이용 중 불편을 겪으셨거나 시술·예약에 대해 궁금한 점이 있다면 아래 문의로 남겨 주세요. 접수된 내용은 <b>본사 담당자만</b> 확인하며, 다른 방문객에게는 공개되지 않습니다.</p>
+          <ul class="ct-points">
+            <li>
+              <span class="n">01</span>
+              <div><b>모든 문의 비공개 접수</b><p>작성하신 문의는 게시판에 노출되지 않으며, 본사 담당자만 열람합니다.</p></div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div><b>확인 후 연락처로 회신</b><p>내용을 확인한 뒤 남겨 주신 휴대폰 번호 또는 이메일로 연락드립니다.</p></div>
+            </li>
+          </ul>
+          <p class="ct-alt"><small>전화 상담이 편하시다면</small> <a href="tel:15779111">1577-9111</a></p>
+        </div>
+
+        <div class="ct-card reveal">
+          <div class="ct-card-head">
+            <p class="ct-card-en">Private Inquiry</p>
+            <h3>고객 문의 · 불편 접수</h3>
+            <p class="ct-priv">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+              <span>모든 문의는 비공개로 접수되며 본사 담당자만 확인합니다.</span>
+            </p>
+          </div>
+
+          <form class="ct-form" id="contactForm" novalidate>
+            <div class="ct-f ct-f--full" data-field="type">
+              <span class="ct-label" id="ctTypeLabel">문의 유형 <span class="req">*</span></span>
+              <div class="ct-types" role="radiogroup" aria-labelledby="ctTypeLabel">
+                <label class="ct-type"><input type="radio" name="ctype" value="매장 불편사항"><span>매장 불편사항</span></label>
+                <label class="ct-type"><input type="radio" name="ctype" value="시술·서비스 문의"><span>시술·서비스 문의</span></label>
+                <label class="ct-type"><input type="radio" name="ctype" value="예약·매장 이용"><span>예약·매장 이용</span></label>
+                <label class="ct-type"><input type="radio" name="ctype" value="제휴·기타"><span>제휴·기타</span></label>
+              </div>
+              <p class="ct-err" id="errType">문의 유형을 선택해 주세요.</p>
+            </div>
+
+            <div class="ct-f" data-field="store">
+              <label class="ct-label" for="ctStore">방문 지점 <span class="req">*</span></label>
+              <div class="ct-sel">
+                <select class="ct-select" id="ctStore" name="store">
+                  <option value="">지점을 선택해 주세요</option>
+                  <option value="본사/기타">본사/기타</option>
+                </select>
+              </div>
+              <p class="ct-err" id="errStore">방문하신 지점을 선택해 주세요.</p>
+            </div>
+
+            <div class="ct-f" data-field="date">
+              <label class="ct-label" for="ctDate">방문일 <span class="opt">선택</span></label>
+              <input class="ct-input" type="date" id="ctDate" name="date">
+            </div>
+
+            <div class="ct-f" data-field="name">
+              <label class="ct-label" for="ctName">작성자 성함 <span class="req">*</span></label>
+              <input class="ct-input" type="text" id="ctName" name="name" maxlength="40" autocomplete="name" placeholder="성함을 입력해 주세요">
+              <p class="ct-err" id="errName">성함을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f" data-field="contact">
+              <label class="ct-label" for="ctContact">연락처 <span class="req">*</span><span class="opt">휴대폰 번호 또는 이메일</span></label>
+              <input class="ct-input" type="text" id="ctContact" name="contact" maxlength="80" placeholder="예: 010-1234-5678 또는 name@email.com">
+              <p class="ct-err" id="errContact">휴대폰 번호 또는 이메일을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f ct-f--full" data-field="title">
+              <label class="ct-label" for="ctTitle">문의 제목 <span class="req">*</span></label>
+              <input class="ct-input" type="text" id="ctTitle" name="title" maxlength="100" placeholder="한 줄로 요약해 주세요">
+              <p class="ct-err" id="errTitle">제목을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f ct-f--full" data-field="body">
+              <label class="ct-label" for="ctBody">문의 · 불편 내용 <span class="req">*</span></label>
+              <textarea class="ct-textarea" id="ctBody" name="body" rows="5" maxlength="3000" placeholder="불편을 겪으신 상황, 방문 일시, 담당자 등 구체적으로 적어 주시면 확인에 도움이 됩니다."></textarea>
+              <p class="ct-err" id="errBody">문의 내용을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f ct-f--full" data-field="agree">
+              <div class="ct-agree-box">
+                <label class="ct-agree">
+                  <input type="checkbox" id="ctAgree" name="agree">
+                  <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span>
+                </label>
+                <details class="ct-priv-more">
+                  <summary>개인정보 수집·이용 안내 보기</summary>
+                  <ul>
+                    <li><b>수집·이용 목적</b> — 고객 문의 및 불편사항 접수·확인·회신</li>
+                    <li><b>수집 항목</b> — 성함, 연락처(휴대폰 번호 또는 이메일), 방문 지점, 방문일, 문의 내용</li>
+                    <li><b>보유·이용 기간</b> — 처리 목적 달성 후 지체 없이 파기</li>
+                    <li><b>동의 거부 권리</b> — 동의를 거부하실 수 있으며, 이 경우 문의 접수가 제한됩니다.</li>
+                    <li>모든 문의는 비공개로 접수되며 본사 담당자만 확인합니다.</li>
+                  </ul>
+                </details>
+              </div>
+              <p class="ct-err" id="errAgree">개인정보 수집·이용에 동의해 주세요.</p>
+            </div>
+
+            <p class="ct-form-err" id="ctFormErr" role="alert">접수에 실패했습니다. 잠시 후 다시 시도하시거나 1577-9111로 연락해 주세요.</p>
+
+            <div class="ct-f ct-f--full ct-actions">
+              <button class="btn btn--rose ct-btn" type="submit" id="ctSubmit">비공개로 접수하기</button>
+              <p class="ct-footnote">접수된 문의는 본사 담당자만 확인합니다.<br>확인 후 남겨 주신 연락처로 회신드립니다.</p>
+            </div>
+          </form>
+
+          <div class="ct-done" id="contactDone" hidden tabindex="-1">
+            <div class="ct-done-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </div>
+            <p class="ct-done-en">Private Inquiry Received</p>
+            <h3>비공개로 정상 접수되었습니다.</h3>
+            <p>본사 담당자 확인 후 연락드리겠습니다.<br>접수하신 내용은 다른 방문객에게 공개되지 않습니다.</p>
+            <button type="button" class="btn btn--ink" id="ctReset">새 문의 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- VISIT -->
   <section class="visit" id="visit">
     <div class="visit-bg" aria-hidden="true">
       <img src="assets/store/salon-04.webp" alt="" width="1200" height="900" loading="lazy">
     </div>
     <div class="wrap visit-in">
-      <p class="kicker kicker--center kicker--light reveal">Visit — 08</p>
+      <p class="kicker kicker--center kicker--light reveal">Visit — 09</p>
       <h2 class="display h-sm visit-h reveal">Visit IE DE BLANC</h2>
       <p class="visit-kr reveal">가까운 아이드블랑에서<br>상담부터 시작해 보세요.</p>
       <p class="sub reveal">모발 상태를 확인하고, 필요한 시술만 이야기해 보세요.</p>
       <div class="visit-cta reveal">
         <a class="btn btn--rose" href="#store">매장 찾기</a>
+        <a class="btn btn--line" href="#contact">고객 문의 접수</a>
         <a class="btn btn--line" href="tel:15779111">1577-9111</a>
       </div>
       <p class="visit-sig">Hair Design Laboratory · IE DE BLANC</p>
@@ -1076,6 +1303,7 @@ select{cursor:pointer;padding-right:42px}
         </div>
         <div>
           <h4>Contact</h4>
+          <a href="#contact">고객 문의 (비공개 접수)</a>
           <a href="tel:15779111">가맹·제휴 문의 1577-9111</a>
           <a href="https://venel.co.kr" target="_blank" rel="noopener">VENEL 공식몰</a>
           <a href="#voice">손님 리뷰</a>
@@ -1341,6 +1569,218 @@ select{cursor:pointer;padding-right:42px}
       t.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"start"});
     });
   });
+})();
+</script>
+
+<script>
+/* 비공개 고객 문의 폼 → Google Forms(formResponse)로 비공개 접수. 다른 방문객에게는 어떤 문의도 표시되지 않는다. */
+(function(){
+  "use strict";
+  var form = document.getElementById("contactForm");
+  if (!form) return;
+  var done = document.getElementById("contactDone");
+  var resetBtn = document.getElementById("ctReset");
+  var storeSel = document.getElementById("ctStore");
+  var submitBtn = document.getElementById("ctSubmit");
+  var formErr = document.getElementById("ctFormErr");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdpZK75EdXsfPQq5AocsjenJKCdRLXCY2FVYwY4mgmbdTa0kg/formResponse";
+  var ENTRY = {
+    type: "entry.367261054",
+    store: "entry.1163396911",
+    date: "entry.1009884650",
+    name: "entry.2125106773",
+    contact: "entry.1226498945",
+    title: "entry.734597059",
+    body: "entry.2093722740",
+    agree: "entry.1676488104"
+  };
+  var AGREE_VALUE = "개인정보 수집·이용에 동의합니다";
+  var BUSY = false;
+
+  /* 방문 지점: stores.json 58개 지점을 '본사/기타' 앞에 채운다 */
+  if (storeSel){
+    fetch("stores.json", {cache:"no-cache"}).then(function(r){
+      if (!r.ok) throw new Error("stores");
+      return r.json();
+    }).then(function(data){
+      var last = storeSel.options[storeSel.options.length - 1];
+      (data.stores || []).forEach(function(s){
+        if (!s || !s.name) return;
+        var o = document.createElement("option");
+        o.value = s.name; o.textContent = s.name;
+        storeSel.insertBefore(o, last);
+      });
+    }).catch(function(){ /* 목록을 못 불러와도 '본사/기타'로 접수 가능 */ });
+  }
+
+  function field(name){ return form.querySelector('[data-field="' + name + '"]'); }
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function checkedType(){
+    var c = form.querySelector('input[name="ctype"]:checked');
+    return c ? c.value : "";
+  }
+  function looksLikeContact(s){
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;
+    if (!/^[0-9+\-().\s]{8,}$/.test(s)) return false;
+    var d = s.replace(/[^0-9]/g, "");
+    return d.length >= 9 && d.length <= 15;
+  }
+  function setInvalid(name, on, msg){
+    var f = field(name); if (!f) return;
+    f.classList.toggle("is-invalid", !!on);
+    var err = f.querySelector(".ct-err");
+    if (err && msg) err.textContent = msg;
+    var controls = f.querySelectorAll("input, select, textarea");
+    for (var i = 0; i < controls.length; i++){
+      if (on) controls[i].setAttribute("aria-invalid", "true");
+      else controls[i].removeAttribute("aria-invalid");
+    }
+  }
+  function clearErrors(){
+    ["type","store","name","contact","title","body","agree"].forEach(function(n){ setInvalid(n, false); });
+    if (formErr) formErr.classList.remove("is-on");
+  }
+
+  /* 입력을 고치면 해당 필드의 오류 표시를 지운다 */
+  function clearField(e){
+    var t = e.target;
+    var f = t && t.closest ? t.closest(".ct-f") : null;
+    if (f && f.classList.contains("is-invalid")){
+      f.classList.remove("is-invalid");
+      var controls = f.querySelectorAll("input, select, textarea");
+      for (var i = 0; i < controls.length; i++) controls[i].removeAttribute("aria-invalid");
+    }
+  }
+  form.addEventListener("input", clearField);
+  form.addEventListener("change", clearField);
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (BUSY) return;
+    clearErrors();
+    var bad = [];
+
+    if (!checkedType()){ setInvalid("type", true, "문의 유형을 선택해 주세요."); bad.push("type"); }
+    if (!val("ctStore")){ setInvalid("store", true, "방문하신 지점을 선택해 주세요."); bad.push("store"); }
+    if (!val("ctName")){ setInvalid("name", true, "성함을 입력해 주세요."); bad.push("name"); }
+    var contact = val("ctContact");
+    if (!contact){ setInvalid("contact", true, "휴대폰 번호 또는 이메일을 입력해 주세요."); bad.push("contact"); }
+    else if (!looksLikeContact(contact)){ setInvalid("contact", true, "휴대폰 번호 또는 이메일 형식으로 입력해 주세요."); bad.push("contact"); }
+    if (!val("ctTitle")){ setInvalid("title", true, "제목을 입력해 주세요."); bad.push("title"); }
+    if (!val("ctBody")){ setInvalid("body", true, "문의 내용을 입력해 주세요."); bad.push("body"); }
+    if (!document.getElementById("ctAgree").checked){ setInvalid("agree", true, "개인정보 수집·이용에 동의해 주세요."); bad.push("agree"); }
+
+    if (bad.length){
+      var first = field(bad[0]);
+      if (first){
+        first.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"center"});
+        var el = first.querySelector("input, select, textarea");
+        if (el) try { el.focus({preventScroll:true}); } catch (err) { el.focus(); }
+      }
+      return;
+    }
+
+    /* Google Forms로 보낼 항목 */
+    var p = {};
+    p[ENTRY.type] = checkedType();
+    p[ENTRY.store] = val("ctStore");
+    var date = val("ctDate");
+    if (date){
+      var d = date.split("-");
+      if (d.length === 3){
+        p[ENTRY.date + "_year"] = d[0];
+        p[ENTRY.date + "_month"] = String(parseInt(d[1], 10));
+        p[ENTRY.date + "_day"] = String(parseInt(d[2], 10));
+      }
+    }
+    p[ENTRY.name] = val("ctName");
+    p[ENTRY.contact] = val("ctContact");
+    p[ENTRY.title] = val("ctTitle");
+    p[ENTRY.body] = val("ctBody");
+    p[ENTRY.agree] = AGREE_VALUE;
+
+    BUSY = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "접수 중…";
+
+    var body = Object.keys(p).map(function(k){
+      return encodeURIComponent(k) + "=" + encodeURIComponent(p[k]);
+    }).join("&");
+
+    fetch(FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+      body: body
+    }).then(function(){
+      showDone();
+    }).catch(function(){
+      sendByIframe(p);
+    });
+  });
+
+  /* fetch가 막히는 환경에서는 숨은 iframe으로 같은 요청을 보낸다 */
+  function sendByIframe(p){
+    var name = "ctSink";
+    var ifr = document.getElementById(name);
+    if (!ifr){
+      ifr = document.createElement("iframe");
+      ifr.name = name; ifr.id = name; ifr.title = "문의 접수";
+      ifr.style.display = "none";
+      document.body.appendChild(ifr);
+    }
+    var finished = false;
+    function finish(ok){
+      if (finished) return;
+      finished = true;
+      if (ok) showDone(); else failSubmit();
+    }
+    ifr.onload = function(){ finish(true); };
+    var f = document.createElement("form");
+    f.method = "POST"; f.action = FORM_ACTION; f.target = name;
+    f.style.display = "none"; f.acceptCharset = "UTF-8";
+    Object.keys(p).forEach(function(k){
+      var i = document.createElement("input");
+      i.type = "hidden"; i.name = k; i.value = p[k];
+      f.appendChild(i);
+    });
+    document.body.appendChild(f);
+    try { f.submit(); } catch (err) { finish(false); return; }
+    setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 20000);
+    setTimeout(function(){ if (!finished){ ifr.onload = null; finish(true); } }, 12000);
+  }
+
+  function failSubmit(){
+    BUSY = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "비공개로 접수하기";
+    if (formErr) formErr.classList.add("is-on");
+  }
+
+  function showDone(){
+    BUSY = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "비공개로 접수하기";
+    form.reset();
+    clearErrors();
+    form.hidden = true;
+    done.hidden = false;
+    done.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"center"});
+    try { done.focus({preventScroll:true}); } catch (err) { done.focus(); }
+  }
+
+  if (resetBtn){
+    resetBtn.addEventListener("click", function(){
+      done.hidden = true;
+      form.hidden = false;
+      clearErrors();
+      form.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"center"});
+      var first = form.querySelector('input[name="ctype"]');
+      if (first) try { first.focus({preventScroll:true}); } catch (err) { first.focus(); }
+    });
+  }
 })();
 </script>
 
