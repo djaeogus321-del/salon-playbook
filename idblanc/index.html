@@ -108,19 +108,6 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 }
 .link-u:hover{color:var(--rose-deep);border-color:var(--rose-deep)}
 
-/* ───────── 유틸리티 바 ───────── */
-.util{background:#0E0E0E;color:rgba(255,255,255,.62)}
-.util .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:36px;gap:20px}
-.util p,.util a{font-family:var(--display);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
-.util-links{display:flex;align-items:center;gap:26px}
-.util a:hover{color:#fff}
-.util-season{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  display:inline-flex;align-items:center;gap:12px;white-space:nowrap;
-  font-family:var(--display);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(255,255,255,.5);
-}
-.util-season::before,.util-season::after{content:"";width:20px;height:1px;background:currentColor;opacity:.45}
-
 /* ───────── 헤더 ───────── */
 .site-head{
   position:sticky;top:0;z-index:80;background:rgba(255,255,255,.95);
@@ -170,66 +157,39 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .mnav-foot{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:12px}
 .mnav-foot .tel{font-family:var(--display);font-size:22px;letter-spacing:.08em;color:var(--ink)}
 
-/* ───────── 히어로 슬라이더 (에디토리얼 스플릿) ───────── */
-.hero{position:relative;height:min(88vh,860px);min-height:620px;overflow:hidden;background:var(--stone)}
-.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.08fr .92fr;opacity:0;visibility:hidden;transition:opacity 1.05s ease,visibility 1.05s}
-.slide.is-active{opacity:1;visibility:visible}
-.slide-copy{
-  position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;
-  padding:40px clamp(32px,3.6vw,60px) 108px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)));
-  background:var(--stone);
-}
-.slide-photo{position:relative;overflow:hidden;background:#D8D5CE}
-.slide-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;transform:scale(1.05);transition:transform 8s linear}
-.slide.is-active .slide-photo img{transform:scale(1.0)}
-.slide-tag{
-  position:absolute;left:0;right:0;bottom:0;z-index:3;padding:52px 28px 22px;color:#fff;pointer-events:none;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
-  background:linear-gradient(0deg,rgba(12,11,10,.5),rgba(12,11,10,0));
-}
-.slide-tag span{font-family:var(--display);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.88)}
-.slide-tag b{font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:-.01em}
-.slide .kicker{color:var(--muted)}
-.slide .kicker::before{background:var(--rose)}
-.slide-en{
-  margin-top:16px;font-family:var(--display);font-weight:500;text-transform:uppercase;
-  font-size:clamp(44px,6vw,94px);line-height:.94;letter-spacing:.04em;color:var(--ink);
-}
-.slide-en--long{font-size:clamp(40px,5.1vw,78px)}
-.slide-h{
-  margin-top:20px;font-family:var(--sans);font-weight:700;letter-spacing:-.035em;
-  font-size:clamp(21px,2.25vw,33px);line-height:1.34;color:var(--ink);
-}
-.slide-sub{margin-top:14px;max-width:30em;font-size:15px;line-height:1.85;color:var(--muted)}
-.slide-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn--inkline{border-color:var(--line-2);color:var(--ink);background:transparent}
-.btn--inkline:hover{border-color:var(--ink);background:#fff}
-.hero-ui{position:absolute;left:0;right:0;bottom:0;z-index:6;color:var(--ink);pointer-events:none}
-.hero-ui .wrap{display:flex;align-items:center;justify-content:flex-start;gap:22px;padding-bottom:24px;pointer-events:auto}
-.hero-count{font-family:var(--display);font-size:13px;letter-spacing:.22em;display:flex;align-items:baseline;gap:8px}
-.hero-count b{font-weight:500;font-size:22px;letter-spacing:.1em}
-.hero-count span{color:var(--muted)}
-.hero-lines{display:flex;align-items:center;gap:8px}
-.hero-lines button{position:relative;display:block;width:38px;height:14px;padding:0;background:none}
-.hero-lines button::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:rgba(17,17,17,.2);transition:background-color .3s}
-.hero-lines button.is-active::before{background:var(--ink)}
-.hero-lines button:hover::before{background:rgba(17,17,17,.55)}
-.hero-arrows{display:flex;align-items:center;gap:8px;margin-left:8px}
-.hero-arrows button{
-  width:42px;height:42px;border:1px solid rgba(17,17,17,.32);border-radius:50%;
-  display:inline-flex;align-items:center;justify-content:center;color:var(--ink);
-  transition:background-color .3s ease,color .3s ease,border-color .3s ease;
-}
-.hero-arrows button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.hero-arrows svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+/* ───────── 히어로 · 2026 WINTER LOOKBOOK (3컷 윈터 룩북 통배너) ───────── */
+.hero{position:relative;height:clamp(520px,45.3vw,780px);overflow:hidden;background:#141312;isolation:isolate}
+.hero-sets{position:absolute;inset:0}
+.hero-set{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);opacity:0;visibility:hidden;transition:opacity 1.15s ease,visibility 1.15s}
+.hero-set.is-active{opacity:1;visibility:visible}
+.hero-set figure{position:relative;margin:0;overflow:hidden;background:#1a1918}
+.hero-set img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:brightness(.88)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,13,12,.20) 0%,rgba(14,13,12,.24) 45%,rgba(14,13,12,.42) 100%)}
+.hero-copy{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px 28px;pointer-events:none}
+.hero-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1.08;letter-spacing:.075em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.30)}
+.hero-title-x{display:inline}
+.hero-sub{margin-top:14px;font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.22em;color:rgba(255,255,255,.92);text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-bars{position:absolute;left:0;right:0;bottom:26px;z-index:4;display:flex;justify-content:center;gap:10px}
+.hero-bars button{position:relative;display:block;width:44px;height:22px;padding:0;background:none}
+.hero-bars button::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.62);transition:background-color .3s ease}
+.hero-bars button:hover::before{background:rgba(255,255,255,.88)}
+.hero-bars button.is-active::before,.hero-bars button.is-active:hover::before{background:#D491A0}
 
-/* 팩트 스트립 */
-.facts{background:var(--paper);border-bottom:1px solid var(--line)}
-.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.facts li{padding:34px 12px;text-align:center;border-left:1px solid var(--line)}
-.facts li:first-child{border-left:0}
-.facts b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(32px,3.5vw,46px);letter-spacing:.04em;line-height:1}
-.facts span{display:block;margin-top:10px;font-size:11.5px;letter-spacing:.2em;color:var(--muted);font-weight:500;text-transform:uppercase}
+/* ───────── 팩트 스트립 · 2026 ANNUAL PERFORMANCE (01 ABOUT 아래) ───────── */
+.facts{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(44px,5vw,70px) 0 clamp(34px,4vw,52px)}
+.facts .kicker{display:flex;justify-content:center}
+.facts-grid{list-style:none;margin:clamp(26px,3vw,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2)}
+.facts-grid li{padding:28px 14px 24px;text-align:center;border-left:1px solid var(--line)}
+.facts-grid li:nth-child(3n+1){border-left:0}
+.facts-grid li:nth-child(n+4){border-top:1px solid var(--line)}
+.facts-grid b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(32px,3.3vw,46px);letter-spacing:.02em;line-height:1.06;color:var(--ink)}
+.facts-grid b small{font-family:var(--sans);font-weight:600;font-size:.42em;letter-spacing:0;margin-left:4px;color:var(--ink-soft)}
+.facts-grid span{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:500}
+.facts-note{margin-top:20px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.facts-base{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px}
+.facts-base li{display:flex;align-items:baseline;gap:8px}
+.facts-base b{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:.08em;color:var(--ink-soft);line-height:1}
+.facts-base span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 /* ───────── ABOUT ───────── */
 .about-head{text-align:center;max-width:860px;margin:0 auto}
@@ -636,7 +596,6 @@ select{cursor:pointer;padding-right:42px}
   .svc-in{gap:52px}
 }
 @media (max-width:1000px){
-  .util-season{display:none}
   .nav{display:none}
   .head-act .btn{display:none}
   .menu-btn{display:flex}
@@ -651,51 +610,19 @@ select{cursor:pointer;padding-right:42px}
   .foot-top{grid-template-columns:1fr;gap:40px}
 }
 @media (max-width:900px){
-  .hero{height:84vh;min-height:600px;max-height:820px;background:#151413}
-  .slide{display:block}
-  .slide-photo{position:absolute;inset:0}
-  .slide-photo img{object-position:50% 16%}
-  .slide::after{
-    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,rgba(10,9,8,.34) 0%,rgba(10,9,8,.1) 34%,rgba(10,9,8,.8) 100%);
-  }
-  .slide-copy{
-    position:absolute;left:0;right:0;bottom:92px;z-index:2;display:block;
-    padding:0 var(--pad);background:none;color:#fff;
-  }
-  .slide .kicker{color:rgba(255,255,255,.86);font-size:10.5px;letter-spacing:.22em;gap:10px}
-  .slide .kicker::before{flex-basis:16px}
-  .slide-en{color:#fff;margin-top:12px;font-size:clamp(40px,12.4vw,64px);letter-spacing:.04em}
-  .slide-en--long{font-size:clamp(34px,10.4vw,54px)}
-  .slide-h{color:#fff;margin-top:12px;font-size:clamp(19px,5.4vw,25px)}
-  .slide-sub{color:rgba(255,255,255,.84);font-size:14px;line-height:1.75}
-  .slide-cta{margin-top:20px}
-  .slide-cta .btn{height:46px;padding:0 20px;font-size:13px}
-  .btn--inkline{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn--inkline:hover{background:#fff;color:var(--ink)}
-  .slide-tag{
-    top:16px;bottom:auto;left:16px;right:auto;padding:8px 14px;align-items:center;gap:8px;
-    background:rgba(12,11,10,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;
-  }
-  .slide-tag span{font-size:10px;letter-spacing:.24em}
-  .slide-tag b{display:none}
-  .hero-ui{color:#fff}
-  .hero-ui .wrap{justify-content:space-between;padding-bottom:16px;gap:10px}
-  .hero-count{white-space:nowrap;gap:5px}
-  .hero-count span{color:rgba(255,255,255,.55)}
-  .hero-lines{gap:5px}
-  .hero-lines button::before{background:rgba(255,255,255,.34)}
-  .hero-lines button.is-active::before{background:#fff}
-  .hero-lines button:hover::before{background:rgba(255,255,255,.75)}
-  .hero-arrows{display:none}
-  .hero-lines button{width:18px}
-  .hero-count b{font-size:19px}
+  .hero{height:calc(100vh - 194px);height:calc(100svh - 194px);min-height:520px;max-height:760px}
+  .hero-title{font-size:clamp(30px,9vw,44px);letter-spacing:.07em}
+  .hero-title-x{display:none}
+  .hero-sub{margin-top:12px;font-size:11.5px;letter-spacing:.2em}
+  .hero-bars{bottom:22px;gap:8px}
+  .hero-bars button{width:36px}
 }
 @media (max-width:820px){
-  .facts ul{grid-template-columns:repeat(2,1fr)}
-  .facts li{border-left:0;border-top:1px solid var(--line);padding:24px 10px}
-  .facts li:nth-child(1),.facts li:nth-child(2){border-top:0}
-  .facts li:nth-child(even){border-left:1px solid var(--line)}
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .facts-grid li{border-left:0;border-top:1px solid var(--line);padding:22px 8px 20px}
+  .facts-grid li:nth-child(1),.facts-grid li:nth-child(2){border-top:0}
+  .facts-grid li:nth-child(even){border-left:1px solid var(--line)}
+  .facts-base{gap:6px 20px}
   .pillars{grid-template-columns:1fr}
   .pillar,.pillar+.pillar{padding:24px 0 6px;border-right:0;border-top:1px solid var(--line-2)}
   .pillar:first-child{border-top:0}
@@ -723,13 +650,17 @@ select{cursor:pointer;padding-right:42px}
   :root{--pad:20px}
   body{font-size:15.5px;padding-bottom:86px}
   html{scroll-padding-top:64px}
-  .util{display:none}
   .head-in{height:64px}
   .brandlink img{height:25px}
-  .slide-copy{bottom:88px}
-  .facts li{padding:20px 8px}
-  .facts b{font-size:30px}
-  .facts span{font-size:10.5px;letter-spacing:.14em}
+  #about{padding-top:26px}
+  .facts{padding:38px 0 30px}
+  .facts-grid li{padding:20px 6px 18px}
+  .facts-grid b{font-size:30px}
+  .facts-grid span{font-size:11px;letter-spacing:.1em}
+  .facts-note{margin-top:16px;font-size:11.5px}
+  .facts-base{margin-top:20px;padding-top:18px;gap:6px 16px}
+  .facts-base b{font-size:16px}
+  .facts-base span{font-size:9.5px;letter-spacing:.12em}
   .h-lg{font-size:clamp(48px,15vw,72px)}
   .h-sm{font-size:clamp(34px,10.4vw,52px)}
   .h-kr{font-size:clamp(25px,7.2vw,32px)}
@@ -782,23 +713,11 @@ select{cursor:pointer;padding-right:42px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-  .slide>img{transform:none}
   .js .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-
-<div class="util">
-  <div class="wrap">
-    <p>Hair Design Laboratory</p>
-    <span class="util-season" aria-hidden="true">Winter · Holiday Season</span>
-    <div class="util-links">
-      <a href="tel:15779111">가맹·제휴 문의 1577-9111</a>
-      <a href="https://venel.co.kr" target="_blank" rel="noopener">VENEL 공식몰</a>
-    </div>
-  </div>
-</div>
 
 <header class="site-head" id="head">
   <div class="wrap head-in">
@@ -849,185 +768,35 @@ select{cursor:pointer;padding-right:42px}
   <h1 class="sr-only">아이드블랑 — 빛과 선이 머무는 헤어 디자인 스튜디오</h1>
 
   <!-- HERO SLIDER -->
-  <section class="hero" id="hero" aria-label="아이드블랑 2026 윈터 컬렉션 헤어 슬라이드">
-    <article class="slide is-active" data-slide="0">
-      <div class="slide-copy">
-        <p class="kicker">IE DE BLANC — Winter 2026</p>
-        <p class="slide-en slide-en--long">IE DE BLANC</p>
-        <h2 class="slide-h">빛과 선이 머무는 헤어 디자인 스튜디오</h2>
-        <p class="slide-sub">겨울, 아이드블랑이 제안하는 2026 윈터 컬렉션. 전국 58개 살롱이 같은 기준으로 상담하고 시술합니다.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#store">매장 찾기</a>
-          <a class="btn btn--inkline" href="#collection">컬렉션 보기</a>
-        </div>
+  <!-- HERO · 2026 WINTER LOOKBOOK (3컷 윈터 룩북 통배너 · C안) -->
+  <section class="hero" id="hero" aria-label="아이드블랑 2026 윈터 룩북">
+    <div class="hero-sets" id="heroSets">
+      <div class="hero-set is-active">
+        <figure><img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 — 크림 니트 모델" width="960" height="1219" fetchpriority="high"></figure>
+        <figure><img src="assets/collection/look-05.webp" alt="롱 웨이브 — 크림 니트 모델" width="960" height="1262"></figure>
+        <figure><img src="assets/collection/look-08.webp" alt="단발 태슬 보브 — 화이트 탑 모델" width="960" height="1245"></figure>
       </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-05.webp" alt="아이드블랑 2026 윈터 컬렉션 — 크림 니트를 입은 롱 웨이브 모델" width="960" height="1262" fetchpriority="high">
-        <figcaption class="slide-tag"><span>Look 05</span><b>Winter Long Wave</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="1">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Cut &amp; Wave</p>
-        <p class="slide-en">LAYERED</p>
-        <h2 class="slide-h">긴 머리, 결을 살린 레이어드 C컬</h2>
-        <p class="slide-sub">어깨선을 따라 흐르는 레이어드에 부드러운 C컬을 더한 윈터 룩.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
+      <div class="hero-set">
+        <figure><img src="assets/collection/look-03.webp" alt="롱 레이어드 스트레이트 — 화이트 탑 모델" width="960" height="1192" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-09.webp" alt="롱 레이어드 — 블랙 립 탑 모델" width="960" height="1252" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-02.webp" alt="브라운 웨이브 뒷모습 모델" width="960" height="1131" loading="lazy"></figure>
       </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 모델 — 크림 니트" width="960" height="1219" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 01</span><b>Layered C-Curl</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="2">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Bob</p>
-        <p class="slide-en">TASSEL BOB</p>
-        <h2 class="slide-h">턱선을 감싸는 단발 태슬 보브</h2>
-        <p class="slide-sub">가지런히 떨어지는 태슬 라인으로 얼굴선을 또렷하게 잡아 주는 보브.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
+      <div class="hero-set">
+        <figure><img src="assets/collection/look-04.webp" alt="중단발 레이어드 — 화이트 가디건 모델" width="960" height="1257" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-06.webp" alt="롱 히피펌 — 라벤더 니트 모델" width="960" height="1218" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-07.webp" alt="미디엄 웨이브 펌 — 블랙 슬리브리스 모델" width="960" height="1219" loading="lazy"></figure>
       </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-08.webp" alt="단발 태슬 보브 모델 — 화이트 탑" width="960" height="1245" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 08</span><b>Tassel Bob</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="3">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Medium Layer</p>
-        <p class="slide-en">MEDIUM LAYER</p>
-        <h2 class="slide-h">어깨선에 닿는 중단발 레이어드</h2>
-        <p class="slide-sub">가볍게 뜨는 층으로 부드러운 실루엣을 만든 중단발.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
-      </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-04.webp" alt="중단발 레이어드 모델 — 화이트 가디건" width="960" height="1257" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 04</span><b>Medium Layer</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="4">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Perm</p>
-        <p class="slide-en">HIPPIE PERM</p>
-        <h2 class="slide-h">볼륨을 더한 롱 히피펌</h2>
-        <p class="slide-sub">작은 컬이 빽빽하게 이어져 풍성한 볼륨을 오래 유지하는 롱 펌.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
-      </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-06.webp" alt="롱 히피펌 모델 — 라벤더 니트" width="960" height="1218" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 06</span><b>Hippie Perm</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="5">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Long Layer</p>
-        <p class="slide-en">SOFT LAYER</p>
-        <h2 class="slide-h">어깨선을 따라 흐르는 롱 레이어드</h2>
-        <p class="slide-sub">얼굴 주위를 감싸는 층으로 자연스러운 흐름을 살린 롱 레이어드.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
-      </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-09.webp" alt="롱 레이어드 모델 — 블랙 립 탑" width="960" height="1252" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 09</span><b>Soft Long Layer</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="6">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Color</p>
-        <p class="slide-en">MILK BROWN</p>
-        <h2 class="slide-h">우윳빛 브라운, 결 따라 흐르는 웨이브</h2>
-        <p class="slide-sub">뒤태까지 자연스럽게 이어지는 브라운 톤과 큰 웨이브.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
-      </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-02.webp" alt="브라운 웨이브 뒷모습 모델" width="960" height="1131" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 02</span><b>Milk Brown Wave</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="7">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Cut</p>
-        <p class="slide-en">LONG LAYER</p>
-        <h2 class="slide-h">결이 곧게 떨어지는 롱 레이어드 스트레이트</h2>
-        <p class="slide-sub">층을 살짝 넣어 답답하지 않게, 정돈된 실루엣.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
-      </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-03.webp" alt="롱 레이어드 스트레이트 — 화이트 탑 모델" width="960" height="1192" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 03</span><b>Long Layer Straight</b></figcaption>
-      </figure>
-    </article>
-    <article class="slide" data-slide="8">
-      <div class="slide-copy">
-        <p class="kicker">Winter 2026 — Perm</p>
-        <p class="slide-en">MEDIUM WAVE</p>
-        <h2 class="slide-h">어깨선에 모이는 미디엄 웨이브 펌</h2>
-        <p class="slide-sub">중단발에 탄력 있는 웨이브를 더한 데일리 펌.</p>
-        <div class="slide-cta">
-          <a class="btn btn--rose" href="#collection">컬렉션 보기</a>
-          <a class="btn btn--inkline" href="#store">매장 찾기</a>
-        </div>
-      </div>
-      <figure class="slide-photo">
-        <img src="assets/collection/look-07.webp" alt="미디엄 웨이브 펌 — 블랙 슬리브리스 모델" width="960" height="1219" loading="lazy">
-        <figcaption class="slide-tag"><span>Look 07</span><b>Medium Wave Perm</b></figcaption>
-      </figure>
-    </article>
-
-    <div class="hero-ui">
-      <div class="wrap">
-        <p class="hero-count" aria-live="polite"><b id="heroNum">01</b><span>/ 09</span></p>
-        <div class="hero-lines" id="heroLines" role="tablist" aria-label="슬라이드 선택">
-          <button type="button" class="is-active" aria-label="1번 슬라이드"></button>
-          <button type="button" aria-label="2번 슬라이드"></button>
-          <button type="button" aria-label="3번 슬라이드"></button>
-          <button type="button" aria-label="4번 슬라이드"></button>
-          <button type="button" aria-label="5번 슬라이드"></button>
-          <button type="button" aria-label="6번 슬라이드"></button>
-          <button type="button" aria-label="7번 슬라이드"></button>
-          <button type="button" aria-label="8번 슬라이드"></button>
-          <button type="button" aria-label="9번 슬라이드"></button>
-        </div>
-        <div class="hero-arrows">
-          <button type="button" id="heroPrev" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" id="heroNext" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
+    </div>
+    <div class="hero-copy">
+      <h2 class="hero-title">2026 WINTER <span class="hero-title-x">LOOKBOOK</span></h2>
+      <p class="hero-sub">IE DE BLANC · 58 SALONS</p>
+    </div>
+    <div class="hero-bars" id="heroBars" role="tablist" aria-label="룩북 세트 선택">
+      <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="룩북 1번째 세트"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="룩북 2번째 세트"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="룩북 3번째 세트"></button>
     </div>
   </section>
-
-  <!-- FACTS -->
-  <div class="facts">
-    <div class="wrap">
-      <ul>
-        <li><b>58</b><span>Salons</span></li>
-        <li><b>2020</b><span>Since</span></li>
-        <li><b>05</b><span>Service Lines</span></li>
-        <li><b>VENEL</b><span>Professional Product</span></li>
-      </ul>
-    </div>
-  </div>
 
   <!-- ABOUT -->
   <section class="sec sec--stone" id="about">
@@ -1070,6 +839,28 @@ select{cursor:pointer;padding-right:42px}
           <p>청결, 제품 관리, 상담 방식까지 전국 살롱이 같은 기준으로 운영합니다.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FACTS · 2026 ANNUAL PERFORMANCE (01 ABOUT 아래) -->
+  <section class="facts" id="facts" aria-label="아이드블랑 2026년 연간 실적">
+    <div class="wrap">
+      <p class="kicker kicker--center">2026 Annual Performance</p>
+      <ul class="facts-grid">
+        <li><b>196억 9천</b><span>연간 총 매출</span></li>
+        <li><b>469,837<small>명</small></b><span>연간 방문 고객</span></li>
+        <li><b>60,328<small>개</small></b><span>고객 리뷰</span></li>
+        <li><b>137<small>명</small></b><span>디자이너 입사</span></li>
+        <li><b>554<small>개</small></b><span>AI 실무 자료 배포</span></li>
+        <li><b>118<small>회</small></b><span>연간 교육 횟수</span></li>
+      </ul>
+      <p class="facts-note">2026년 아이드블랑 × 루씨엘브넬 통합 연간 실적 기준</p>
+      <ul class="facts-base" aria-label="브랜드 기본 정보">
+        <li><b>58</b><span>Salons</span></li>
+        <li><b>2020</b><span>Since</span></li>
+        <li><b>05</b><span>Service Lines</span></li>
+        <li><b>VENEL</b><span>Professional Product</span></li>
+      </ul>
     </div>
   </section>
 
@@ -1171,7 +962,7 @@ select{cursor:pointer;padding-right:42px}
         <p class="kicker kicker--center">Education &amp; Support — 04</p>
         <h2 class="display h-sm">Grow Together</h2>
         <p class="edu-h">아이드블랑과 함께하면,<br>배움은 본사가 지원합니다.</p>
-        <p class="lead edu-lead">아이드블랑에 소속된 디자이너라면 분기별 시즌 트렌드 교육부터 데미(DEMI) 공식 아카데미, 매출 성장 세미나까지 <b>전액 무료</b>로 들을 수 있습니다. 혼자서는 부담스러운 외부 전문 교육과 요즘 유행하는 시즌 스타일을 본사가 먼저 찾아 연결하고, 선생님들이 더 많이 배우고 함께 성장할 수 있도록 계속 챙기고 있습니다.</p>
+        <p class="lead edu-lead">아이드블랑에 소속된 디자이너라면 분기별 시즌 트렌드 교육부터 데미(DEMI) 공식 아카데미, 매출 성장 세미나까지 <b>전액 무료</b>로 들을 수 있습니다. 혼자서는 부담스러운 외부 전문 교육과 요즘 유행하는 시즌 스타일을 본사가 먼저 찾아 연결하고, 선생님들이 더 많이 배우고 함께 성장할 수 있도록 계속 챙기고 있습니다. 2026년 한 해 동안 데미·브넬·피디하이·S3아카데미·달밤 등 다양한 과정을 <b>연 118회</b> 진행했습니다.</p>
       </div>
 
       <div class="edu-cards">
@@ -1823,32 +1614,38 @@ select{cursor:pointer;padding-right:42px}
     items.forEach(function(el){ el.classList.add("is-in"); });
   }
 
-  /* ───── 히어로 슬라이더 ───── */
-  var slides = Array.prototype.slice.call(document.querySelectorAll(".hero .slide"));
-  var lines = Array.prototype.slice.call(document.querySelectorAll("#heroLines button"));
-  var heroNum = document.getElementById("heroNum");
+  /* ───── 히어로 룩북 (3컷 통배너 · 3세트 = 9컷 순환) ───── */
+  var sets = Array.prototype.slice.call(document.querySelectorAll("#hero .hero-set"));
+  var bars = Array.prototype.slice.call(document.querySelectorAll("#heroBars button"));
   var cur = 0, heroTimer = 0, HERO_MS = 6000;
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function showSlide(i){
-    cur = (i + slides.length) % slides.length;
-    slides.forEach(function(s, k){ s.classList.toggle("is-active", k === cur); });
-    lines.forEach(function(b, k){ b.classList.toggle("is-active", k === cur); });
-    if (heroNum) heroNum.textContent = pad2(cur + 1);
+    cur = (i + sets.length) % sets.length;
+    sets.forEach(function(s, k){ s.classList.toggle("is-active", k === cur); });
+    bars.forEach(function(b, k){
+      b.classList.toggle("is-active", k === cur);
+      b.setAttribute("aria-selected", k === cur ? "true" : "false");
+    });
   }
   function restartHero(){
     clearInterval(heroTimer);
     if (reduce.matches) return;
     heroTimer = setInterval(function(){ showSlide(cur + 1); }, HERO_MS);
   }
-  if (slides.length){
+  if (sets.length){
     showSlide(0); restartHero();
-    lines.forEach(function(b, k){ b.addEventListener("click", function(){ showSlide(k); restartHero(); }); });
-    var hp = document.getElementById("heroPrev"), hn = document.getElementById("heroNext");
-    if (hp) hp.addEventListener("click", function(){ showSlide(cur - 1); restartHero(); });
-    if (hn) hn.addEventListener("click", function(){ showSlide(cur + 1); restartHero(); });
+    bars.forEach(function(b, k){ b.addEventListener("click", function(){ showSlide(k); restartHero(); }); });
     var heroEl = document.getElementById("hero");
-    heroEl.addEventListener("mouseenter", function(){ clearInterval(heroTimer); });
-    heroEl.addEventListener("mouseleave", restartHero);
+    if (heroEl){
+      heroEl.addEventListener("mouseenter", function(){ clearInterval(heroTimer); });
+      heroEl.addEventListener("mouseleave", restartHero);
+      var heroTx = 0;
+      heroEl.addEventListener("touchstart", function(e){ heroTx = e.changedTouches[0].clientX; }, {passive:true});
+      heroEl.addEventListener("touchend", function(e){
+        var dx = e.changedTouches[0].clientX - heroTx;
+        if (Math.abs(dx) > 40){ showSlide(cur + (dx < 0 ? 1 : -1)); restartHero(); }
+      }, {passive:true});
+    }
     document.addEventListener("visibilitychange", function(){
       if (document.hidden) clearInterval(heroTimer); else restartHero();
     });
