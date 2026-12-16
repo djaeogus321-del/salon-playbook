@@ -3,6 +3,7 @@
 손님용 브랜드 소개 + 매장 찾기 페이지. 빌드 도구 없이 정적 파일 3종으로 동작합니다.
 
 - `index.html` — 페이지 본체 (CSS·JS 인라인)
+- `privacy/index.html` — 개인정보처리방침 (`/privacy/`)
 - `stores.json` — 매장 목록 (매장 찾기 섹션이 fetch로 읽음)
 - `assets/` — 매장 사진, 모델컷, 제품 이미지
 
@@ -86,16 +87,38 @@
 - 관리자 확인: 같은 폼에 연결된 Google Sheet(대현 님 `djaeogus321@gmail.com` 계정 전용, 비공개 — 링크는 핸드오프 보고 참고). 시트에 자동 저장되고, 폼 편집 화면의 `응답` 탭에서도 볼 수 있다.
 - 방문 지점 목록은 `stores.json`을 그대로 읽어 채우므로 매장 목록 갱신 시 드롭다운도 자동 반영된다(폼 문항의 선택지는 별도라 지점이 늘면 Google Form 선택지도 함께 추가할 것).
 
+## STEP 1 — 버건디 컬러 · 개인정보처리방침 · 문의 알림 (2026-12-17)
+
+### 1. 포인트 컬러: 버건디 `#7A1F2E` (hover `#5E1622`)
+
+더스티 로즈 포인트(`#BE8592` / `#A26876`)를 버건디로 교체했다. `--rose:#7A1F2E`, `--rose-deep:#5E1622`. 흰 글자 대비는 `#7A1F2E` 위 `#FFFFFF` = **10.2:1** (AA 4.5:1 이상 충족).
+
+- 적용 범위: 버튼(`.btn--rose`, `.s-card .acts a.is-primary`, `.ct-type input:checked`), 모바일 하단 바(`.mbar a.primary`), 섹션 라벨 라인(`.kicker::before`), 룩북 인디케이터(`#heroBars .is-active`), 폼 버튼·포커스 링, 상단 스크롤 진행 선(`#scrollProgress`), CTA 샤이머 바탕, 스포트라이트 광택, 겨울 눈(밝은 섹션 톤), 파비콘(버건디 바탕 + 흰 IB).
+- 어두운 섹션(SERVICE·VOICE·VISIT·푸터·STATEMENT) 위 글자·선은 `--rose-soft:#C4788A`(밝은 버건디)를 쓴다. `#7A1F2E`는 검정 위에서 대비 1.9:1로 읽히지 않기 때문이다. 포커스 링도 어두운 섹션에서만 `--rose-soft`로 바뀐다.
+- 오류 표시용 색(`#C6554E`, `#B0453F`, `#8E3A34`)은 의미색이라 그대로 둔다.
+
+### 2. 개인정보처리방침 `/privacy/`
+
+- 푸터 맨 앞에 굵게 **`개인정보처리방침`** 링크(`.foot-legal`, 700 굵기·흰색)를 두고 `privacy/`로 연결.
+- `#contact` 동의란에 **`안내 보기 — 개인정보처리방침`** 링크와 접이식 안내 안에 **`개인정보처리방침 전문 보기 →`** 링크 추가. 접이식 안내의 보유기간 문구도 방침과 같게 `회신 완료 후 1년`으로 맞춤.
+- 방침 12개 조항: 총칙 / 수집 항목·방법 / 수집·이용 목적 / 보유·이용기간(회신 완료 후 1년) / 제3자 제공(없음) / 처리 위탁·국외 이전(Google LLC — Forms·Sheets, 미국) / 파기 절차·방법 / 정보주체 권리(열람·정정·삭제·처리정지) / 쿠키·자동 수집 / 안전성 확보 조치 / 개인정보 보호책임자(엄대현 010-5629-2000) / 방침의 변경. 운영사 ㈜베르보 · 대표 이영주 · 경기도 안산시 단원구 한양대학로 204.
+- `sitemap.xml`에 `https://iedeblanc.pages.dev/privacy/` 추가(priority 0.3).
+
+### 3. 문의 폼 — 알림·중복 제출 방지·스피너
+
+- **메일 알림(Apps Script)**: 프로젝트 `아이드블랑 문의 알림 (홈페이지)` (`djaeogus321@gmail.com` 계정). `onFormSubmit` 트리거를 폼(`1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY`)에 설치해, 새 문의가 접수되면 `djaeogus321@gmail.com`으로 제목 `[아이드블랑] 새 문의 — <제목> / <지점>` 메일을 즉시 보낸다(유형·지점·방문일·성함·연락처·제목·내용 + 시트 링크). 소스: `work/idblanc-step1/gas_notify.gs`. 시트 알림 규칙(`도구 → 알림 설정 → 수정 알림`)은 중복 메일을 피하려고 넣지 않았다 — 필요하면 `사용자가 설문지를 제출한 경우 / 이메일 - 수시로`로 다시 켜면 된다.
+- **폼 UI**: 제출 중에는 버튼이 `disabled` + `is-loading`(회전 스피너 + `접수 중…`) + `aria-busy`가 되고, `BUSY` 플래그로 중복 제출을 막는다. 성공 시 `#contactDone`(체크 드로잉 애니메이션), 실패 시 `#ctFormErr` 안내와 버튼 포커스 복귀.
+
 ## 디자인 규칙 (2026-12-16 준오스타일 전면 개편)
 
 대현 님 지시: `그냥 기존꺼 기획 엎어버리고 준오스타일로 바꿔줄수있어?` (참고: `https://www.junohair.com/junohair#juno`).
 
 - 기존 기획서 문구·구성은 전부 폐기: `하얀 바탕 위에, 머리를 그립니다` · `블랑, 하얀 바탕이라는 뜻입니다` · `동네 미용실` · `아이드블랑이 지키는 세 가지` · 텍스트 나열식 시술/후기/제품 목록 → 모두 제거.
 - 구조: 다크 유틸리티 바(36px) → 화이트 스티키 헤더(워드마크 + 영문 대문자 내비 `ABOUT · SALON · COLLECTION · EDUCATION · SERVICE · VENEL · STORE · CONTACT` + 로즈 `매장 찾기`) → **에디토리얼 스플릿 히어로 슬라이더 9장**(신규 모델컷 9장, 좌측 카피·우측 포트레이트 / 모바일 풀블리드, 자동 6초, 좌우 화살표·인디케이터·`01 / 09`) → 팩트 스트립(58 / 2020 / 05 / VENEL) → **01 ABOUT**(필소피 + 엠블럼 + 3원칙) → **풀블리드 스테이트먼트 밴드**(`BLANC`) → **02 SALON** 비대칭 7컷 모자이크(보정된 매장 사진) → **03 COLLECTION** 9컷 3×3 룩북(신규 모델컷만, ALL·CUT·WAVE·COLOR 필터, 모바일은 첫 컷 전체폭 + 2열) → **04 EDUCATION & SUPPORT** `GROW TOGETHER`(무료 교육 지원 스토리 + 3칸 카드 + 그 아래 `MONTHLY SUPPORT SCHEDULE · 2027.01` 데미(DEMI) 1월 스튜디오 교육일정: 서울·부산·대전 3열, 지역 필터 전체/서울/부산/대전, 서울 1/26 컨설팅 세미나 카드, 데미 공식 인스타그램·홈페이지 바로가기) → **05 SERVICE** 다크 섹션(5개 시술, 행에 마우스/포커스하면 우측 이미지 스왑) → **06 VENEL** 제품 3×3 카탈로그 → **07 VOICE** 리뷰 슬라이더(다크) → **08 STORE** 매장 찾기(`stores.json` 58곳, 시·도/시·군·구/검색, 12곳씩 더 보기) → **09 CONTACT** 비공개 고객문의(`#contact`) → **10 VISIT** CTA → 다크 푸터(`㈜베르보`).
-- 컬러: Paper `#FFFFFF` / Stone `#F6F4F1` / Ink `#111111` / Muted `#6F6A64` / Line `#E4E0DA` / Rose `#BE8592`(포인트, 버튼) / Rose deep `#A26876`. 밴드 리듬: 화이트(팩트) → 스톤(ABOUT) → 다크 사진(STATEMENT) → 화이트(SALON) → 스톤(COLLECTION) → 화이트(EDUCATION) → 다크 `#0F0F0F`(SERVICE) → 화이트(VENEL) → 다크 사진(VOICE) → 화이트(STORE) → 스톤(CONTACT) → 다크 사진(VISIT) → 블랙(푸터).
+- 컬러: Paper `#FFFFFF` / Stone `#F6F4F1` / Ink `#111111` / Muted `#6F6A64` / Line `#E4E0DA` / Rose `#BE8592`(포인트, 버튼) / Rose deep `#A26876`. → **2026-12-17 STEP 1에서 포인트 컬러를 버건디 `#7A1F2E`(hover `#5E1622`)로 교체**(위 STEP 1 항목). 밴드 리듬: 화이트(팩트) → 스톤(ABOUT) → 다크 사진(STATEMENT) → 화이트(SALON) → 스톤(COLLECTION) → 화이트(EDUCATION) → 다크 `#0F0F0F`(SERVICE) → 화이트(VENEL) → 다크 사진(VOICE) → 화이트(STORE) → 스톤(CONTACT) → 다크 사진(VISIT) → 블랙(푸터).
 - **EDUCATION & SUPPORT (04, 2026-12-16 개편)**: COLLECTION 바로 아래(페이지 중간) 배치. 키커 `EDUCATION & SUPPORT — 04` · 영문 타이틀 `GROW TOGETHER` · 국문 헤드라인 “아이드블랑과 함께하면, 배움은 본사가 지원합니다.” · 리드 카피 → 무료 지원 포인트 3칸 카드(01 분기별(쿼터) 시즌 트렌드 교육 · 02 데미(DEMI) 공식 아카데미 무료 지원 · 03 서울·부산·대전 전국 연계 & 세미나) → 소제목 `MONTHLY SUPPORT SCHEDULE · 2027.01` / `실제로 무료 지원 중인 데미(DEMI) 1월 교육 일정` 아래에 기존 데미 1월 일정표(전체/서울/부산/대전 필터, 3열, 1/26 매출 성장 세미나 카드, `@demi_korea`·데미코리아 교육일정 링크 유지). 섹션 번호·내비·모바일 메뉴·푸터 Explore 순서도 `01 ABOUT → 02 SALON → 03 COLLECTION → 04 EDUCATION → 05 SERVICE → 06 VENEL → 07 VOICE → 08 STORE → 09 CONTACT → 10 VISIT`로 정렬.
 - 서체: 영문 대제목 `IDB Display`(Cormorant Garamond, 300–500, 대문자 자간 넓게) + 한글 제목·본문 `Pretendard Variable`(한글 대제목은 굵은 고딕 700 — 준오헤어식). `Noto Serif KR` 서브셋은 파일만 유지(새 카피 글자 미포함 가능). 외부 폰트 CDN은 Google Fonts가 이 환경에서 로드되지 않아 Pretendard는 jsdelivr로 불러온다.
-- 유지 요소: 공식 로고 2종(`emblem.png`·`wordmark.png`), 핑크 포인트 버튼 `#BE8592`, 겨울 눈 `#snow`, 푸터 `㈜베르보`, `stores.json` 58곳.
+- 유지 요소: 공식 로고 2종(`emblem.png`·`wordmark.png`), 포인트 버튼(2026-12-17부터 버건디 `#7A1F2E`), 겨울 눈 `#snow`, 푸터 `㈜베르보`, `stores.json` 58곳.
 - 겨울 시즌: `#snow` 캔버스 — `position:fixed`·`pointer-events:none`·z-index 60(헤더·모바일 메뉴 아래), 어두운 섹션(`.hero,.statement,.service,.voice,.visit,.site-foot`)에서는 흰 눈, 밝은 섹션에서는 낮은 투명도의 더스티 로즈 톤. 파티클 22~72개, `prefers-reduced-motion: reduce`면 정지. 상단 유틸리티 바(`>1000px`만)와 히어로 상단에 `Winter · Holiday Season` 문구.
 - 푸터 상호: `㈜베르보` (BERVO Co.,Ltd.) — 대표 이영주 · 사업자등록번호 `140-81-55476` · 경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 `1577-9111` · 통신판매업신고 `2022-경기안산-1074`.
 - 확인되지 않은 숫자, 만들어낸 후기·주소 금지 (운영시간·가격은 기준일 표기)

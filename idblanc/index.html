@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://iedeblanc.pages.dev/">
 <meta name="naver-site-verification" content="65329ef82432553127a9aa0919f6090e84350814" />
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23C58F9C' text-anchor='middle'%3EIB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237A1F2E'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23FFFFFF' text-anchor='middle'%3EIB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/display-en.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/collection/look-05.webp">
@@ -40,8 +40,10 @@
   --line:#E4E0DA;
   --line-2:#D2CCC3;
   --line-dark:rgba(255,255,255,.16);
-  --rose:#BE8592;
-  --rose-deep:#A26876;
+  /* 포인트 컬러 — 버건디 (2026-12-17 리뉴얼 STEP 1) */
+  --rose:#7A1F2E;
+  --rose-deep:#5E1622;
+  --rose-soft:#C4788A;   /* 어두운 섹션 위에서 쓰는 밝은 버건디(가독성 확보) */
   --display:"IDB Display",Georgia,"Times New Roman",serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --wrap:1320px;
@@ -62,6 +64,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3,h4,p,figure,blockquote{margin:0}
 :focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.statement :focus-visible,.service :focus-visible,.voice :focus-visible,.visit :focus-visible,.site-foot :focus-visible{outline-color:var(--rose-soft)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 
@@ -74,6 +77,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .kicker::before{content:"";flex:0 0 26px;height:1px;background:var(--rose);opacity:.9}
 .kicker--center{justify-content:center}
 .kicker--light{color:rgba(255,255,255,.72)}
+.kicker--light::before{background:var(--rose-soft);opacity:.95}
 .display{
   font-family:var(--display);font-weight:500;line-height:.98;
   letter-spacing:.035em;text-transform:uppercase;color:var(--ink);
@@ -174,7 +178,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .hero-bars button{position:relative;display:block;width:44px;height:22px;padding:0;background:none}
 .hero-bars button::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.62);transition:background-color .3s ease}
 .hero-bars button:hover::before{background:rgba(255,255,255,.88)}
-.hero-bars button.is-active::before,.hero-bars button.is-active:hover::before{background:#D491A0}
+.hero-bars button.is-active::before,.hero-bars button.is-active:hover::before{background:var(--rose-soft)}
 
 /* ───────── 팩트 스트립 · 2026 ANNUAL PERFORMANCE (01 ABOUT 아래) ───────── */
 .facts{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(44px,5vw,70px) 0 clamp(34px,4vw,52px)}
@@ -289,7 +293,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   padding:22px 4px;border-bottom:1px solid rgba(255,255,255,.16);cursor:pointer;
   transition:background-color .4s ease,padding .4s var(--ease);
 }
-.svc-item .n{font-family:var(--display);font-size:19px;letter-spacing:.08em;color:var(--rose);padding-top:4px}
+.svc-item .n{font-family:var(--display);font-size:19px;letter-spacing:.08em;color:var(--rose-soft);padding-top:4px}
 .svc-item h3{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.86)}
 .svc-item h3 em{font-style:normal;font-family:var(--display);font-weight:400;font-size:12.5px;letter-spacing:.3em;color:rgba(255,255,255,.5)}
 .svc-item p{margin-top:6px;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.6)}
@@ -302,7 +306,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .svc-item .plus::after{width:1px;height:14px;transform:translate(-50%,-50%)}
 .svc-item:hover{background:rgba(255,255,255,.035)}
 .svc-item.is-active h3{color:#fff}
-.svc-item.is-active .plus{opacity:1;color:var(--rose);transform:rotate(45deg)}
+.svc-item.is-active .plus{opacity:1;color:var(--rose-soft);transform:rotate(45deg)}
 .svc-item.is-active p{color:rgba(255,255,255,.76)}
 .svc-note{margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.45)}
 .svc-media{position:sticky;top:104px}
@@ -447,10 +451,10 @@ select{cursor:pointer;padding-right:42px}
 .edu-date span{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
 .edu-body{min-width:0}
 .edu-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}
-.edu-track{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.6;padding:0 8px;white-space:nowrap;border:1px solid rgba(190,133,146,.6);border-radius:999px;color:var(--rose-deep)}
+.edu-track{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.6;padding:0 8px;white-space:nowrap;border:1px solid rgba(122,31,46,.45);border-radius:999px;color:var(--rose-deep)}
 .edu-track--t{color:var(--ink-soft);border-color:var(--line-2)}
 .edu-time{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);letter-spacing:.01em}
-.edu-item--seminar{background:var(--stone);border:1px solid rgba(190,133,146,.55);padding:15px 14px;margin:2px 0 0}
+.edu-item--seminar{background:var(--stone);border:1px solid rgba(122,31,46,.4);padding:15px 14px;margin:2px 0 0}
 .edu-event{display:block;margin-bottom:3px;font-family:var(--display);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-deep)}
 .edu-sub{display:block;margin-top:4px;font-size:13px;line-height:1.6;color:var(--ink-soft)}
 .edu-meta{display:block;margin-top:4px;font-size:12.5px;line-height:1.65;color:var(--muted)}
@@ -503,7 +507,7 @@ select{cursor:pointer;padding-right:42px}
 .ct-select{padding-right:38px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .ct-textarea{height:auto;min-height:150px;padding:13px 14px;line-height:1.7;resize:vertical}
 .ct-input::placeholder,.ct-textarea::placeholder{color:#A9A39C}
-.ct-input:focus,.ct-select:focus,.ct-textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(190,133,146,.2)}
+.ct-input:focus,.ct-select:focus,.ct-textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(122,31,46,.16)}
 .ct-input[type=date]{-webkit-appearance:none;appearance:none}
 .ct-input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .ct-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -811,18 +815,18 @@ select{cursor:pointer;padding-right:42px}
 .glare::after{
   content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),
-    rgba(224,182,192,.30) 0,rgba(190,133,146,.14) 38%,rgba(190,133,146,0) 68%);
+    rgba(158,90,104,.28) 0,rgba(122,31,46,.12) 38%,rgba(122,31,46,0) 68%);
   opacity:0;transition:opacity .5s var(--ease);
 }
 .glare.is-lit::after{opacity:1}
 .p-thumb.glare::after{mix-blend-mode:multiply;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),
-    rgba(190,133,146,.18) 0,rgba(190,133,146,.08) 40%,rgba(190,133,146,0) 70%)}
+    rgba(122,31,46,.16) 0,rgba(122,31,46,.07) 40%,rgba(122,31,46,0) 70%)}
 .p-thumb.glare{overflow:hidden}
 .svc-frame.glare::after{mix-blend-mode:screen}
 .svc-item.glare::after{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),
-    rgba(200,150,162,.16),rgba(200,150,162,.05) 45%,rgba(200,150,162,0) 72%)}
+    rgba(196,120,138,.18),rgba(196,120,138,.06) 45%,rgba(196,120,138,0) 72%)}
 
-/* ═══ ⑥ 상단 스크롤 진행 선 (2px · 로즈 #BE8592) ═══ */
+/* ═══ ⑥ 상단 스크롤 진행 선 (2px · 버건디 #7A1F2E) ═══ */
 .scroll-progress{
   position:fixed;left:0;right:0;top:0;height:2px;z-index:96;
   pointer-events:none;background:transparent;overflow:hidden;
@@ -830,7 +834,7 @@ select{cursor:pointer;padding-right:42px}
 .scroll-progress i{
   display:block;height:100%;width:100%;background:var(--rose);
   transform:scaleX(0);transform-origin:0 50%;will-change:transform;
-  box-shadow:0 0 8px rgba(190,133,146,.5);
+  box-shadow:0 0 8px rgba(122,31,46,.45);
 }
 
 /* ═══ ⑧ 반투명 블러 헤더 (스크롤 24px 초과) ═══ */
@@ -976,6 +980,28 @@ body.lb-lock{overflow:hidden}
   .brandlink img{opacity:1;animation:none;transform:none}
   .brandlink::after{display:none}
   .js .about-emblem img{opacity:1;transform:none;filter:none;animation:none}
+}
+</style>
+<style id="step1-privacy">
+/* ═══ STEP 1 (2026-12-17) — 푸터 개인정보처리방침 링크 · 동의란 안내 링크 · 제출 스피너 ═══ */
+.foot-legal{display:flex;align-items:center;gap:20px;padding-bottom:27px}
+.foot-legal-priv{display:inline-flex;align-items:center;gap:9px;padding-bottom:2px;font-size:14.5px;font-weight:700;letter-spacing:.01em;color:#fff;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.foot-legal-priv::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose-soft)}
+.foot-legal-priv:hover{color:var(--rose-soft);border-bottom-color:var(--rose-soft)}
+.ct-priv-go{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:12px;font-weight:600;color:var(--rose-deep);border-bottom:1px solid rgba(122,31,46,.45);padding-bottom:1px;transition:color .3s ease,border-color .3s ease}
+.ct-priv-go:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.ct-priv-more .ct-priv-go{margin-top:9px}
+.ct-spin{display:none;width:16px;height:16px;flex:0 0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.32);border-top-color:#fff;animation:ctSpin .72s linear infinite}
+.ct-btn.is-loading .ct-spin{display:inline-block}
+.ct-btn.is-loading{opacity:.94;cursor:progress}
+@keyframes ctSpin{to{transform:rotate(360deg)}}
+.ct-done-ico svg path{stroke-dasharray:46;stroke-dashoffset:0}
+.ct-done:not([hidden]) .ct-done-ico svg path{animation:ctCheck .72s var(--ease) .08s both}
+@keyframes ctCheck{from{stroke-dashoffset:46}to{stroke-dashoffset:0}}
+@media (max-width:640px){.foot-legal{padding-bottom:21px}.foot-legal-priv{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){
+  .ct-spin{animation-duration:2.4s}
+  .ct-done:not([hidden]) .ct-done-ico svg path{animation:none}
 }
 </style>
 </head>
@@ -1727,15 +1753,17 @@ body.lb-lock{overflow:hidden}
                   <input type="checkbox" id="ctAgree" name="agree">
                   <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span>
                 </label>
+                <a class="ct-priv-go" href="privacy/">안내 보기 — 개인정보처리방침</a>
                 <details class="ct-priv-more">
                   <summary>개인정보 수집·이용 안내 보기</summary>
                   <ul>
                     <li><b>수집·이용 목적</b> — 고객 문의 및 불편사항 접수·확인·회신</li>
                     <li><b>수집 항목</b> — 성함, 연락처(휴대폰 번호 또는 이메일), 방문 지점, 방문일, 문의 내용</li>
-                    <li><b>보유·이용 기간</b> — 처리 목적 달성 후 지체 없이 파기</li>
+                    <li><b>보유·이용 기간</b> — 회신 완료 후 1년 (기간 경과 시 지체 없이 파기)</li>
                     <li><b>동의 거부 권리</b> — 동의를 거부하실 수 있으며, 이 경우 문의 접수가 제한됩니다.</li>
                     <li>모든 문의는 비공개로 접수되며 본사 담당자만 확인합니다.</li>
                   </ul>
+                  <a class="ct-priv-go" href="privacy/">개인정보처리방침 전문 보기 →</a>
                 </details>
               </div>
               <p class="ct-err" id="errAgree">개인정보 수집·이용에 동의해 주세요.</p>
@@ -1744,7 +1772,7 @@ body.lb-lock{overflow:hidden}
             <p class="ct-form-err" id="ctFormErr" role="alert">접수에 실패했습니다. 잠시 후 다시 시도하시거나 1577-9111로 연락해 주세요.</p>
 
             <div class="ct-f ct-f--full ct-actions">
-              <button class="btn btn--rose ct-btn" type="submit" id="ctSubmit">비공개로 접수하기</button>
+              <button class="btn btn--rose ct-btn" type="submit" id="ctSubmit"><span class="ct-spin" aria-hidden="true"></span><span class="ct-btn-label">비공개로 접수하기</span></button>
               <p class="ct-footnote">접수된 문의는 본사 담당자만 확인합니다.<br>확인 후 남겨 주신 연락처로 회신드립니다.</p>
             </div>
           </form>
@@ -1785,6 +1813,9 @@ body.lb-lock{overflow:hidden}
 
 <footer class="site-foot">
   <div class="wrap">
+    <div class="foot-legal">
+      <a class="foot-legal-priv" href="privacy/">개인정보처리방침</a>
+    </div>
     <div class="foot-top">
       <div class="foot-brand">
         <img class="emblem" src="assets/logo/emblem.png" alt="IE DE BLANC 엠블럼" width="935" height="783" loading="lazy">
@@ -2128,6 +2159,20 @@ body.lb-lock{overflow:hidden}
   };
   var AGREE_VALUE = "개인정보 수집·이용에 동의합니다";
   var BUSY = false;
+  var submitLabel = submitBtn ? submitBtn.querySelector(".ct-btn-label") : null;
+
+  /* 제출 중/대기 상태 — 중복 제출 방지(disabled) + 로딩 스피너 + 보조기기 알림 */
+  function setSubmitting(on){
+    BUSY = !!on;
+    if (!submitBtn) return;
+    submitBtn.disabled = !!on;
+    submitBtn.classList.toggle("is-loading", !!on);
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    if (form) form.setAttribute("aria-busy", on ? "true" : "false");
+    var label = on ? "접수 중…" : "비공개로 접수하기";
+    if (submitLabel) submitLabel.textContent = label;
+    else submitBtn.textContent = label;
+  }
 
   /* 방문 지점: stores.json 58개 지점을 '본사/기타' 앞에 채운다 */
   if (storeSel){
@@ -2231,9 +2276,7 @@ body.lb-lock{overflow:hidden}
     p[ENTRY.body] = val("ctBody");
     p[ENTRY.agree] = AGREE_VALUE;
 
-    BUSY = true;
-    submitBtn.disabled = true;
-    submitBtn.textContent = "접수 중…";
+    setSubmitting(true);
 
     var body = Object.keys(p).map(function(k){
       return encodeURIComponent(k) + "=" + encodeURIComponent(p[k]);
@@ -2283,16 +2326,13 @@ body.lb-lock{overflow:hidden}
   }
 
   function failSubmit(){
-    BUSY = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "비공개로 접수하기";
+    setSubmitting(false);
     if (formErr) formErr.classList.add("is-on");
+    if (submitBtn) try { submitBtn.focus({preventScroll:true}); } catch (err) { submitBtn.focus(); }
   }
 
   function showDone(){
-    BUSY = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "비공개로 접수하기";
+    setSubmitting(false);
     form.reset();
     clearErrors();
     form.hidden = true;
@@ -2428,7 +2468,7 @@ body.lb-lock{overflow:hidden}
   }
 
   sprites.light = makeSprite("255,255,255");
-  sprites.dark = makeSprite("158,128,137");
+  sprites.dark = makeSprite("170,100,112");
   resize();
   start();
 

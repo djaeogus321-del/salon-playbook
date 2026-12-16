@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 | 아이드블랑 IE DE BLANC</title>
+<meta name="description" content="아이드블랑(㈜베르보) 개인정보처리방침 — 고객 문의 접수 시 수집하는 개인정보의 항목·목적·보유기간·파기 절차와 정보주체의 권리를 안내합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://iedeblanc.pages.dev/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237A1F2E'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23FFFFFF' text-anchor='middle'%3EIB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{
+  font-family:"IDB Display";
+  src:url("../assets/fonts/display-en.woff2") format("woff2");
+  font-weight:300 500;font-style:normal;font-display:swap;
+}
+:root{
+  --ink:#111111;
+  --ink-soft:#38352F;
+  --muted:#6F6A64;
+  --paper:#FFFFFF;
+  --stone:#F6F4F1;
+  --line:#E4E0DA;
+  --line-2:#D2CCC3;
+  --rose:#7A1F2E;
+  --rose-deep:#5E1622;
+  --display:"IDB Display",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.85;font-weight:400;
+  letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 44px}
+
+/* ── 헤더 ── */
+.ph{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(12px) saturate(1.06);-webkit-backdrop-filter:blur(12px) saturate(1.06)}
+.ph-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.ph-brand{display:flex;align-items:center}
+.ph-brand img{width:auto;height:28px}
+.ph-back{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);padding:6px 0;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.ph-back:hover{color:var(--rose-deep);border-bottom-color:var(--rose)}
+
+/* ── 히어로 ── */
+.pp-hero{padding:clamp(52px,7vw,92px) 0 clamp(30px,4vw,46px);border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-family:var(--display);font-size:12.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";flex:0 0 26px;height:1px;background:var(--rose);opacity:.9}
+.pp-hero h1{margin-top:22px;font-size:clamp(30px,4.6vw,54px);line-height:1.24;font-weight:700;letter-spacing:-.035em}
+.pp-meta{margin-top:16px;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.pp-lead{margin-top:22px;max-width:44em;font-size:15.5px;line-height:1.95;color:var(--ink-soft)}
+
+/* ── 본문 ── */
+.pp-body{padding:clamp(38px,5vw,64px) 0 clamp(60px,7vw,96px)}
+.pp-grid{display:grid;grid-template-columns:236px 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+
+.pp-toc{position:sticky;top:104px}
+.pp-toc h2{font-family:var(--display);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep);font-weight:400;margin-bottom:14px}
+.pp-toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}
+.pp-toc li{margin:0}
+.pp-toc a{display:flex;gap:9px;padding:5px 0 5px 14px;font-size:12.5px;line-height:1.5;color:var(--muted);border-left:1px solid transparent;margin-left:-1px;transition:color .25s ease,border-color .25s ease}
+.pp-toc a:hover{color:var(--rose-deep);border-left-color:var(--rose)}
+.pp-toc .pn{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--rose);opacity:.75}
+
+article section{padding:clamp(26px,3.2vw,38px) 0;border-top:1px solid var(--line)}
+article section:first-child{border-top:0;padding-top:0}
+article h2{display:flex;align-items:baseline;gap:14px;font-size:clamp(19px,2.1vw,23px);line-height:1.45;font-weight:700;letter-spacing:-.03em}
+article h2 .n{font-family:var(--display);font-size:13px;letter-spacing:.18em;color:var(--rose);font-weight:400;flex:0 0 auto}
+article p{margin-top:14px;font-size:15px;line-height:1.95;color:var(--ink-soft)}
+article ul{margin:14px 0 0;padding:0;list-style:none}
+article ul li{position:relative;padding-left:15px;margin-top:7px;font-size:14.5px;line-height:1.9;color:var(--ink-soft)}
+article ul li::before{content:"";position:absolute;left:0;top:12px;width:4px;height:4px;border-radius:50%;background:var(--rose);opacity:.85}
+article ul li b{color:var(--ink);font-weight:600}
+article ol{margin:14px 0 0;padding-left:20px;font-size:14.5px;line-height:1.9;color:var(--ink-soft)}
+article ol li{margin-top:6px}
+.note{margin-top:16px;padding:14px 16px;background:var(--stone);border-left:2px solid var(--rose);font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
+
+table{width:100%;margin-top:16px;border-collapse:collapse;font-size:14px;line-height:1.75}
+caption{text-align:left;font-size:12px;letter-spacing:.02em;color:var(--muted);padding-bottom:8px}
+th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+th{background:var(--stone);color:var(--ink);font-weight:600;white-space:nowrap;width:1%}
+td{color:var(--ink-soft)}
+
+.contact-card{margin-top:18px;padding:20px 22px;border:1px solid var(--line);background:#FAF8F5}
+.contact-card dl{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin:0;font-size:14.5px}
+.contact-card dt{color:var(--muted);font-size:13px}
+.contact-card dd{margin:0;color:var(--ink);font-weight:600}
+.contact-card a{border-bottom:1px solid var(--rose);padding-bottom:1px}
+.contact-card a:hover{color:var(--rose-deep);border-bottom-color:var(--rose-deep)}
+
+/* ── 푸터 ── */
+.pf{background:#0B0B0B;color:#9C968F;padding:clamp(38px,4.6vw,56px) 0 30px;font-size:12.5px}
+.pf-priv{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#fff;padding-bottom:2px}
+.pf-priv::before{content:"";width:5px;height:5px;border-radius:50%;background:#C4788A}
+.pf-info{margin-top:16px;line-height:2;color:#8C8781}
+.pf-info b{color:#C7C1BA;font-weight:500}
+.pf-bottom{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--display);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#67625D}
+.pf-bottom a{color:#B7B2AC;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.pf-bottom a:hover{color:#fff;border-bottom-color:#C4788A}
+
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .pp-grid{grid-template-columns:1fr;gap:28px}
+  .pp-toc{position:static;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .pp-toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;border-left:0}
+  .pp-toc a{padding:4px 0 4px 0;border-left:0;margin-left:0}
+  .pp-toc a:hover{border-left-color:transparent}
+  body{font-size:15.5px}
+}
+@media (max-width:560px){
+  .ph-in{height:64px}
+  .pp-toc ol{grid-template-columns:1fr}
+  th{white-space:normal;width:auto}
+  .contact-card dl{grid-template-columns:1fr;gap:2px 0}
+  .contact-card dd{margin-bottom:8px}
+  .pf-bottom{flex-direction:column;gap:8px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.001ms !important}
+}
+@media print{
+  .ph,.pp-toc{display:none}
+  .pp-grid{grid-template-columns:1fr}
+  body{font-size:11pt}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="ph">
+  <div class="wrap ph-in">
+    <a class="ph-brand" href="../" aria-label="아이드블랑 홈">
+      <img src="../assets/logo/wordmark.png" alt="IE DE BLANC" width="1386" height="306">
+    </a>
+    <a class="ph-back" href="../">홈으로 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="pp-hero">
+    <div class="wrap">
+      <p class="kicker">Privacy Policy</p>
+      <h1>개인정보처리방침</h1>
+      <p class="pp-meta">시행일 2026년 12월 17일 · 운영사 ㈜베르보 (IE DE BLANC)</p>
+      <p class="pp-lead">
+        아이드블랑은 「개인정보 보호법」 등 관계 법령을 지키며, 홈페이지에서 고객 문의를 받을 때 꼭 필요한 정보만 최소한으로 수집합니다.
+        이 방침은 어떤 정보를, 왜, 얼마 동안 보관하고, 어떻게 파기하는지와 정보주체가 가진 권리를 안내합니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="pp-body">
+    <div class="wrap pp-grid">
+
+      <nav class="pp-toc" aria-label="개인정보처리방침 목차">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#s1"><span class="pn">01</span>총칙</a></li>
+          <li><a href="#s2"><span class="pn">02</span>수집하는 개인정보</a></li>
+          <li><a href="#s3"><span class="pn">03</span>수집·이용 목적</a></li>
+          <li><a href="#s4"><span class="pn">04</span>보유 및 이용기간</a></li>
+          <li><a href="#s5"><span class="pn">05</span>제3자 제공</a></li>
+          <li><a href="#s6"><span class="pn">06</span>처리 위탁·국외 이전</a></li>
+          <li><a href="#s7"><span class="pn">07</span>파기 절차 및 방법</a></li>
+          <li><a href="#s8"><span class="pn">08</span>정보주체의 권리</a></li>
+          <li><a href="#s9"><span class="pn">09</span>쿠키 및 자동 수집</a></li>
+          <li><a href="#s10"><span class="pn">10</span>안전성 확보 조치</a></li>
+          <li><a href="#s11"><span class="pn">11</span>개인정보 보호책임자</a></li>
+          <li><a href="#s12"><span class="pn">12</span>방침의 변경</a></li>
+        </ol>
+      </nav>
+
+      <article>
+
+        <section id="s1">
+          <h2><span class="n">01</span>총칙</h2>
+          <p>
+            ㈜베르보(이하 “회사”)가 운영하는 아이드블랑 홈페이지는 회원가입과 로그인 없이 누구나 이용할 수 있으며,
+            개인정보는 홈페이지의 <b>비공개 고객 문의</b>를 접수할 때만 수집합니다.
+            회사는 이용자의 개인정보를 알려진 목적 이외로 사용하지 않습니다.
+          </p>
+          <div class="note">
+            운영사 ㈜베르보 · 대표 이영주 · 사업자등록번호 140-81-55476 · 통신판매업신고 2022-경기안산-1074<br>
+            경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 1577-9111
+          </div>
+        </section>
+
+        <section id="s2">
+          <h2><span class="n">02</span>수집하는 개인정보의 항목 및 수집 방법</h2>
+          <table>
+            <caption>홈페이지 고객 문의 접수 시 수집 항목</caption>
+            <tbody>
+              <tr>
+                <th scope="row">필수 항목</th>
+                <td>성함, 연락처(휴대폰 번호 또는 이메일), 방문 지점, 문의 내용</td>
+              </tr>
+              <tr>
+                <th scope="row">선택 항목</th>
+                <td>방문일</td>
+              </tr>
+              <tr>
+                <th scope="row">수집 방법</th>
+                <td>홈페이지 ‘고객 문의’ 폼(비공개 접수)에 이용자가 직접 입력</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            회사는 주민등록번호, 여권번호, 카드번호 등 고유식별정보와 민감정보를 수집하지 않습니다.
+            문의 내용에 그러한 정보가 포함되지 않도록 협조해 주시기 바랍니다.
+          </p>
+        </section>
+
+        <section id="s3">
+          <h2><span class="n">03</span>개인정보의 수집·이용 목적</h2>
+          <ul>
+            <li>고객 문의 및 불편사항 접수와 사실 확인</li>
+            <li>문의에 대한 회신 및 상담 안내</li>
+            <li>문의 처리 결과 안내와 추가 문의 대응</li>
+          </ul>
+          <p>위 목적 이외의 용도로는 이용하지 않으며, 목적이 바뀌는 경우에는 사전에 동의를 받습니다.</p>
+        </section>
+
+        <section id="s4">
+          <h2><span class="n">04</span>개인정보의 보유 및 이용기간</h2>
+          <ul>
+            <li>수집한 개인정보는 <b>회신 완료 후 1년</b> 동안 보관한 뒤 지체 없이 파기합니다.</li>
+            <li>관계 법령에 따라 보존이 필요한 경우에는 해당 법령이 정한 기간 동안 보관합니다.</li>
+          </ul>
+        </section>
+
+        <section id="s5">
+          <h2><span class="n">05</span>개인정보의 제3자 제공</h2>
+          <p>
+            회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다.
+            다만 법령에 따라 수사기관이 적법한 절차로 요구하는 경우에는 그 범위에서 제공할 수 있습니다.
+          </p>
+          <p class="note">접수된 문의는 홈페이지에 공개되지 않으며, 본사 담당자만 확인합니다.</p>
+        </section>
+
+        <section id="s6">
+          <h2><span class="n">06</span>개인정보 처리의 위탁 및 국외 이전</h2>
+          <p>회사는 문의 접수와 보관을 위해 아래와 같이 클라우드 서비스를 이용합니다.</p>
+          <table>
+            <tbody>
+              <tr><th scope="row">이전받는 자</th><td>Google LLC (미국)</td></tr>
+              <tr><th scope="row">이전 항목</th><td>제02조의 수집 항목</td></tr>
+              <tr><th scope="row">이전 목적</th><td>문의 접수 양식 운영 및 응답 저장(Google Forms·Google Sheets)</td></tr>
+              <tr><th scope="row">이전 방법·시기</th><td>이용자가 홈페이지에서 문의를 접수하는 시점에 정보통신망을 통해 전송</td></tr>
+              <tr><th scope="row">보유 기간</th><td>제04조와 같음(회신 완료 후 1년)</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="s7">
+          <h2><span class="n">07</span>개인정보의 파기 절차 및 방법</h2>
+          <ul>
+            <li><b>파기 절차</b> — 보유 기간이 지나거나 처리 목적이 달성되면 파기 대상으로 선정하고, 개인정보 보호책임자의 확인을 거쳐 파기합니다.</li>
+            <li><b>파기 방법</b> — 전자적 파일 형태는 복구할 수 없는 방법으로 삭제하고, 종이에 출력된 경우에는 분쇄하거나 소각합니다.</li>
+          </ul>
+        </section>
+
+        <section id="s8">
+          <h2><span class="n">08</span>정보주체의 권리·의무 및 행사 방법</h2>
+          <p>이용자는 언제든지 자신의 개인정보에 대해 다음 권리를 행사할 수 있습니다.</p>
+          <ul>
+            <li>개인정보 열람 요구</li>
+            <li>오류가 있는 경우 정정 요구</li>
+            <li>삭제 요구</li>
+            <li>처리 정지 요구</li>
+          </ul>
+          <p>
+            권리 행사는 대표전화 1577-9111 또는 개인정보 보호책임자 연락처로 요청하시면 되고,
+            회사는 요청을 받은 날부터 지체 없이 조치합니다.
+            법정대리인이나 위임을 받은 자를 통해서도 행사할 수 있습니다.
+          </p>
+        </section>
+
+        <section id="s9">
+          <h2><span class="n">09</span>쿠키 및 자동 수집 장치</h2>
+          <p>
+            홈페이지는 회원가입·로그인 기능이 없으며, 문의 접수 외에 이용자를 식별하기 위한 쿠키나 자동 수집 장치를 사용하지 않습니다.
+            다만 홈페이지를 제공하는 호스팅 사업자가 보안과 서비스 제공을 위해 처리하는 정보는 해당 사업자의 정책을 따릅니다.
+          </p>
+        </section>
+
+        <section id="s10">
+          <h2><span class="n">10</span>개인정보의 안전성 확보 조치</h2>
+          <ul>
+            <li>개인정보 취급자를 최소한으로 지정하고 접근 권한을 제한합니다.</li>
+            <li>문의는 비공개로 접수되어 본사 담당자만 확인할 수 있습니다.</li>
+            <li>홈페이지는 HTTPS로 암호화되어 전송됩니다.</li>
+          </ul>
+        </section>
+
+        <section id="s11">
+          <h2><span class="n">11</span>개인정보 보호책임자</h2>
+          <p>개인정보 처리에 관한 문의, 불만 처리, 권리 행사는 아래로 연락해 주시기 바랍니다.</p>
+          <div class="contact-card">
+            <dl>
+              <dt>성명</dt><dd>엄대현</dd>
+              <dt>소속</dt><dd>㈜베르보 아이드블랑</dd>
+              <dt>연락처</dt><dd><a href="tel:01056292000">010-5629-2000</a></dd>
+              <dt>대표전화</dt><dd><a href="tel:15779111">1577-9111</a></dd>
+            </dl>
+          </div>
+        </section>
+
+        <section id="s12">
+          <h2><span class="n">12</span>개인정보처리방침의 변경</h2>
+          <p>
+            이 방침의 내용이 추가·삭제·수정되는 경우에는 시행 전에 홈페이지를 통해 알립니다.
+          </p>
+          <ul>
+            <li>공고일 2026년 12월 17일</li>
+            <li>시행일 2026년 12월 17일</li>
+          </ul>
+        </section>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="pf">
+  <div class="wrap">
+    <span class="pf-priv">개인정보처리방침</span>
+    <p class="pf-info">
+      <b>㈜베르보</b> (BERVO Co.,Ltd.) · 대표 이영주 · 사업자등록번호 140-81-55476<br>
+      경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 1577-9111 · 통신판매업신고 2022-경기안산-1074
+    </p>
+    <div class="pf-bottom">
+      <span>© 2026 IE DE BLANC. All rights reserved.</span>
+      <a href="../">홈으로 돌아가기</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
