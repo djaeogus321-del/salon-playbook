@@ -106,7 +106,7 @@
 
 ### 3. 문의 폼 — 알림·중복 제출 방지·스피너
 
-- **메일 알림(Apps Script)**: 프로젝트 `아이드블랑 문의 알림 (홈페이지)` (`djaeogus321@gmail.com` 계정). `onFormSubmit` 트리거를 폼(`1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY`)에 설치해, 새 문의가 접수되면 `djaeogus321@gmail.com`으로 제목 `[아이드블랑] 새 문의 — <제목> / <지점>` 메일을 즉시 보낸다(유형·지점·방문일·성함·연락처·제목·내용 + 시트 링크). 소스: `work/idblanc-step1/gas_notify.gs`. 시트 알림 규칙(`도구 → 알림 설정 → 수정 알림`)은 중복 메일을 피하려고 넣지 않았다 — 필요하면 `사용자가 설문지를 제출한 경우 / 이메일 - 수시로`로 다시 켜면 된다.
+- **메일 알림(Apps Script)**: 프로젝트 `아이드블랑 문의 알림 (홈페이지)` (`djaeogus321@gmail.com` 계정, 스크립트 ID `1yKdoHtmeIbMV8WlGc5OLDzKDF7I2CKTiFF0xfLW0oPVmzJROLvFcx3Iv` — https://script.google.com/home/projects/1yKdoHtmeIbMV8WlGc5OLDzKDF7I2CKTiFF0xfLW0oPVmzJROLvFcx3Iv/edit). `onFormSubmit` 트리거를 폼(`1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY`)에 설치해, 새 문의가 접수되면 `djaeogus321@gmail.com`으로 제목 `[아이드블랑] 새 문의 — <제목> / <지점>` 메일을 즉시 보낸다(유형·지점·방문일·성함·연락처·제목·내용 + 시트 링크). 소스: `work/idblanc-step1/gas_notify.gs`. 함수 `installTrigger`를 실행하면 트리거가 (재)설치되고, `testMail`로 시험 발송할 수 있다. 시트 알림 규칙(`도구 → 알림 설정 → 수정 알림`)은 중복 메일을 피하려고 넣지 않았다 — 필요하면 `사용자가 설문지를 제출한 경우 / 이메일 - 수시로`로 다시 켜면 된다.
 - **폼 UI**: 제출 중에는 버튼이 `disabled` + `is-loading`(회전 스피너 + `접수 중…`) + `aria-busy`가 되고, `BUSY` 플래그로 중복 제출을 막는다. 성공 시 `#contactDone`(체크 드로잉 애니메이션), 실패 시 `#ctFormErr` 안내와 버튼 포커스 복귀.
 
 ## 디자인 규칙 (2026-12-16 준오스타일 전면 개편)
