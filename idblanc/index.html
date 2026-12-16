@@ -1004,6 +1004,54 @@ body.lb-lock{overflow:hidden}
   .ct-done:not([hidden]) .ct-done-ico svg path{animation:none}
 }
 </style>
+<style id="step2-nav">
+/* ═══ STEP 2 (2026-12-17) — 상단 메뉴 · 전체화면 햄버거(스태거) · 하단 3버튼 · 푸터 링크 ═══ */
+/* 우측 작은 링크 Careers · Franchise */
+.head-links{display:flex;align-items:center;gap:16px;padding-left:18px;border-left:1px solid var(--line)}
+.head-links a{position:relative;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:4px 0;transition:color .3s ease}
+.head-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.head-links a:hover{color:var(--ink)}
+.head-links a:hover::after{transform:scaleX(1)}
+
+/* 전체화면 모바일 메뉴 */
+.mnav{background:#0C0B0A;color:#fff;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));overflow-y:auto}
+.mnav-head{height:70px;margin-bottom:6px}
+.mnav-head img{height:24px;filter:invert(1) brightness(1.05) contrast(.95)}
+.mnav-close{color:#fff}
+.mnav nav a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(27px,7.8vw,36px);color:#fff;opacity:0;transform:translateY(-22px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s ease}
+.mnav nav a small{color:rgba(255,255,255,.52)}
+.mnav.is-open nav a{opacity:1;transform:none;transition-delay:calc(70ms + var(--i,0) * 55ms)}
+.mnav nav a:hover{color:var(--rose-soft)}
+.mnav-sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mnav-sub a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.86);opacity:0;transform:translateY(-14px);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s ease,color .3s ease}
+.mnav.is-open .mnav-sub a{opacity:1;transform:none;transition-delay:calc(160ms + var(--i,0) * 55ms)}
+.mnav-sub a:hover{border-color:var(--rose-soft);color:#fff}
+.mnav-foot{padding-top:26px;opacity:0;transform:translateY(-14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.mnav.is-open .mnav-foot{opacity:1;transform:none;transition-delay:340ms}
+.mnav-foot .tel{color:#fff;display:inline-flex;align-items:center;gap:10px}
+.mnav-foot .tel small{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+
+/* 푸터 법적 링크 3종 */
+.foot-legal{flex-wrap:wrap;gap:12px 20px}
+.foot-legal-sub{display:inline-flex;align-items:center;gap:7px;padding-bottom:2px;font-size:13px;font-weight:600;color:#C7C1BA;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.foot-legal-sub::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.32)}
+.foot-legal-sub:hover{color:#fff;border-bottom-color:var(--rose-soft)}
+
+/* 매장 카드 [자세히] */
+.s-card .acts a.is-detail{margin-left:auto;height:auto;padding:0 0 2px;border:0;border-radius:0;background:none;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rose)}
+.s-card .acts a.is-detail:hover{color:var(--rose-deep);border:0;text-decoration-color:var(--rose-deep)}
+
+/* 모바일 하단 바 3버튼 */
+@media (max-width:1000px){.head-links{display:none}}
+@media (max-width:768px){
+  .mbar{grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+  .mbar a{height:46px;font-size:13px;letter-spacing:-.01em}
+  .foot-legal{gap:10px 16px;padding-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mnav nav a,.mnav-sub a,.mnav-foot{opacity:1;transform:none;transition:none;transition-delay:0s !important}
+}
+</style>
 </head>
 <body>
 
@@ -1016,16 +1064,16 @@ body.lb-lock{overflow:hidden}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">About</a>
-      <a href="#salon">Salon</a>
       <a href="#collection">Collection</a>
-      <a href="#education">Education</a>
       <a href="#service">Service</a>
       <a href="#product">Venel</a>
       <a href="#store">Store</a>
-      <a href="#contact">Contact</a>
     </nav>
     <div class="head-act">
-      <a class="btn btn--rose btn--sm" href="#store">매장 찾기</a>
+      <div class="head-links">
+        <a href="careers/">Careers</a>
+        <a href="franchise/">Franchise</a>
+      </div>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기">
         <span></span><span></span><span></span>
       </button>
@@ -1039,17 +1087,19 @@ body.lb-lock{overflow:hidden}
     <button class="mnav-close" id="mnavClose" type="button" aria-label="메뉴 닫기">×</button>
   </div>
   <nav aria-label="모바일 메뉴">
-    <a href="#about">About<small>브랜드</small></a>
-    <a href="#salon">Salon<small>공간</small></a>
-    <a href="#collection">Collection<small>컬렉션</small></a>
-    <a href="#education">Education<small>교육 지원</small></a>
-    <a href="#service">Service<small>시술</small></a>
-    <a href="#product">Venel<small>제품</small></a>
-    <a href="#store">Store<small>매장 찾기</small></a>
-    <a href="#contact">Contact<small>고객 문의</small></a>
+    <a href="#about" style="--i:0">About<small>브랜드</small></a>
+    <a href="#collection" style="--i:1">Collection<small>컬렉션</small></a>
+    <a href="#service" style="--i:2">Service<small>시술</small></a>
+    <a href="#product" style="--i:3">Venel<small>제품</small></a>
+    <a href="#store" style="--i:4">Store<small>매장 찾기</small></a>
   </nav>
+  <div class="mnav-sub">
+    <a href="careers/" style="--i:0">디자이너 채용</a>
+    <a href="franchise/" style="--i:1">가맹·제휴 문의</a>
+    <a href="#contact" style="--i:2">고객 문의</a>
+  </div>
   <div class="mnav-foot">
-    <a class="tel" href="tel:15779111">1577-9111</a>
+    <a class="tel" href="tel:15779111">1577-9111 <small>대표전화</small></a>
     <a class="btn btn--rose" href="#store">가까운 매장 찾기</a>
   </div>
 </div>
@@ -1245,258 +1295,11 @@ body.lb-lock{overflow:hidden}
     </div>
   </section>
 
-  <!-- EDUCATION & SUPPORT — 04 무료 교육 지원 -->
-  <section class="sec" id="education">
-    <div class="wrap">
-      <div class="edu-intro reveal">
-        <p class="kicker kicker--center">Education &amp; Support — 04</p>
-        <h2 class="display h-sm">Grow Together</h2>
-        <p class="edu-h">아이드블랑과 함께하면,<br>배움은 본사가 지원합니다.</p>
-        <p class="lead edu-lead">아이드블랑에 소속된 디자이너라면 분기별 시즌 트렌드 교육부터 데미(DEMI) 공식 아카데미, 매출 성장 세미나까지 <b>전액 무료</b>로 들을 수 있습니다. 혼자서는 부담스러운 외부 전문 교육과 요즘 유행하는 시즌 스타일을 본사가 먼저 찾아 연결하고, 선생님들이 더 많이 배우고 함께 성장할 수 있도록 계속 챙기고 있습니다. 2026년 한 해 동안 데미·브넬·피디하이·S3아카데미·달밤 등 다양한 과정을 <b>연 118회</b> 진행했습니다.</p>
-      </div>
-
-      <div class="edu-cards">
-        <article class="edu-card reveal">
-          <p class="num">01</p>
-          <p class="en">Quarterly Trend Class</p>
-          <h3>분기별(쿼터) 시즌 트렌드 교육</h3>
-          <p class="edu-desc">매 시즌 유행하는 트렌드 커트와 스타일, 실무 테크닉을 분기별 무료 교육으로 지원합니다.</p>
-        </article>
-        <article class="edu-card reveal">
-          <p class="num">02</p>
-          <p class="en">DEMI Official Academy</p>
-          <h3>데미(DEMI) 공식 아카데미 무료 지원</h3>
-          <p class="edu-desc">아카데미아·퍼스널컬러·펌/컬러 등 개인 수강 시 비용 부담이 큰 브랜드 공식 과정을 소속 혜택으로 전액 지원합니다.</p>
-        </article>
-        <article class="edu-card reveal">
-          <p class="num">03</p>
-          <p class="en">Nationwide &amp; Seminar</p>
-          <h3>서울·부산·대전 전국 연계 &amp; 세미나</h3>
-          <p class="edu-desc">지점 지역과 상관없이 가까운 교육장에서 수강하고, 현장 매출 성장 세미나까지 지속적으로 연결합니다.</p>
-        </article>
-      </div>
-
-      <div class="edu-schedule">
-        <div class="edu-sched-head reveal">
-          <div>
-            <p class="edu-kicker">Monthly Support Schedule · 2027.01</p>
-            <h3 class="edu-sched-title">실제로 무료 지원 중인 데미(DEMI) 1월 교육 일정</h3>
-          </div>
-          <div class="edu-actions">
-            <a class="btn btn--rose btn--sm" href="https://www.instagram.com/demi_korea/" target="_blank" rel="noopener">데미 공식 인스타그램 @demi_korea</a>
-            <a class="btn btn--ink btn--sm" href="https://demikorea.com/education/edu_plan.php" target="_blank" rel="noopener">데미코리아 교육일정</a>
-          </div>
-        </div>
-
-        <div class="edu-tabs reveal" id="eduTabs" role="tablist" aria-label="교육 지역 선택">
-        <button type="button" class="edu-tab is-active" data-region="all" role="tab" aria-selected="true">전체</button>
-        <button type="button" class="edu-tab" data-region="서울" role="tab" aria-selected="false">서울</button>
-        <button type="button" class="edu-tab" data-region="부산" role="tab" aria-selected="false">부산</button>
-        <button type="button" class="edu-tab" data-region="대전" role="tab" aria-selected="false">대전</button>
-      </div>
-
-      <div class="edu-grid" id="eduCols">
-        <!-- 서울 -->
-        <div class="edu-col reveal" data-region="서울">
-          <div class="edu-col-head">
-            <span class="edu-region">Seoul</span>
-            <h3>서울</h3>
-            <p class="edu-venue"><b>데미코리아 서울교육장</b>서울특별시 금천구 가산디지털1로 186, 15층 1501호 (가산동, 제이플라츠)<br><a href="tel:025468338">02-546-8338</a></p>
-          </div>
-          <ul class="edu-list">
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-04"><b>01.04</b><span>월</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 1</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-05"><b>01.05</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 1 <span class="edu-track edu-track--t">토이록션</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-06"><b>01.06</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">비주얼디렉팅</strong><span class="edu-time">10:00 – 15:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-07"><b>01.07</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 1</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-07"><b>01.07</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">CS특강 <span class="edu-track edu-track--t">오후</span></strong><span class="edu-time">14:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-11"><b>01.11</b><span>월</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 2</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-12"><b>01.12</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 2 <span class="edu-track edu-track--t">토이록션</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-13"><b>01.13</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 1 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-14"><b>01.14</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 2</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-15"><b>01.15</b><span>금</span></time>
-              <div class="edu-body"><strong class="edu-name">디자인컬러 <span class="edu-track edu-track--t">새치컨트롤</span></strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-18"><b>01.18</b><span>월</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 3</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-19"><b>01.19</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 3 <span class="edu-track edu-track--t">토이록션</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-20"><b>01.20</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 2 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-21"><b>01.21</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 3</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-25"><b>01.25</b><span>월</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 4</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item edu-item--seminar">
-              <time class="edu-date" datetime="2027-01-26"><b>01.26</b><span>화</span></time>
-              <div class="edu-body">
-                <span class="edu-event">Seminar</span>
-                <strong class="edu-name">미용실 매출 성장 컨설팅 세미나</strong>
-                <span class="edu-sub">미용은 잘하는데, 왜 매출은 제자리일까?</span>
-                <span class="edu-meta">강사 목대표 (@hyeonmuk_)</span>
-                <span class="edu-meta">오전 11:00 – 오후 1:00 (약 2시간 소요)</span>
-                <span class="edu-meta">데미코리아 서울교육장 · 서울특별시 금천구 가산디지털1로 186, 15층 1501호 (가산동, 제이플라츠)</span>
-                <span class="edu-meta">신청 · 데미 공식 인스타그램(@demi_korea), 담당 강사, 영업사원</span>
-                <a class="edu-more" href="https://www.instagram.com/demi_korea/p/Dgq6CTwILI7/" target="_blank" rel="noopener">원문 게시물 보기</a>
-              </div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-27"><b>01.27</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 3 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-28"><b>01.28</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">컬러매칭</strong><span class="edu-time">10:00 – 15:00</span></div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- 부산 -->
-        <div class="edu-col reveal" data-region="부산">
-          <div class="edu-col-head">
-            <span class="edu-region">Busan</span>
-            <h3>부산</h3>
-            <p class="edu-venue"><b>데미코리아 부산교육장</b>부산광역시 부산진구 동천로 73 디에스타워 9층<br><a href="tel:0518048311">051-804-8311</a></p>
-          </div>
-          <ul class="edu-list">
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-05"><b>01.05</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 1</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-06"><b>01.06</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 1 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-08"><b>01.08</b><span>금</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 1</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-13"><b>01.13</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 2 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-15"><b>01.15</b><span>금</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 2</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-19"><b>01.19</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 2</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-20"><b>01.20</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 3 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-21"><b>01.21</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">뿌리탈색</strong><span class="edu-time">10:00 – 15:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-22"><b>01.22</b><span>금</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 3</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- 대전 -->
-        <div class="edu-col reveal" data-region="대전">
-          <div class="edu-col-head">
-            <span class="edu-region">Daejeon</span>
-            <h3>대전</h3>
-            <p class="edu-venue"><b>데미코리아 대전교육장</b>대전광역시 서구 대덕대로 241번길 35, 둔산동 4층<br><a href="tel:0424848322">042-484-8322</a></p>
-          </div>
-          <ul class="edu-list">
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-05"><b>01.05</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 1 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-12"><b>01.12</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 2 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-13"><b>01.13</b><span>수</span></time>
-              <div class="edu-body"><strong class="edu-name">디자인펌 특강</strong><span class="edu-time">시간 미공개 · 데미코리아 홈페이지 확인</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-14"><b>01.14</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 1</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-18"><b>01.18</b><span>월</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 1</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-19"><b>01.19</b><span>화</span></time>
-              <div class="edu-body"><strong class="edu-name">프라이머리 3 <span class="edu-track">아리아</span></strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-21"><b>01.21</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 2</strong><span class="edu-time">10:00 – 13:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-25"><b>01.25</b><span>월</span></time>
-              <div class="edu-body"><strong class="edu-name">아카데미아 2</strong><span class="edu-time">10:00 – 17:00</span></div>
-            </li>
-            <li class="edu-item">
-              <time class="edu-date" datetime="2027-01-28"><b>01.28</b><span>목</span></time>
-              <div class="edu-body"><strong class="edu-name">퍼스널컬러 3</strong><span class="edu-time">시간 미공개 · 데미코리아 홈페이지 확인</span></div>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="edu-how reveal">
-        <span><b>신청</b> 데미코리아 홈페이지 또는 담당 강사에게 신청</span>
-        <span><b>문의</b> 데미 공식 인스타그램(@demi_korea) DM · 담당 강사 · 영업사원</span>
-      </div>
-      <p class="quiet edu-note">2027년 1월 데미 스튜디오 교육 스케줄 · 출처: 데미코리아 공식 인스타그램(@demi_korea) 게시물, 시간은 데미코리아 홈페이지 교육일정 기준(2026.12.16 확인). 일정·시간·신청 방법은 변경될 수 있으니 데미코리아 공식 채널에서 최종 확인하세요.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- SERVICE -->
   <section class="service" id="service">
     <div class="wrap svc-in">
       <div class="svc-left">
-        <p class="kicker kicker--light">Service — 05</p>
+        <p class="kicker kicker--light">Service — 04</p>
         <h2 class="display h-sm svc-h">What We Do</h2>
         <p class="svc-lead">같은 커트라도 모발 상태에 따라 방법이 달라집니다. 아이드블랑은 시술 전 확인을 가장 중요한 단계로 봅니다.</p>
         <ul class="svc-list" id="svcList">
@@ -1542,7 +1345,7 @@ body.lb-lock{overflow:hidden}
     <div class="wrap">
       <div class="prod-head reveal">
         <div>
-          <p class="kicker">Professional Product — 06</p>
+          <p class="kicker">Professional Product — 05</p>
           <h2 class="display h-sm">VENEL</h2>
           <p class="prod-lead">아이드블랑 살롱이 시술에 쓰는 제품은 본사 브랜드 <b>브넬(VENEL)</b>이 직접 만듭니다. 매장에서의 관리를 집에서도 같은 결로 이어갈 수 있습니다.</p>
         </div>
@@ -1601,7 +1404,7 @@ body.lb-lock{overflow:hidden}
       <img src="assets/store/salon-01.webp" alt="" width="1200" height="1600" loading="lazy">
     </div>
     <div class="wrap voice-in">
-      <p class="kicker kicker--center kicker--light">Voice — 07</p>
+      <p class="kicker kicker--center kicker--light">Voice — 06</p>
       <h2 class="display h-sm voice-h">Voice of Guests</h2>
 
       <div class="v-marquee" id="vMarquee" role="group" aria-label="손님 리뷰가 흐르는 띠">
@@ -1634,7 +1437,7 @@ body.lb-lock{overflow:hidden}
     <div class="wrap">
       <div class="store-head reveal">
         <div>
-          <p class="kicker">Store — 08</p>
+          <p class="kicker">Store — 07</p>
           <h2 class="display h-sm">Find a Salon</h2>
         </div>
         <p class="side lead">네이버 플레이스에서 확인한 아이드블랑 매장 <b id="storeTotal">58</b>곳입니다. 지역을 고르거나 매장 이름으로 찾아보세요.</p>
@@ -1668,7 +1471,7 @@ body.lb-lock{overflow:hidden}
     <div class="wrap">
       <div class="ct-grid">
         <div class="ct-intro reveal">
-          <p class="kicker">Contact — 09</p>
+          <p class="kicker">Contact — 08</p>
           <h2 class="display h-sm ct-title">Tell us,<br>privately</h2>
           <p class="ct-kr">불편했던 일도, 궁금한 점도<br>비공개로 접수합니다.</p>
           <p class="ct-lead">매장 이용 중 불편을 겪으셨거나 시술·예약에 대해 궁금한 점이 있다면 아래 문의로 남겨 주세요. 접수된 내용은 <b>본사 담당자만</b> 확인하며, 다른 방문객에게는 공개되지 않습니다.</p>
@@ -1797,7 +1600,7 @@ body.lb-lock{overflow:hidden}
       <img src="assets/store/salon-04.webp" alt="" width="1200" height="900" loading="lazy">
     </div>
     <div class="wrap visit-in">
-      <p class="kicker kicker--center kicker--light reveal">Visit — 10</p>
+      <p class="kicker kicker--center kicker--light reveal">Visit — 09</p>
       <h2 class="display h-sm visit-h reveal">Visit IE DE BLANC</h2>
       <p class="visit-kr reveal">가까운 아이드블랑에서<br>상담부터 시작해 보세요.</p>
       <p class="sub reveal">모발 상태를 확인하고, 필요한 시술만 이야기해 보세요.</p>
@@ -1815,6 +1618,8 @@ body.lb-lock{overflow:hidden}
   <div class="wrap">
     <div class="foot-legal">
       <a class="foot-legal-priv" href="privacy/">개인정보처리방침</a>
+      <a class="foot-legal-sub" href="careers/">디자이너 채용</a>
+      <a class="foot-legal-sub" href="franchise/">가맹·제휴 문의</a>
     </div>
     <div class="foot-top">
       <div class="foot-brand">
@@ -1827,15 +1632,16 @@ body.lb-lock{overflow:hidden}
           <a href="#about">About</a>
           <a href="#salon">Salon</a>
           <a href="#collection">Collection</a>
-          <a href="#education">Education</a>
           <a href="#service">Service</a>
           <a href="#product">Venel</a>
           <a href="#store">Store</a>
         </div>
         <div>
           <h4>Contact</h4>
+          <a href="careers/">디자이너 채용</a>
+          <a href="franchise/">가맹·제휴 문의</a>
           <a href="#contact">고객 문의 (비공개 접수)</a>
-          <a href="tel:15779111">가맹·제휴 문의 1577-9111</a>
+          <a href="tel:15779111">대표전화 1577-9111</a>
           <a href="https://venel.co.kr" target="_blank" rel="noopener">VENEL 공식몰</a>
           <a href="#voice">손님 리뷰</a>
           <a href="#top">맨 위로</a>
@@ -1856,7 +1662,8 @@ body.lb-lock{overflow:hidden}
 </footer>
 
 <div class="mbar">
-  <a class="ghost" href="tel:15779111">전화 문의</a>
+  <a class="ghost" href="tel:15779111">전화</a>
+  <a class="ghost" href="#contact">문의하기</a>
   <a class="primary" href="#store">매장 찾기</a>
 </div>
 
@@ -2037,6 +1844,7 @@ body.lb-lock{overflow:hidden}
     if (s.bookingUrl) acts += '<a class="is-primary" href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">예약하기</a>';
     if (s.phone) acts += '<a href="tel:' + esc(String(s.phone).replace(/[^0-9+]/g,"")) + '">전화</a>';
     acts += '<a href="' + esc(s.placeUrl) + '" target="_blank" rel="noopener">플레이스</a>';
+    if (s.slug) acts += '<a class="is-detail" href="' + esc("store/" + s.slug + "/") + '">자세히 →</a>';
     return '<article class="s-card">'
       + '<h3>' + esc(s.name) + '</h3>'
       + '<p class="addr">' + esc(s.address) + '</p>'

@@ -2,9 +2,14 @@
 
 손님용 브랜드 소개 + 매장 찾기 페이지. 빌드 도구 없이 정적 파일 3종으로 동작합니다.
 
-- `index.html` — 페이지 본체 (CSS·JS 인라인)
+- `index.html` — 손님용 메인 페이지 본체 (CSS·JS 인라인)
+- `careers/index.html` — 디자이너 채용·교육 (`/careers/`, STEP 2)
+- `franchise/index.html` — 가맹 소개·문의 (`/franchise/`, STEP 2)
+- `store/{slug}/index.html` — 지점별 페이지 58개 (STEP 2, `work/idblanc-step2/build.py`로 생성)
 - `privacy/index.html` — 개인정보처리방침 (`/privacy/`)
-- `stores.json` — 매장 목록 (매장 찾기 섹션이 fetch로 읽음)
+- `stores.json` — 매장 목록 + 각 매장 `slug` (매장 찾기 섹션·지점 페이지가 사용)
+- `sitemap.xml` — 62 URL (메인·careers·franchise·privacy·지점 58)
+- `assets/css/sub.css` · `assets/js/site.js` — 분리 페이지 공통 스타일·스크립트
 - `assets/` — 매장 사진, 모델컷, 제품 이미지
 
 ## 데이터 출처와 갱신
@@ -108,6 +113,46 @@
 
 - **메일 알림(Apps Script)**: 프로젝트 `아이드블랑 문의 알림 (홈페이지)` (`djaeogus321@gmail.com` 계정, 스크립트 ID `1yKdoHtmeIbMV8WlGc5OLDzKDF7I2CKTiFF0xfLW0oPVmzJROLvFcx3Iv` — https://script.google.com/home/projects/1yKdoHtmeIbMV8WlGc5OLDzKDF7I2CKTiFF0xfLW0oPVmzJROLvFcx3Iv/edit). `onFormSubmit` 트리거를 폼(`1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY`)에 설치해, 새 문의가 접수되면 `djaeogus321@gmail.com`으로 제목 `[아이드블랑] 새 문의 — <제목> / <지점>` 메일을 즉시 보낸다(유형·지점·방문일·성함·연락처·제목·내용 + 시트 링크). 소스: `work/idblanc-step1/gas_notify.gs`. 함수 `installTrigger`를 실행하면 트리거가 (재)설치되고, `testMail`로 시험 발송할 수 있다. 시트 알림 규칙(`도구 → 알림 설정 → 수정 알림`)은 중복 메일을 피하려고 넣지 않았다 — 필요하면 `사용자가 설문지를 제출한 경우 / 이메일 - 수시로`로 다시 켜면 된다.
 - **폼 UI**: 제출 중에는 버튼이 `disabled` + `is-loading`(회전 스피너 + `접수 중…`) + `aria-busy`가 되고, `BUSY` 플래그로 중복 제출을 막는다. 성공 시 `#contactDone`(체크 드로잉 애니메이션), 실패 시 `#ctFormErr` 안내와 버튼 포커스 복귀.
+
+## STEP 2 — 분리 페이지 · 58개 지점 · 메뉴 개편 (2026-12-17)
+
+빌드: `work/idblanc-step2/build.py` (idempotent 아님 — `index.html`은 git 원본에서 다시 패치해야 한다. 실행 전 `git checkout -- idblanc/index.html idblanc/sitemap.xml`). 생성물: `careers/`, `franchise/`, `store/*/index.html` × 58, `stores.json`의 `slug`, `sitemap.xml`, `assets/css/sub.css`, `assets/js/site.js`.
+
+### 1. 사이트 구조
+
+| 경로 | 내용 |
+| --- | --- |
+| `/` | 손님용. Education 섹션 제거, 섹션 번호 재정렬(Service 04 → Store 07 → Contact 08 → Visit 09) |
+| `/careers/` | 기존 Education 섹션 이동. 성장 지원 3카드 + 숫자(전국 디자이너 427명·2026 입사 137명·연간 교육 118회) + 제휴 교육 기관 5곳 + `월별 일정은 입사 후 안내` + 채용 문의 `010-5629-2000 (엄대현 팀장)` |
+| `/franchise/` | 가맹 수치(196억 9천·58곳·469,837명) + 가맹 지원 항목 벤토 5종 + `1577-9111` + 가맹 문의 폼 |
+| `/store/{slug}/` | 지점별 58개. H1 `아이드블랑 ○○점 — {동네} 미용실`, 주소·영업시간·전화·리뷰, 네이버 예약/플레이스/전화 버튼, 매칭 사진이 있는 6개 지점만 사진(나머지는 엠블럼 패널) |
+| `/privacy/` | STEP 1 그대로 |
+
+### 2. 상단 메뉴 · 전체화면 햄버거 · 하단 바 · 푸터
+
+- 데스크톱 상단: `About · Collection · Service · Venel · Store` + 우측 작은 링크 `Careers · Franchise` (디자이너 섹션은 이번 범위에서 제외라 `Designers` 없음).
+- 모바일 햄버거(`#mnav`): 전체 화면(잉크 `#0C0B0A`) 오버레이. 항목이 위에서 아래로 `--i` 인덱스 순서대로 내려온다(`transition-delay:calc(70ms + var(--i)*55ms)`), 하단 보조 링크(디자이너 채용·가맹·고객문의)와 전화 CTA는 조금 늦게(160ms/340ms) 따라온다. `prefers-reduced-motion:reduce`면 지연·모션 없이 최종 상태.
+- 모바일 하단 고정 바: `전화(tel:15779111)` · `문의하기(#contact)` · `매장 찾기(#store)` 3버튼, 가운데가 아니라 마지막 `매장 찾기`가 버건디 `#7A1F2E`.
+- 푸터 맨 앞: **개인정보처리방침**(700) · 디자이너 채용 · 가맹·제휴 문의. 인스타·블로그·카카오 채널은 계정이 없어 넣지 않았다.
+- 매장 카드: `예약하기 · 전화 · 플레이스` 오른쪽에 `자세히 →` → `store/{slug}/`.
+
+### 3. 가맹 문의 폼 (Google Forms 연동)
+
+- 기존 고객 문의 폼(`1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY`)을 그대로 쓴다. 같은 Google Sheet·Apps Script 메일 알림이 함께 동작한다.
+- 폼의 `문의 유형`에 **`가맹`** 선택지를 추가했다(2026-12-17, 폼 편집 화면에서 추가). 이전 선택지 4개(매장 불편사항·시술·서비스 문의·예약·매장 이용·제휴·기타)는 그대로.
+- `/franchise/` 폼은 `성함 · 연락처 · 문의 내용 · 개인정보 동의`만 받고, 숨은 값으로 `문의 유형=가맹`, `방문 지점=본사/기타`, `문의 제목=[가맹] {성함}` 을 함께 보낸다(제목 문항은 폼에서 필수라 자동 생성).
+- 제출: `fetch(formResponse, {mode:"no-cors"})` → 실패 시 숨은 iframe 폴백. 제출 중 스피너 + 중복 제출 차단, 완료 화면(체크) 표시.
+- 검증(2026-12-17): ① 서버에서 실제 POST 1건 → 응답 `문의 유형=가맹 / 방문 지점=본사/기타` 저장 확인, 알림 메일 `[아이드블랑] 새 문의 — [가맹] ... / 본사/기타` 수신 확인(검증 메일·시트 행은 정리). ② 페이지 제출은 네트워크를 가로채 payload를 확인(`entry.367261054=가맹`, `entry.1163396911=본사/기타`, `entry.734597059=[가맹] 이름`).
+
+### 4. 지점 slug
+
+58개 지점의 slug는 `work/idblanc-step2/build.py`의 `SLUGS` 표에 있다(예: 고잔점 `gojan`, 의정부역2호점 `uijeongbu-2`, 김해삼계점 `gimhae-samgye`). `stores.json`의 각 항목에 `slug` 필드로 들어가고, 메인 `자세히` 링크·지점 페이지 URL·sitemap이 모두 이 값을 쓴다. 지점을 추가하면 `SLUGS`와 `stores.json`을 함께 갱신하고 `build.py`를 다시 돌린다.
+
+### 5. 구조화 데이터
+
+- 지점 페이지: `HairSalon`(name·url·image·telephone·address·openingHoursSpecification·aggregateRating(평점 있는 21곳)·sameAs(플레이스)·potentialAction(예약)) + `BreadcrumbList`.
+- `/careers/`, `/franchise/`: `WebPage`(+ 소속 사이트·연락처).
+- 영업시간 문자열(`매일 10:00–20:00`, `평일 …·주말 …`, `월–토 …·일 휴무`)은 `build.py`의 `parse_hours()`가 `OpeningHoursSpecification`으로 변환한다. 휴무일은 스펙에서 빼고 표시 문자열만 남긴다.
 
 ## 디자인 규칙 (2026-12-16 준오스타일 전면 개편)
 

@@ -18,7 +18,8 @@
     "count": 3654
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "dunchon"
   },
   {
    "id": "1285134704",
@@ -35,7 +36,8 @@
     "count": 2469
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "sinbanghwa"
   },
   {
    "id": "1479434518",
@@ -52,7 +54,8 @@
     "count": 570
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "siheung"
   },
   {
    "id": "1294705939",
@@ -69,7 +72,8 @@
     "count": 7013
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "yeonsinnae"
   },
   {
    "id": "1243884392",
@@ -86,7 +90,8 @@
     "count": 4778
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "migeum"
   },
   {
    "id": "1264810191",
@@ -103,7 +108,8 @@
     "count": 1507
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "mangpo"
   },
   {
    "id": "1603887938",
@@ -120,7 +126,8 @@
     "count": 2631
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "buksuwon-hanil"
   },
   {
    "id": "1885570938",
@@ -137,7 +144,8 @@
     "count": 2132
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "suwon-terminal"
   },
   {
    "id": "1364462511",
@@ -154,7 +162,8 @@
     "count": 2197
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "gojan"
   },
   {
    "id": "1357921510",
@@ -171,7 +180,8 @@
     "count": 3646
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "sangnoksu"
   },
   {
    "id": "1245230555",
@@ -188,7 +198,8 @@
     "count": 3656
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "jungang"
   },
   {
    "id": "1647909151",
@@ -205,7 +216,8 @@
     "count": 1429
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "indeokwon"
   },
   {
    "id": "2078129662",
@@ -222,7 +234,8 @@
     "count": 1754
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "osandae"
   },
   {
    "id": "2091544103",
@@ -239,7 +252,8 @@
     "count": 479
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "yeokbuk"
   },
   {
    "id": "1126802505",
@@ -256,7 +270,8 @@
     "count": 2447
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "uijeongbu-2"
   },
   {
    "id": "1700286490",
@@ -273,7 +288,8 @@
     "count": 3499
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "uijeongbu"
   },
   {
    "id": "2063510279",
@@ -290,7 +306,8 @@
     "count": 727
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "hoeryong"
   },
   {
    "id": "1249217333",
@@ -307,7 +324,8 @@
     "count": 4721
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "pyeongtaek-sosabeol"
   },
   {
    "id": "2073333121",
@@ -324,7 +342,8 @@
     "count": 802
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "bongdam"
   },
   {
    "id": "1478611208",
@@ -341,7 +360,8 @@
     "count": 2508
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "nonhyeon"
   },
   {
    "id": "1279462371",
@@ -358,7 +378,8 @@
     "count": 1191
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "yeonsu"
   },
   {
    "id": "1853175371",
@@ -375,7 +396,8 @@
     "count": 2614
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "musil"
   },
   {
    "id": "1075186456",
@@ -392,7 +414,8 @@
     "count": 2358
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "chungbuk-innovation"
   },
   {
    "id": "1991532695",
@@ -409,7 +432,8 @@
     "count": 1392
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "chungju-yeonsu"
   },
   {
    "id": "2073260904",
@@ -426,7 +450,8 @@
     "count": 427
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "baebang"
   },
   {
    "id": "2039261642",
@@ -443,7 +468,8 @@
     "count": 1725
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "asan-segyo"
   },
   {
    "id": "1589107660",
@@ -460,7 +486,8 @@
     "count": 4658
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "asan-terminal"
   },
   {
    "id": "1038284649",
@@ -477,7 +504,8 @@
     "count": 3712
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "tangjeong"
   },
   {
    "id": "1652141488",
@@ -494,7 +522,8 @@
     "count": 3971
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "dujeong"
   },
   {
    "id": "1713684763",
@@ -511,7 +540,8 @@
     "count": 2396
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "baekseok"
   },
   {
    "id": "1890515217",
@@ -528,7 +558,8 @@
     "count": 2644
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "sinbang"
   },
   {
    "id": "1091748054",
@@ -545,7 +576,8 @@
     "count": 1890
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "sinbuldang"
   },
   {
    "id": "1178206190",
@@ -562,7 +594,8 @@
     "count": 3262
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "cheongdang"
   },
   {
    "id": "2095566912",
@@ -579,7 +612,8 @@
     "count": 1194
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "dodam"
   },
   {
    "id": "1466818872",
@@ -596,7 +630,8 @@
     "count": 1952
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "gao"
   },
   {
    "id": "1566639016",
@@ -613,7 +648,8 @@
     "count": 897
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "tanbang"
   },
   {
    "id": "1133314139",
@@ -630,7 +666,8 @@
     "count": 1869
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "doryang"
   },
   {
    "id": "1270164553",
@@ -647,7 +684,8 @@
     "count": 2461
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "hyeonggok"
   },
   {
    "id": "1690454804",
@@ -664,7 +702,8 @@
     "count": 6664
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "siwoe-terminal"
   },
   {
    "id": "1336753216",
@@ -681,7 +720,8 @@
     "count": 2907
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "yeongildae"
   },
   {
    "id": "1434150339",
@@ -698,7 +738,8 @@
     "count": 12035
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "gimhae-naeoe"
   },
   {
    "id": "1221205274",
@@ -715,7 +756,8 @@
     "count": 12444
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "gimhae-samgye"
   },
   {
    "id": "1667788356",
@@ -732,7 +774,8 @@
     "count": 2307
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "gimhae-eobang"
   },
   {
    "id": "2072234273",
@@ -749,7 +792,8 @@
     "count": 1018
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "yangsan-jeungsan"
   },
   {
    "id": "1982534510",
@@ -766,7 +810,8 @@
     "count": 3972
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "gyemyeongdae"
   },
   {
    "id": "2087219677",
@@ -783,7 +828,8 @@
     "count": 2388
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "sinwolseong"
   },
   {
    "id": "1300657891",
@@ -800,7 +846,8 @@
     "count": 6281
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "dasa"
   },
   {
    "id": "1138937832",
@@ -817,7 +864,8 @@
     "count": 5689
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "chilgok"
   },
   {
    "id": "1526006014",
@@ -834,7 +882,8 @@
     "count": 6335
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "chimsan"
   },
   {
    "id": "1935184415",
@@ -851,7 +900,8 @@
     "count": 6015
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "suseong"
   },
   {
    "id": "1408989787",
@@ -868,7 +918,8 @@
     "count": 7316
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "siji"
   },
   {
    "id": "1242799490",
@@ -885,7 +936,8 @@
     "count": 6244
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "dongseongro"
   },
   {
    "id": "1807425913",
@@ -902,7 +954,8 @@
     "count": 5588
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "oncheon"
   },
   {
    "id": "2009336016",
@@ -919,7 +972,8 @@
     "count": 1154
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "hadan"
   },
   {
    "id": "1428717766",
@@ -936,7 +990,8 @@
     "count": 4110
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "centum-jaesong"
   },
   {
    "id": "1685508497",
@@ -953,7 +1008,8 @@
     "count": 2140
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "samsan"
   },
   {
    "id": "1037318174",
@@ -970,7 +1026,8 @@
     "count": 2885
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "ulsan-songjeong"
   },
   {
    "id": "1807557074",
@@ -987,7 +1044,8 @@
     "count": 2612
    },
    "verified": true,
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-16",
+   "slug": "yeomju"
   }
  ]
 }
