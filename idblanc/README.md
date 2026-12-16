@@ -109,3 +109,22 @@
 - **팩트 스트립 이동·개편**: 히어로 바로 아래 4칸(58/2020/05/VENEL) → **`01 ABOUT` 아래 `#facts`**로 이동. 2026년 실제 연간 실적 6개(연간 총 매출 **196억 9천** · 연간 방문 고객 **469,837명** · 고객 리뷰 **60,328개** · 디자이너 입사 **137명** · AI 실무 자료 배포 **554개** · 연간 교육 횟수 **118회**) 3×2 그리드 + 각주 `2026년 아이드블랑 × 루씨엘브넬 통합 연간 실적 기준`, 그 아래 `.facts-base`로 `58 SALONS / 2020 SINCE / 05 SERVICE LINES / VENEL PROFESSIONAL PRODUCT` 유지.
 - **04 EDUCATION 리드문**: `2026년 한 해 동안 데미·브넬·피디하이·S3아카데미·달밤 등 다양한 과정을 연 118회 진행했습니다.` 문장 추가.
 - **워터마크 제거**(`work/idblanc-wm/`, 원본 백업 `work/idblanc-wm/orig-backup/`): `look-04` = `VENEL HAIR`, `look-05`·`look-06`·`look-07`·`look-09` = `IE DE BLANC`(+작은 캡션·언더라인). `look-01`·`look-02`·`look-03`·`look-08`과 `assets/store/` 9장은 워터마크 없음. 제거 방법: 워터마크 영역 마스크 → LaMa(big-lama.pt) crop 인페인팅 → 960px WebP(q86) 재저장. (구 `assets/models/mc-*.webp` 14장은 페이지 미사용이며 워터마크가 남아 있음 — 패키지에 포함되나 화면에 노출되지 않음)
+
+## 모션 레이어 + 브랜드 로고 모션 (2026-12-16 밤 이식, 라이브)
+
+검증 사본 `idblanc-preview/` v2의 모션 7종을 라이브 `idblanc/`에 그대로 이식하고, 브랜드 로고 모션을 추가했다. PREVIEW 전용 요소(배지·noindex·미리보기 안내·전송 차단 가드)는 모두 뺐으며, 라이브 메타(`naver-site-verification`·`canonical`/`og:url` `https://iedeblanc.pages.dev/`)와 `#contact` 실제 접수(Google Forms `formResponse` POST)는 그대로 동작한다.
+
+- `index.html`의 `<style id="motion-enhance">` 블록과 문서 끝의 모션 스크립트 한 블록으로만 얹는다(기존 스타일·스크립트 본문은 그대로).
+- ① 실적 숫자 카운트업 — `#factsGrid [data-countup]` (`196억 9천` · `469,837명` · `60,328개` · `137명` · `554개` · `118회`), 뷰포트 진입 시 1.5초 easeOutQuart.
+- ③ 섹션 제목 블러 페이드 — `#about .kicker/.h-kr` 등 섹션 헤더에 `.blurtext` / `.bt-i` 줄 단위 등장.
+- ④ CTA 샤이머(`.btn--rose::after`, `.mbar a.primary::after` 3초 주기) + VOICE 후기 마퀴(`#vMarquee`/`#vTrack`, 4장 복제 8장, 42초·모바일 34초, 터치/호버 일시정지, `.v-hint`).
+- ⑤ 제품·시술 카드 스포트라이트 광택 `.glare` — `.p-thumb` · `.svc-frame`, hover 환경에서 `.svc-item`도.
+- ⑥ 상단 스크롤 진행 선 `#scrollProgress` — fixed 2px `#BE8592`, `scaleX` 0→1.
+- ⑦ 룩북 라이트박스 `#lightbox` — COLLECTION 9컷(`#lookGrid .look`) + SALON 7컷(`.salon-mosaic .sm-item`), 좌우 버튼·스와이프·키보드(←/→/ESC)·배경 탭 닫기, 컬렉션 필터를 따라감.
+- ⑧ 반투명 블러 헤더 — 스크롤 24px 초과 시 `.site-head.is-frosted` (`rgba(255,255,255,.82)` + `backdrop-filter: blur(12px) saturate(1.08)`).
+- ⑨ 브랜드 로고 모션(신규):
+  - 헤더 워드마크 `.brandlink img` — 첫 진입 0.7초 페이드-인(`brandIn`). `.brandlink::after` — 워드마크 PNG를 `mask-image`로 잘라낸 오버레이가 5초마다 대각선 실버/로즈 광택을 스침(`wordSheen`, 112deg 그라데이션, `background-position` 0%→100%).
+  - `01 ABOUT` 엠블럼 `.about-emblem img` — `.is-in` 진입 시 `scale(.9)`·`blur(9px)` → `none`/`0` 1.15초 등장, 이어서 5초 주기 미세 부유(`emblemFloat`, `translateY(-3px)`).
+- 사진 커튼 등장(`clip-path`)은 없음 — SALON·COLLECTION 사진은 처음부터 그대로 보인다(`.js .salon-mosaic .sm-item.reveal, .js #lookGrid .look.reveal{opacity:1;transform:none;transition:none}`).
+- `prefers-reduced-motion: reduce`면 모든 모션 정지·최종 상태.
+- 이식 스크립트: `work/idblanc-live-upgrade/patch_live.py` (preview v2 → 라이브 변환 + 로고 모션 CSS), 검증: `work/idblanc-live-upgrade/check_live_local.py`.

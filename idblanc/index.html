@@ -717,8 +717,271 @@ select{cursor:pointer;padding-right:42px}
   .js .reveal{opacity:1;transform:none}
 }
 </style>
+
+<style id="motion-enhance">
+/* ═══════════════════════════════════════════════════════════
+   모션 레이어 (검증본 v2 이식 + 브랜드 로고 모션)
+   ① 카운트업  ③ 제목 블러 페이드  ④ CTA 샤이머 + 후기 마퀴  ⑤ 스포트라이트·광택
+   ⑥ 상단 스크롤 진행 선  ⑦ 룩북 라이트박스  ⑧ 반투명 블러 헤더
+   ⑨ 브랜드 로고 모션 — 헤더 워드마크 페이드·광택 / ABOUT 엠블럼 등장·부유
+   (사진 커튼 등장 없음 — 사진은 처음부터 그대로 보인다)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── ① 숫자 카운트업 ── */
+/* 주의: .facts-grid span{display:block;font-size:12px} 규칙이 숫자 span까지 잡으므로 되돌린다 */
+.facts-grid b .cu-n{
+  display:inline;position:static;margin:0;padding:0;border:0;
+  font-size:inherit;font-weight:inherit;font-family:inherit;line-height:inherit;
+  letter-spacing:inherit;color:inherit;
+}
+
+/* ── 사진은 처음부터 그대로 (커튼 제거) ── */
+/* 원본의 .js .reveal{opacity:0;transform:translateY(24px)} 를 SALON·COLLECTION 사진에만 되돌린다 */
+.js .salon-mosaic .sm-item.reveal,
+.js #lookGrid .look.reveal{opacity:1;transform:none;transition:none}
+
+/* ── ③ 제목 블러 페이드 ── */
+.js .blurtext .bt-l{display:block}
+.js .blurtext .bt-i{
+  display:inline-block;opacity:0;filter:blur(8px);transform:translateY(22px);
+  transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease);
+  transition-delay:calc(var(--i,0) * 100ms);
+}
+.js .blurtext.is-in .bt-i{opacity:1;filter:blur(0);transform:none}
+
+/* ── ④-a CTA 빛 반사(샤이머) ── */
+.btn--rose,.mbar a.primary{position:relative;overflow:hidden;isolation:isolate}
+.btn--rose::after,.mbar a.primary::after{
+  content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:42%;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.52) 48%,rgba(255,255,255,.72) 52%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-180%,0,0) rotate(8deg);opacity:0;pointer-events:none;
+  z-index:-1;           /* 버튼 글자는 항상 빛 위에 — 격리된 스택 문맥 안에서 배경 바로 위에 그려진다 */
+  animation:btnSheen 3s cubic-bezier(.45,0,.35,1) infinite;
+}
+@keyframes btnSheen{
+  0%{transform:translate3d(-180%,0,0) rotate(8deg);opacity:0}
+  8%{opacity:.85}
+  38%{opacity:.85}
+  55%{transform:translate3d(320%,0,0) rotate(8deg);opacity:0}
+  100%{transform:translate3d(320%,0,0) rotate(8deg);opacity:0}
+}
+
+/* ── ④-b 후기 흐르는 띠(마퀴) ── */
+.v-marquee{
+  position:relative;margin-top:clamp(30px,3.6vw,48px);overflow:hidden;
+  width:100vw;margin-left:calc(50% - 50vw);   /* VOICE 띠만 화면 끝까지 (부모 .voice 의 overflow:hidden 이 잘라 준다) */
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
+}
+.v-track{display:flex;align-items:stretch;width:max-content;animation:vScroll 42s linear infinite;will-change:transform}
+.v-marquee:hover .v-track,
+.v-marquee.is-paused .v-track,
+.v-marquee.is-off .v-track{animation-play-state:paused}
+@keyframes vScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.vc-card{
+  flex:0 0 auto;width:clamp(276px,32vw,392px);margin-right:14px;padding:24px 26px 20px;
+  display:flex;flex-direction:column;gap:16px;text-align:left;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+.vc-card:last-child{margin-right:0}
+.vc-q{
+  margin:0;flex:1;font-size:15px;line-height:1.85;font-weight:300;letter-spacing:-.01em;
+  color:rgba(255,255,255,.9);
+}
+.vc-meta{
+  margin:0;display:flex;align-items:center;gap:9px;
+  font-family:var(--display);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(255,255,255,.52);
+}
+.vc-meta b{color:#fff;font-weight:500;letter-spacing:.2em}
+.vc-meta span::before{content:"·";margin-right:9px;color:rgba(255,255,255,.32)}
+.v-hint{
+  position:relative;z-index:2;margin-top:22px;text-align:center;
+  font-size:11.5px;letter-spacing:.02em;color:rgba(255,255,255,.42);
+}
+@media (max-width:768px){
+  .vc-card{width:min(76vw,320px);padding:22px 20px 18px;gap:14px}
+  .vc-q{font-size:14px;line-height:1.8}
+  .v-track{animation-duration:34s}
+}
+
+/* ── ⑤ 스포트라이트·유리 광택 ── */
+.glare{position:relative}
+.glare::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),
+    rgba(224,182,192,.30) 0,rgba(190,133,146,.14) 38%,rgba(190,133,146,0) 68%);
+  opacity:0;transition:opacity .5s var(--ease);
+}
+.glare.is-lit::after{opacity:1}
+.p-thumb.glare::after{mix-blend-mode:multiply;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),
+    rgba(190,133,146,.18) 0,rgba(190,133,146,.08) 40%,rgba(190,133,146,0) 70%)}
+.p-thumb.glare{overflow:hidden}
+.svc-frame.glare::after{mix-blend-mode:screen}
+.svc-item.glare::after{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),
+    rgba(200,150,162,.16),rgba(200,150,162,.05) 45%,rgba(200,150,162,0) 72%)}
+
+/* ═══ ⑥ 상단 스크롤 진행 선 (2px · 로즈 #BE8592) ═══ */
+.scroll-progress{
+  position:fixed;left:0;right:0;top:0;height:2px;z-index:96;
+  pointer-events:none;background:transparent;overflow:hidden;
+}
+.scroll-progress i{
+  display:block;height:100%;width:100%;background:var(--rose);
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform;
+  box-shadow:0 0 8px rgba(190,133,146,.5);
+}
+
+/* ═══ ⑧ 반투명 블러 헤더 (스크롤 24px 초과) ═══ */
+.js .site-head.is-frosted{
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(12px) saturate(1.08);
+  backdrop-filter:blur(12px) saturate(1.08);
+}
+
+/* ═══ ⑦ 룩북 라이트박스 ═══ */
+.look,.salon-mosaic .sm-item{cursor:zoom-in}
+.look:focus-visible,.salon-mosaic .sm-item:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+.lb{
+  position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;
+  padding:clamp(18px,4vw,58px);
+  background:rgba(10,9,8,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .34s var(--ease),visibility .34s;
+  touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+}
+.lb.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.lb-figure{
+  margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.6vw,18px);
+  max-width:min(94vw,1180px);max-height:100%;
+}
+.lb-img{
+  display:block;max-width:100%;max-height:min(74vh,760px);width:auto;height:auto;
+  object-fit:contain;background:#141312;
+  box-shadow:0 46px 90px -46px rgba(0,0,0,.95);
+  transform:scale(.965);opacity:.35;
+  transition:transform .46s var(--ease),opacity .46s var(--ease);
+  -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+}
+.lb.is-swiping .lb-img{transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.lb.is-open .lb-img{transform:none;opacity:1}
+.lb-cap{
+  display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;
+  color:#fff;text-align:center;
+}
+.lb-cap b{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.lb-cap span{font-family:var(--display);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.lb-cap em{font-style:normal;font-family:var(--display);font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.42)}
+
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .28s ease,border-color .28s ease,opacity .28s ease;
+}
+.lb-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.52)}
+.lb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lb-prev{left:clamp(6px,2.6vw,30px)}
+.lb-next{right:clamp(6px,2.6vw,30px)}
+.lb-close{
+  position:absolute;top:clamp(10px,2.4vw,24px);right:clamp(10px,2.4vw,24px);
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;line-height:1;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .28s ease,border-color .28s ease;
+}
+.lb-close:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.52)}
+.lb-swipe-hint{
+  position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));
+  text-align:center;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.38);
+  pointer-events:none;
+}
+body.lb-lock{overflow:hidden}
+
+@media (max-width:768px){
+  .lb{padding:56px 12px calc(26px + env(safe-area-inset-bottom))}
+  .lb-img{max-height:68vh}
+  .lb-btn{width:40px;height:40px;top:auto;bottom:calc(44px + env(safe-area-inset-bottom));transform:none}
+  .lb-btn svg{width:16px;height:16px}
+  .lb-prev{left:16vw}
+  .lb-next{right:16vw}
+  .lb-close{width:40px;height:40px;font-size:19px}
+  .lb-cap b{font-size:13px}
+  .lb-cap span{font-size:10px;letter-spacing:.24em}
+}
+
+/* ═══ ⑨ 브랜드 로고 모션 ═══ */
+/* 헤더 워드마크: 첫 진입 0.7초 페이드-인 (JS가 있을 때만 초기 숨김) */
+.js .brandlink img{
+  opacity:0;
+  animation:brandIn .7s cubic-bezier(.22,1,.36,1) .05s both;
+}
+@keyframes brandIn{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+/* 헤더 워드마크: 5초마다 대각선 실버/로즈 광택 스침 (워드마크 글자 모양 안에서만 반짝인다) */
+.brandlink{position:relative}
+.js .brandlink::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(112deg,
+    rgba(255,255,255,0) 41%,
+    rgba(196,198,206,.88) 47%,
+    rgba(255,255,255,.98) 50%,
+    rgba(211,148,162,.92) 53%,
+    rgba(255,255,255,0) 59%);
+  background-size:260% 100%;background-repeat:no-repeat;background-position:0% 0;
+  -webkit-mask-image:url("assets/logo/wordmark.png");-webkit-mask-repeat:no-repeat;
+  -webkit-mask-position:center;-webkit-mask-size:contain;
+  mask-image:url("assets/logo/wordmark.png");mask-repeat:no-repeat;
+  mask-position:center;mask-size:contain;
+  opacity:0;
+  animation:wordSheen 5s cubic-bezier(.45,.05,.35,1) .95s infinite;
+}
+@keyframes wordSheen{
+  0%{background-position:0% 0;opacity:0}
+  4%{opacity:.92}
+  26%{background-position:100% 0;opacity:.92}
+  32%,100%{background-position:100% 0;opacity:0}
+}
+
+/* 01 ABOUT 엠블럼: 스크롤 진입 시 스케일·블러-인 + 아주 미세한 부유 호흡(5초, -3px) */
+.js .about-emblem img{
+  opacity:0;transform:scale(.9);filter:blur(9px);
+  transition:opacity 1s var(--ease),transform 1.15s var(--ease),filter 1.15s var(--ease);
+  will-change:transform,filter;
+}
+.js .about-emblem.is-in img{
+  opacity:1;transform:none;filter:blur(0);
+  animation:emblemFloat 5s ease-in-out 1.25s infinite;
+}
+@keyframes emblemFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+
+/* ── 움직임을 줄이는 설정 존중 ── */
+@media (prefers-reduced-motion:reduce){
+  .js .blurtext .bt-i{opacity:1;filter:none;transform:none}
+  .btn--rose::after,.mbar a.primary::after{display:none}
+  .v-track{animation:none}
+  .v-marquee{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .lb,.lb-img{transition:none}
+  .lb-img{transform:none;opacity:1}
+  .brandlink img{opacity:1;animation:none;transform:none}
+  .brandlink::after{display:none}
+  .js .about-emblem img{opacity:1;transform:none;filter:none;animation:none}
+}
+</style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
 
 <header class="site-head" id="head">
   <div class="wrap head-in">
@@ -847,13 +1110,13 @@ select{cursor:pointer;padding-right:42px}
   <section class="facts" id="facts" aria-label="아이드블랑 2026년 연간 실적">
     <div class="wrap">
       <p class="kicker kicker--center">2026 Annual Performance</p>
-      <ul class="facts-grid">
-        <li><b>196억 9천</b><span>연간 총 매출</span></li>
-        <li><b>469,837<small>명</small></b><span>연간 방문 고객</span></li>
-        <li><b>60,328<small>개</small></b><span>고객 리뷰</span></li>
-        <li><b>137<small>명</small></b><span>디자이너 입사</span></li>
-        <li><b>554<small>개</small></b><span>AI 실무 자료 배포</span></li>
-        <li><b>118<small>회</small></b><span>연간 교육 횟수</span></li>
+      <ul class="facts-grid" id="factsGrid">
+        <li><b data-countup>196억 9천</b><span>연간 총 매출</span></li>
+        <li><b data-countup>469,837<small>명</small></b><span>연간 방문 고객</span></li>
+        <li><b data-countup>60,328<small>개</small></b><span>고객 리뷰</span></li>
+        <li><b data-countup>137<small>명</small></b><span>디자이너 입사</span></li>
+        <li><b data-countup>554<small>개</small></b><span>AI 실무 자료 배포</span></li>
+        <li><b data-countup>118<small>회</small></b><span>연간 교육 횟수</span></li>
       </ul>
       <p class="facts-note">2026년 아이드블랑 × 루씨엘브넬 통합 연간 실적 기준</p>
       <ul class="facts-base" aria-label="브랜드 기본 정보">
@@ -1315,30 +1578,27 @@ select{cursor:pointer;padding-right:42px}
       <p class="kicker kicker--center kicker--light">Voice — 07</p>
       <h2 class="display h-sm voice-h">Voice of Guests</h2>
 
-      <div class="voice-slides" id="voiceSlides">
-        <figure class="v-slide is-active">
-          <blockquote class="v-quote">“오늘 컷트와 펌을 하려고 방문했는데 선생님께서 제 머리 상태를 꼼꼼하게 살펴보시더니 모발이 얇아서 펌을 해도 금방 풀릴 수 있을 것 같다고 솔직하게 말씀해 주셨어요. 무조건 시술을 권하시기보다는 고객의 모발 상태를 먼저 생각해 주시는 모습이 정말 양심적이고 믿음이 갔습니다.”</blockquote>
-          <p class="v-meta"><b>고잔점</b> · 2026.12.13</p>
-        </figure>
-        <figure class="v-slide">
-          <blockquote class="v-quote">“항상 잘 어울리는 헤어스타일을 잘 골라주시고 깔끔하게 잘해주십니다. 손질방법과 관리방법도 상세하게 알려주셔서 너무 좋아요.”</blockquote>
-          <p class="v-meta"><b>연신내역점</b> · 2026.12.12</p>
-        </figure>
-        <figure class="v-slide">
-          <blockquote class="v-quote">“미용실 요기로 정착했어용!! 실장님께 받으면 스타일이 오래 유지돼서 너무 좋아용!! 어울리는 스타일로도 잘 연출해주시구요!”</blockquote>
-          <p class="v-meta"><b>중앙점</b> · 2026.12.15</p>
-        </figure>
-        <figure class="v-slide">
-          <blockquote class="v-quote">“처음 머리 해보는데 머리도 잘해주시고 관리방법도 잘 알려주셔서 좋았어요.”</blockquote>
-          <p class="v-meta"><b>북수원한일타운점</b> · 2026.12.15</p>
-        </figure>
+      <div class="v-marquee" id="vMarquee" role="group" aria-label="손님 리뷰가 흐르는 띠">
+        <div class="v-track" id="vTrack">
+          <figure class="vc-card">
+            <blockquote class="vc-q">“오늘 컷트와 펌을 하려고 방문했는데 선생님께서 제 머리 상태를 꼼꼼하게 살펴보시더니 모발이 얇아서 펌을 해도 금방 풀릴 수 있을 것 같다고 솔직하게 말씀해 주셨어요. 무조건 시술을 권하시기보다는 고객의 모발 상태를 먼저 생각해 주시는 모습이 정말 양심적이고 믿음이 갔습니다.”</blockquote>
+            <figcaption class="vc-meta"><b>고잔점</b><span>2026.12.13</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“항상 잘 어울리는 헤어스타일을 잘 골라주시고 깔끔하게 잘해주십니다. 손질방법과 관리방법도 상세하게 알려주셔서 너무 좋아요.”</blockquote>
+            <figcaption class="vc-meta"><b>연신내역점</b><span>2026.12.12</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“미용실 요기로 정착했어용!! 실장님께 받으면 스타일이 오래 유지돼서 너무 좋아용!! 어울리는 스타일로도 잘 연출해주시구요!”</blockquote>
+            <figcaption class="vc-meta"><b>중앙점</b><span>2026.12.15</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“처음 머리 해보는데 머리도 잘해주시고 관리방법도 잘 알려주셔서 좋았어요.”</blockquote>
+            <figcaption class="vc-meta"><b>북수원한일타운점</b><span>2026.12.15</span></figcaption>
+          </figure>
+        </div>
       </div>
-
-      <div class="voice-ui">
-        <button type="button" id="vPrev" aria-label="이전 리뷰"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <span class="voice-idx" id="vIdx">01 / 04</span>
-        <button type="button" id="vNext" aria-label="다음 리뷰"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+      <p class="v-hint">카드를 누르면 잠시 멈춥니다</p>
     </div>
     <p class="voice-note">네이버 플레이스에 남겨주신 방문자 리뷰를 그대로 옮겼습니다 (2026년 12월 16일 확인).</p>
   </section>
@@ -2187,6 +2447,403 @@ select{cursor:pointer;padding-right:42px}
     if (document.hidden){ cancelAnimationFrame(raf); }
     else if (running){ lastT = 0; raf = requestAnimationFrame(step); }
   });
+})();
+</script>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="룩북 사진 크게 보기" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="이전 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="다음 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img class="lb-img" id="lbImg" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    <figcaption class="lb-cap">
+      <b id="lbTitle"></b><span id="lbKind"></span><em id="lbIdx"></em>
+    </figcaption>
+  </figure>
+  <p class="lb-swipe-hint" id="lbHint">좌우로 밀거나 화면을 눌러 닫기</p>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   모션 레이어 스크립트 (검증본 v2 이식)
+   ① 카운트업 ③ 제목 블러 페이드 ④ 후기 마퀴 ⑤ 스포트라이트 광택
+   ⑥ 스크롤 진행 선 ⑦ 룩북 라이트박스 ⑧ 반투명 블러 헤더
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var calm = function(){ return reduce.matches; };
+  var hasIO = ("IntersectionObserver" in window);
+
+  /* ── ① 실적 숫자 카운트업 ── */
+  var facts = document.getElementById("factsGrid");
+  var cuEls = [];
+  function buildCounters(){
+    var bases = Array.prototype.slice.call(document.querySelectorAll("[data-countup]"));
+    bases.forEach(function(b){
+      b.innerHTML = b.innerHTML.replace(/[0-9][0-9,]*/g, function(m){
+        var comma = m.indexOf(",") > -1;
+        var to = parseInt(m.replace(/,/g, ""), 10);
+        if (isNaN(to)) return m;
+        return '<span class="cu-n" data-to="' + to + '"' + (comma ? ' data-comma="1"' : "") + '>0</span>';
+      });
+      Array.prototype.push.apply(cuEls, b.querySelectorAll(".cu-n"));
+    });
+  }
+  function fmtNum(n, comma){
+    return comma ? n.toLocaleString("en-US") : String(n);
+  }
+  function runCounters(){
+    if (!cuEls.length || facts.classList.contains("is-counted")) return;
+    facts.classList.add("is-counted", "is-counting");
+    if (calm()){
+      cuEls.forEach(function(el){ el.textContent = fmtNum(+el.getAttribute("data-to"), el.hasAttribute("data-comma")); });
+      return;
+    }
+    var DUR = 1500, STAG = 70, t0 = 0;
+    function tick(now){
+      if (!t0) t0 = now;
+      var moving = false;
+      for (var i = 0; i < cuEls.length; i++){
+        var el = cuEls[i];
+        var to = +el.getAttribute("data-to");
+        var comma = el.hasAttribute("data-comma");
+        var p = (now - t0 - i * STAG) / DUR;
+        if (p <= 0){ el.textContent = fmtNum(0, comma); moving = true; continue; }
+        if (p >= 1){ el.textContent = fmtNum(to, comma); continue; }
+        var e = 1 - Math.pow(1 - p, 4);          /* easeOutQuart — 부드럽게 정착 */
+        el.textContent = fmtNum(Math.round(to * e), comma);
+        moving = true;
+      }
+      if (moving) requestAnimationFrame(tick);
+      else facts.classList.remove("is-counting");
+    }
+    requestAnimationFrame(tick);
+  }
+  if (facts){
+    if (calm()) runCounters();
+    else {
+      buildCounters();
+      if (hasIO){
+        var cuIO = new IntersectionObserver(function(en){
+          en.forEach(function(x){ if (x.isIntersecting){ cuIO.disconnect(); runCounters(); } });
+        }, {threshold:0.28});
+        cuIO.observe(facts);
+      } else { runCounters(); }
+    }
+  }
+
+  /* ── ③ 섹션 제목 블러 페이드 (한 줄씩) ── */
+  var headSel = [
+    "#about .kicker", "#about .h-kr",
+    "#salon .kicker", "#salon .display",
+    "#collection .kicker", "#collection .display",
+    "#education .kicker", "#education .display",
+    "#service .kicker", "#service .display",
+    "#product .kicker", "#product .display",
+    "#voice .kicker", "#voice .display"
+  ].join(",");
+  var btEls = Array.prototype.slice.call(document.querySelectorAll(headSel));
+  btEls.forEach(function(el){
+    if (calm()) return;
+    var parts = el.innerHTML.split(/<br\s*\/?>/i);
+    el.innerHTML = parts.map(function(line, i){
+      return '<span class="bt-l" style="--i:' + i + '"><span class="bt-i">' + line + '</span></span>';
+    }).join("");
+    el.classList.add("blurtext");
+  });
+  if (btEls.length && !calm()){
+    if (hasIO){
+      var btIO = new IntersectionObserver(function(en){
+        en.forEach(function(x){
+          if (x.isIntersecting){ x.target.classList.add("is-in"); btIO.unobserve(x.target); }
+        });
+      }, {threshold:0.2, rootMargin:"0px 0px -6% 0px"});
+      btEls.forEach(function(el){ btIO.observe(el); });
+    } else { btEls.forEach(function(el){ el.classList.add("is-in"); }); }
+  }
+
+  /* ── ⑥ 상단 스크롤 진행 선 ── */
+  var progFill = document.querySelector("#scrollProgress i");
+  var progTarget = 0, progCur = 0, progRaf = 0;
+  function readProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    progTarget = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / max)) : 0;
+  }
+  function paintProgress(){
+    progRaf = 0;
+    if (!progFill) return;
+    if (calm()){ progCur = progTarget; }
+    else {
+      var d = progTarget - progCur;
+      if (Math.abs(d) < 0.0008) progCur = progTarget;
+      else progCur += d * 0.24;                 /* 목표를 향해 부드럽게 차오름 */
+    }
+    progFill.style.transform = "scaleX(" + progCur.toFixed(4) + ")";
+    if (progCur !== progTarget) progRaf = requestAnimationFrame(paintProgress);
+  }
+  function queueProgress(){
+    readProgress();
+    if (!progRaf) progRaf = requestAnimationFrame(paintProgress);
+  }
+
+  /* ── ⑧ 반투명 블러 헤더 ── */
+  var headEl = document.getElementById("head");
+  function frostHead(){
+    if (headEl) headEl.classList.toggle("is-frosted", (window.scrollY || window.pageYOffset || 0) > 24);
+  }
+
+  var scrollRaf = 0;
+  function onScrollFrame(){
+    scrollRaf = 0;
+    queueProgress();
+    frostHead();
+  }
+  function queueScroll(){ if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame); }
+  window.addEventListener("scroll", queueScroll, {passive:true});
+  window.addEventListener("resize", queueScroll, {passive:true});
+  window.addEventListener("load", queueScroll);
+  queueScroll();
+
+  /* ── ④-b 후기 마퀴: 이음매 없는 순환 + 일시정지 ── */
+  var marquee = document.getElementById("vMarquee");
+  var track = document.getElementById("vTrack");
+  if (marquee && track){
+    var cells = Array.prototype.slice.call(track.children);
+    cells.forEach(function(c){
+      var clone = c.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+    if (calm()){
+      marquee.style.maskImage = "none";
+      marquee.style.webkitMaskImage = "none";
+    } else {
+      var pauseTimer = 0;
+      function hold(){
+        clearTimeout(pauseTimer);
+        marquee.classList.add("is-paused");
+      }
+      function release(){
+        clearTimeout(pauseTimer);
+        pauseTimer = setTimeout(function(){ marquee.classList.remove("is-paused"); }, 1200);
+      }
+      marquee.addEventListener("pointerdown", hold, {passive:true});
+      marquee.addEventListener("pointerup", release, {passive:true});
+      marquee.addEventListener("pointercancel", release, {passive:true});
+      marquee.addEventListener("pointerleave", release, {passive:true});
+      if (hasIO){
+        var mqIO = new IntersectionObserver(function(en){
+          en.forEach(function(x){ marquee.classList.toggle("is-off", !x.isIntersecting); });
+        }, {threshold:0.02});
+        mqIO.observe(marquee);
+      }
+      document.addEventListener("visibilitychange", function(){
+        marquee.classList.toggle("is-off", document.hidden);
+      });
+    }
+  }
+
+  /* ── ⑤ 스포트라이트·광택 ── */
+  Array.prototype.forEach.call(document.querySelectorAll(".p-thumb, .svc-frame"), function(el){
+    el.classList.add("glare");
+  });
+  if (!calm() && window.matchMedia("(hover:hover)").matches){
+    Array.prototype.forEach.call(document.querySelectorAll(".svc-item"), function(el){
+      el.classList.add("glare");
+    });
+  }
+  var glowEl = null, gx = 0, gy = 0, gRaf = 0;
+  function paintGlow(){
+    gRaf = 0;
+    if (!glowEl) return;
+    var r = glowEl.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    glowEl.style.setProperty("--gx", ((gx - r.left) / r.width * 100).toFixed(1) + "%");
+    glowEl.style.setProperty("--gy", ((gy - r.top) / r.height * 100).toFixed(1) + "%");
+  }
+  function pointGlow(e){
+    if (calm()) return;
+    var el = e.target && e.target.closest ? e.target.closest(".glare") : null;
+    if (el !== glowEl){
+      if (glowEl) glowEl.classList.remove("is-lit");
+      glowEl = el;
+      if (el) el.classList.add("is-lit");
+    }
+    if (!glowEl) return;
+    gx = e.clientX; gy = e.clientY;
+    if (!gRaf) gRaf = requestAnimationFrame(paintGlow);
+  }
+  document.addEventListener("pointermove", pointGlow, {passive:true});
+  document.addEventListener("pointerdown", pointGlow, {passive:true});
+  document.addEventListener("pointerup", function(){
+    setTimeout(function(){ if (glowEl) glowEl.classList.remove("is-lit"); }, 700);
+  }, {passive:true});
+
+  /* ═══ ⑦ 헤어 룩북 라이트박스 ═══ */
+  var lb = document.getElementById("lightbox");
+  if (lb){
+    var lbImg = document.getElementById("lbImg");
+    var lbTitle = document.getElementById("lbTitle");
+    var lbKind = document.getElementById("lbKind");
+    var lbIdx = document.getElementById("lbIdx");
+    var lbClose = document.getElementById("lbClose");
+    var lbPrev = document.getElementById("lbPrev");
+    var lbNext = document.getElementById("lbNext");
+    var lbHint = document.getElementById("lbHint");
+    var list = [], gi = 0, opener = null, lastFocus = null, lockedPad = "";
+
+    function groupOf(el){
+      if (el.closest("#lookGrid")) return {root: document.getElementById("lookGrid"), sel: ".look"};
+      if (el.closest(".salon-mosaic")) return {root: el.closest(".salon-mosaic"), sel: ".sm-item"};
+      return null;
+    }
+    function buildList(el){
+      var g = groupOf(el);
+      if (!g) return [];
+      return Array.prototype.filter.call(g.root.querySelectorAll(g.sel), function(x){
+        return !x.classList.contains("is-hidden") && x.offsetParent !== null && x.querySelector("img");
+      });
+    }
+    function capOf(fig){
+      var b = fig.querySelector(".look-cap b") || fig.querySelector(".sm-cap b");
+      var s = fig.querySelector(".look-cap span") || fig.querySelector(".sm-cap span");
+      return {t: b ? b.textContent.trim() : "", s: s ? s.textContent.trim() : ""};
+    }
+    function show(i){
+      if (!list.length) return;
+      gi = (i % list.length + list.length) % list.length;
+      var fig = list[gi];
+      var img = fig.querySelector("img");
+      if (!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbImg.width = img.naturalWidth || img.getAttribute("width") || 960;
+      lbImg.height = img.naturalHeight || img.getAttribute("height") || 1200;
+      var c = capOf(fig);
+      lbTitle.textContent = c.t;
+      lbKind.textContent = c.s;
+      lbIdx.textContent = (gi + 1) + " / " + list.length;
+      var single = list.length < 2;
+      lbPrev.style.display = single ? "none" : "";
+      lbNext.style.display = single ? "none" : "";
+      lbHint.style.display = single ? "none" : "";
+      [-1, 1].forEach(function(k){
+        var n = list[(gi + k + list.length) % list.length].querySelector("img");
+        if (n){ var pre = new Image(); pre.src = n.currentSrc || n.src; }
+      });
+    }
+    function openLb(el){
+      var l = buildList(el);
+      var i = l.indexOf(el);
+      if (i < 0) return;
+      list = l;
+      lastFocus = document.activeElement;
+      opener = el;
+      var sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0){ lockedPad = document.body.style.paddingRight; document.body.style.paddingRight = sbw + "px"; }
+      document.body.classList.add("lb-lock");
+      lb.classList.add("is-open");
+      lb.setAttribute("aria-hidden", "false");
+      show(i);
+      try { lbClose.focus({preventScroll:true}); } catch (err) { lbClose.focus(); }
+    }
+    function closeLb(){
+      if (!lb.classList.contains("is-open")) return;
+      lb.classList.remove("is-open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lb-lock");
+      document.body.style.paddingRight = lockedPad;
+      lockedPad = "";
+      var back = opener || lastFocus;
+      if (back && back.focus) { try { back.focus({preventScroll:true}); } catch (err) { back.focus(); } }
+      opener = null;
+    }
+    function step(d){
+      if (!list.length) return;
+      /* 필터로 사진이 바뀌었을 수 있으니 현재 보이는 목록을 다시 만든다 */
+      var fresh = buildList(list[gi]);
+      if (fresh.length){
+        var at = fresh.indexOf(list[gi]);
+        if (at > -1){ list = fresh; gi = at; }
+      }
+      show(gi + d);
+    }
+
+    /* 사진에 '크게 보기' 성격 부여 */
+    Array.prototype.forEach.call(document.querySelectorAll("#lookGrid .look, .salon-mosaic .sm-item"), function(fig){
+      var img = fig.querySelector("img");
+      if (!img) return;
+      fig.setAttribute("role", "button");
+      fig.setAttribute("tabindex", "0");
+      var c = capOf(fig);
+      fig.setAttribute("aria-label", (c.t || img.alt || "사진") + " 크게 보기");
+      fig.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+          e.preventDefault();
+          openLb(fig);
+        }
+      });
+    });
+
+    document.addEventListener("click", function(e){
+      var fig = e.target && e.target.closest ? e.target.closest("#lookGrid .look, .salon-mosaic .sm-item") : null;
+      if (fig){ openLb(fig); return; }
+      if (e.target === lb) closeLb();
+    }, true);
+
+    if (lbClose) lbClose.addEventListener("click", function(e){ e.stopPropagation(); closeLb(); });
+    if (lbPrev) lbPrev.addEventListener("click", function(e){ e.stopPropagation(); step(-1); });
+    if (lbNext) lbNext.addEventListener("click", function(e){ e.stopPropagation(); step(1); });
+
+    /* 터치·마우스 스와이프 */
+    var sx = 0, sy = 0, swiping = false, moved = false;
+    function onDown(e){
+      if (e.target.closest(".lb-btn, .lb-close")) return;
+      swiping = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+    }
+    function onMove(e){
+      if (!swiping) return;
+      if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) moved = true;
+      if (moved) lb.classList.add("is-swiping");
+    }
+    function onUp(e){
+      lb.classList.remove("is-swiping");
+      if (!swiping) return;
+      swiping = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1){
+        if (dx < 0) step(1); else step(-1);
+        return;
+      }
+      /* 사진 밖(어두운 배경)에서 탭하면 닫기 */
+      if (!moved && e.target === lb) closeLb();
+    }
+    lb.addEventListener("pointerdown", onDown);
+    lb.addEventListener("pointermove", onMove, {passive:true});
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", function(){ swiping = false; lb.classList.remove("is-swiping"); });
+    lb.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    lbImg.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+    document.addEventListener("keydown", function(e){
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape"){ e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowRight"){ e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
+    });
+
+    /* 컬렉션 필터를 바꾸면 라이트박스 목록도 따라간다 */
+    var tabsEl = document.getElementById("collTabs");
+    if (tabsEl) tabsEl.addEventListener("click", function(){ setTimeout(function(){ if (list.length && gi > -1) show(gi); }, 30); });
+  }
 })();
 </script>
 </body>
