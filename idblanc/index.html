@@ -223,7 +223,7 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 }
 .about-body p+p{margin-top:22px}
 .principles{
-  margin-top:80px;padding-top:56px;border-top:1px solid var(--line);
+  margin-top:80px;padding-top:8px;
   display:grid;grid-template-columns:repeat(3,1fr);gap:44px;
 }
 .principles .p-item{border-top:1px solid var(--ink);padding-top:22px}
@@ -255,7 +255,8 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
 .salon-grid figcaption{
   position:absolute;left:0;bottom:0;padding:14px 16px;
   font-family:var(--display);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;
-  color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0));width:100%;
+  color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55);
+  background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0));width:100%;
 }
 .salon-note{margin-top:26px}
 
@@ -371,11 +372,12 @@ select{cursor:pointer;padding-right:42px}
 .foot-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
 .foot-cols h4{
   font-family:var(--display);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
-  color:#6F6A65;font-weight:400;margin-bottom:16px;
+  color:#847E77;font-weight:400;margin-bottom:16px;
 }
 .foot-cols a{display:block;padding:7px 0;color:#B7B2AC;transition:color .3s ease}
 .foot-cols a:hover{color:#fff}
-.foot-info{margin-top:44px;line-height:2.05;color:#7C7772;font-size:12.5px}
+.foot-info{margin-top:44px;line-height:2.05;color:#8C8781;font-size:12.5px}
+.foot-info span{white-space:nowrap}
 .foot-info b{color:#B7B2AC;font-weight:500}
 .foot-bottom{
   margin-top:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
@@ -418,12 +420,12 @@ select{cursor:pointer;padding-right:42px}
   .filters{grid-template-columns:1fr 1fr}
   .field--search{grid-column:1 / -1}
   .principles{grid-template-columns:1fr;gap:0}
-  .principles .p-item{padding:24px 0}
-  .principles .p-item+.p-item{border-top:2px solid var(--line)}
+  .principles .p-item{padding:24px 0 4px;border-top:1px solid var(--line)}
+  .principles .p-item:first-child{border-top:1px solid var(--ink)}
 }
 @media (max-width:768px){
   :root{--pad:20px;--sec:84px}
-  body{font-size:15.5px;padding-bottom:78px}
+  body{font-size:15.5px;padding-bottom:96px}
   html{scroll-padding-top:66px}
   .util{display:none}
   .head-in{height:66px}
@@ -451,11 +453,12 @@ select{cursor:pointer;padding-right:42px}
   .sec-label::after{flex:0 0 32px}
   .about-grid{margin-top:36px}
   .about-emblem img{width:200px}
-  .principles{margin-top:44px;padding-top:34px}
-  .band blockquote{padding:48px 8px;font-size:20px}
+  .principles{margin-top:44px;padding-top:0}
+  .band blockquote{padding:44px 24px;font-size:20px}
   .salon-grid{grid-template-columns:1fr 1fr;gap:10px}
   .salon-grid .full{aspect-ratio:16/10}
-  .svc-list li{grid-template-columns:44px 1fr;gap:16px;padding:24px 0}
+  .svc-list li{grid-template-columns:1fr;gap:4px;padding:24px 0}
+  .svc-list .n{padding-top:0;font-size:11px;letter-spacing:.22em}
   .svc-list h3{font-size:18px}
   .prod-grid{grid-template-columns:1fr;gap:0}
   .p-card{grid-template-columns:76px 1fr;gap:14px;padding:16px 0}
@@ -885,8 +888,8 @@ select{cursor:pointer;padding-right:42px}
     </div>
 
     <p class="foot-info">
-      <b>㈜베르보</b> (BERVO Co.,Ltd.) · 대표 이영주 · 사업자등록번호 140-81-55476<br>
-      경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 1577-9111 · 통신판매업신고 2022-경기안산-1074
+      <b>㈜베르보</b> <span>(BERVO Co.,Ltd.)</span> · 대표 이영주 · 사업자등록번호 <span>140-81-55476</span><br>
+      경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 <span>1577-9111</span> · 통신판매업신고 <span>2022-경기안산-1074</span>
     </p>
 
     <div class="foot-bottom">
