@@ -176,7 +176,7 @@ h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.6;letter
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(11,10,9,.6) 0%,rgba(11,10,9,.36) 42%,rgba(11,10,9,.74) 100%);
 }
-.hero-in{position:relative;z-index:2;width:100%;text-align:center;padding:110px 0 96px;color:#fff}
+.hero-in{position:relative;z-index:2;width:100%;text-align:center;padding:110px var(--pad) 96px;color:#fff}
 .hero .eyebrow{color:rgba(255,255,255,.82);letter-spacing:.5em;font-size:12px}
 .hero h1{
   margin:26px auto 0;max-width:16em;
@@ -430,12 +430,13 @@ select{cursor:pointer;padding-right:42px}
   .brandlink img{height:26px}
   .head-act{gap:4px}
   .hero{min-height:calc(100vh - 66px);max-height:none}
-  .hero-in{padding:88px 0 84px;text-align:left}
+  .hero-media::after{background:linear-gradient(180deg,rgba(11,10,9,.62) 0%,rgba(11,10,9,.48) 45%,rgba(11,10,9,.78) 100%)}
+  .hero-in{padding:96px var(--pad) 96px;text-align:left}
   .hero h1{font-size:clamp(27px,7.6vw,34px);line-height:1.5;margin-top:20px}
   .hero .eyebrow{font-size:10.5px;letter-spacing:.4em}
   .hero .sub{font-size:14.5px;line-height:1.9}
-  .hero-cta{justify-content:flex-start;margin-top:34px}
-  .hero-cta .btn{flex:1 1 auto}
+  .hero-cta{justify-content:flex-start;margin-top:34px;gap:10px}
+  .hero-cta .btn{flex:1 1 100%;height:52px}
   .scroll-hint{left:var(--pad);transform:none;bottom:20px;font-size:9.5px}
   .scroll-hint::after{height:26px}
   .facts ul{grid-template-columns:1fr}
