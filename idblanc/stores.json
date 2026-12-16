@@ -27,7 +27,7 @@
    "sigungu": "강서구",
    "address": "서울 강서구 방화대로 294 3층 305~306호",
    "phone": "0507-1417-6768",
-   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–19:00",
+   "hours": "월–토 10:00–20:00 · 일 10:00–19:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1285134704",
    "bookingUrl": "https://m.place.naver.com/hairshop/1285134704/booking",
    "review": {
@@ -44,7 +44,7 @@
    "sigungu": "금천구",
    "address": "서울 금천구 시흥대로 143 2층 203호",
    "phone": "02-808-1113",
-   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–19:00",
+   "hours": "월–토 10:00–20:00 · 일 10:00–19:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1479434518",
    "bookingUrl": "https://m.place.naver.com/hairshop/1479434518/booking",
    "review": {
@@ -95,7 +95,7 @@
    "sigungu": "수원시",
    "address": "경기 수원시 영통구 영통로 135 2층",
    "phone": "0507-1390-6866",
-   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–18:00",
+   "hours": "월–토 10:00–20:00 · 일 10:00–18:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1264810191",
    "bookingUrl": "https://m.place.naver.com/hairshop/1264810191/booking",
    "review": {
@@ -129,7 +129,7 @@
    "sigungu": "수원시",
    "address": "경기 수원시 권선구 덕영대로1201번길 22 201호",
    "phone": "0507-1386-6764",
-   "hours": "",
+   "hours": "매일 10:00–20:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1885570938",
    "bookingUrl": "https://m.place.naver.com/hairshop/1885570938/booking",
    "review": {
@@ -180,7 +180,7 @@
    "sigungu": "안산시",
    "address": "경기 안산시 상록구 샘골로 160 송림빌딩 2층",
    "phone": "0507-1490-7760",
-   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–20:00 · 일 휴무",
+   "hours": "월–토 10:00–20:00 · 일 휴무",
    "placeUrl": "https://map.naver.com/p/entry/place/1357921510",
    "bookingUrl": "https://m.place.naver.com/hairshop/1357921510/booking",
    "review": {
@@ -248,7 +248,7 @@
    "sigungu": "용인시",
    "address": "경기 용인시 처인구 명지로60번길 8-14 3층 303호",
    "phone": "0507-1308-1579",
-   "hours": "",
+   "hours": "매일 10:00–19:00",
    "placeUrl": "https://map.naver.com/p/entry/place/2091544103",
    "bookingUrl": "https://m.place.naver.com/hairshop/2091544103/booking",
    "review": {
@@ -333,7 +333,7 @@
    "sigungu": "화성시",
    "address": "경기 화성시 효행구 봉담읍 와우로 103 2층",
    "phone": "0507-1458-4226",
-   "hours": "평일 10:00–20:00 · 토 10:00–20:00 · 일 10:00–19:00",
+   "hours": "월–토 10:00–20:00 · 일 10:00–19:00",
    "placeUrl": "https://map.naver.com/p/entry/place/2073333121",
    "bookingUrl": "https://m.place.naver.com/hairshop/2073333121/booking",
    "review": {
@@ -384,7 +384,7 @@
    "sigungu": "원주시",
    "address": "강원 원주시 능라동길 74 3층 303, 304호",
    "phone": "0507-1315-8780",
-   "hours": "",
+   "hours": "매일 10:00–20:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1853175371",
    "bookingUrl": "https://m.place.naver.com/hairshop/1853175371/booking",
    "review": {
@@ -571,7 +571,7 @@
    "sigungu": "천안시",
    "address": "충남 천안시 동남구 청수11로 13-17 3층 아이드블랑 청당점",
    "phone": "0507-1371-6866",
-   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–19:00 · 일 휴무",
+   "hours": "평일 10:00–20:00 · 토 10:00–19:00 · 일 휴무",
    "placeUrl": "https://map.naver.com/p/entry/place/1178206190",
    "bookingUrl": "https://m.place.naver.com/hairshop/1178206190/booking",
    "review": {
@@ -707,7 +707,7 @@
    "sigungu": "포항시",
    "address": "경북 포항시 북구 삼호로 237 2층 아이드블랑",
    "phone": "054-242-1113",
-   "hours": "",
+   "hours": "매일 10:00–20:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1336753216",
    "bookingUrl": "https://m.place.naver.com/hairshop/1336753216/booking",
    "review": {
@@ -741,7 +741,7 @@
    "sigungu": "김해시",
    "address": "경남 김해시 삼계중앙로 54 2층 아이드블랑",
    "phone": "0507-1423-0415",
-   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–20:00 · 일 휴무",
+   "hours": "월–토 10:00–20:00 · 일 휴무",
    "placeUrl": "https://map.naver.com/p/entry/place/1221205274",
    "bookingUrl": "https://m.place.naver.com/hairshop/1221205274/booking",
    "review": {
@@ -758,7 +758,7 @@
    "sigungu": "김해시",
    "address": "경남 김해시 인제로 184 2층",
    "phone": "0507-1306-0217",
-   "hours": "월 10:00–20:00 · 화 10:00–20:00 · 수 10:00–20:00 · 목 10:00–20:00 · 금 10:00–20:00 · 토 10:00–20:00 · 일 휴무",
+   "hours": "월–토 10:00–20:00 · 일 휴무",
    "placeUrl": "https://map.naver.com/p/entry/place/1667788356",
    "bookingUrl": "https://m.place.naver.com/hairshop/1667788356/booking",
    "review": {
@@ -809,7 +809,7 @@
    "sigungu": "달서구",
    "address": "대구 달서구 조암로 4 1동 2층 201호",
    "phone": "0507-1337-0712",
-   "hours": "",
+   "hours": "매일 09:30–19:30",
    "placeUrl": "https://map.naver.com/p/entry/place/2087219677",
    "bookingUrl": "https://m.place.naver.com/hairshop/2087219677/booking",
    "review": {
@@ -877,7 +877,7 @@
    "sigungu": "수성구",
    "address": "대구 수성구 수성로69길 41 2층 아이드블랑",
    "phone": "0507-1455-0414",
-   "hours": "평일 10:00–20:30 · 토 10:00–20:30 · 일 10:00–19:00",
+   "hours": "월–토 10:00–20:30 · 일 10:00–19:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1935184415",
    "bookingUrl": "https://m.place.naver.com/hairshop/1935184415/booking",
    "review": {
@@ -962,7 +962,7 @@
    "sigungu": "해운대구",
    "address": "부산 해운대구 해운대로38번길 70 우수빌딩 204호",
    "phone": "0507-1437-7170",
-   "hours": "",
+   "hours": "매일 10:00–20:00",
    "placeUrl": "https://map.naver.com/p/entry/place/1428717766",
    "bookingUrl": "https://m.place.naver.com/hairshop/1428717766/booking",
    "review": {
