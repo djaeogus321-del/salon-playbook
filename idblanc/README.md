@@ -116,7 +116,7 @@
 
 ## STEP 2 — 분리 페이지 · 58개 지점 · 메뉴 개편 (2026-12-17)
 
-빌드: `work/idblanc-step2/build.py` (idempotent 아님 — `index.html`은 git 원본에서 다시 패치해야 한다. 실행 전 `git checkout -- idblanc/index.html idblanc/sitemap.xml`). 생성물: `careers/`, `franchise/`, `store/*/index.html` × 58, `stores.json`의 `slug`, `sitemap.xml`, `assets/css/sub.css`, `assets/js/site.js`.
+빌드: `work/idblanc-step2/build.py` — STEP 2 이전 원본 `work/idblanc-step2/index_prestep2.html`을 먼저 복사한 뒤 패치하므로 **몇 번을 돌려도 같은 결과**가 나온다. 생성물: `careers/`, `franchise/`, `store/*/index.html` × 58, `stores.json`의 `slug`, `sitemap.xml`, `assets/css/sub.css`, `assets/js/site.js`.
 
 ### 1. 사이트 구조
 
