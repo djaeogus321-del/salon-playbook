@@ -13,13 +13,21 @@
 <meta property="og:url" content="https://djaeogus321-del.github.io/salon-playbook/idblanc/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23C58F9C' text-anchor='middle'%3EIB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/serif-kr.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/store/hero-01.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+KR:wght@200;300;400&display=swap">
 <style>
+@font-face{
+  font-family:"IDB Serif KR";
+  src:url("assets/fonts/serif-kr.woff2") format("woff2");
+  font-weight:200 400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"IDB Display";
+  src:url("assets/fonts/display-en.woff2") format("woff2");
+  font-weight:300 500;font-style:normal;font-display:swap;
+}
 :root{
   --ink:#111111;
   --ink-soft:#3A3733;
@@ -31,8 +39,8 @@
   --rose:#BE8592;
   --rose-deep:#A26876;
   --rose-tint:#F7EDEF;
-  --serif:"Noto Serif KR","Cormorant Garamond",Georgia,serif;
-  --display:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --serif:"IDB Serif KR","IDB Display",Georgia,serif;
+  --display:"IDB Display","IDB Serif KR",Georgia,serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --wrap:1280px;
   --pad:48px;
