@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-16",
  "source": "네이버 플레이스",
- "count": 60,
+ "count": 58,
  "stores": [
   {
    "id": "1003421180",
@@ -135,23 +135,6 @@
    "review": {
     "score": null,
     "count": 2132
-   },
-   "verified": true,
-   "checkedAt": "2026-12-16"
-  },
-  {
-   "id": "2062716983",
-   "name": "아이드블랑 호매실점",
-   "sido": "경기",
-   "sigungu": "수원시",
-   "address": "경기 수원시 권선구 금곡로102번길 49-24 4층 402, 403호",
-   "phone": "0507-1381-7950",
-   "hours": "평일 10:00–20:00 · 주말 10:00–19:00",
-   "placeUrl": "https://map.naver.com/p/entry/place/2062716983",
-   "bookingUrl": "https://m.place.naver.com/hairshop/2062716983/booking",
-   "review": {
-    "score": 4.97,
-    "count": 194
    },
    "verified": true,
    "checkedAt": "2026-12-16"
@@ -628,23 +611,6 @@
    "review": {
     "score": null,
     "count": 897
-   },
-   "verified": true,
-   "checkedAt": "2026-12-16"
-  },
-  {
-   "id": "2032731971",
-   "name": "아이드블랑 남악점",
-   "sido": "전남",
-   "sigungu": "무안군",
-   "address": "전남광주 무안군 삼향읍 대죽서로15번길 30 5층 501호",
-   "phone": "0507-1334-6766",
-   "hours": "매일 10:00–19:00",
-   "placeUrl": "https://map.naver.com/p/entry/place/2032731971",
-   "bookingUrl": "https://m.place.naver.com/hairshop/2032731971/booking",
-   "review": {
-    "score": null,
-    "count": 161
    },
    "verified": true,
    "checkedAt": "2026-12-16"
