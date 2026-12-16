@@ -1,0 +1,124 @@
+# 아이드블랑 홈페이지 (idblanc-preview) — 모션 테스트 사본
+
+> **PREVIEW 전용 사본입니다.** 라이브 사이트(`https://iedeblanc.pages.dev/`, 저장소의 `idblanc/`)는
+> 건드리지 않았고, 이 폴더는 모션 5종을 눈으로 확인하기 위한 복제본입니다.
+> `noindex, nofollow` + 우측 하단 `PREVIEW · 모션 테스트` 배지, 문의 폼은 실제 접수 전송을 막았습니다.
+>
+> 테스트 주소: https://djaeogus321-del.github.io/salon-playbook/idblanc-preview/
+>
+> 구현한 모션 — ① 실적 숫자 카운트업 ② 사진 커튼 등장+미세 패럴랙스 ③ 제목 블러 페이드
+> ④ CTA 샤이머 + 후기 마퀴(터치/호버 일시정지) ⑤ 제품·서비스 카드 스포트라이트 광택
+
+---
+
+## 원본 문서 (idblanc/)
+
+손님용 브랜드 소개 + 매장 찾기 페이지. 빌드 도구 없이 정적 파일 3종으로 동작합니다.
+
+- `index.html` — 페이지 본체 (CSS·JS 인라인)
+- `stores.json` — 매장 목록 (매장 찾기 섹션이 fetch로 읽음)
+- `assets/` — 매장 사진, 모델컷, 제품 이미지
+
+## 데이터 출처와 갱신
+
+| 항목 | 출처 | 확인 시점 |
+| --- | --- | --- |
+| 매장 58곳 (도로명 주소·전화·영업시간·예약 URL) | 네이버 플레이스 매장 홈/예약 페이지 | 2026-12-16 |
+| 매장 58곳 공식 순번 목록 | 대현 님 제공 공식 지점 리스트 이미지(`attachments/2026-12-16/297058-f087486002fa4afeb963774476659e98.jpg`)의 `아이드블랑` 1~58번 — 같은 문서의 `루씨엘 브넬헤어` 1~13번은 제외. 1호점 연도 2020 | 2026-12-16 |
+| 제품 9종 (이름·용량·판매가·이미지) | 브넬 공식몰(venel.co.kr) | 2026-12-16 |
+| 후기 4건 | 네이버 플레이스 방문자 리뷰 | 2026-12-16 |
+| 데미 2027년 1월 스튜디오 교육일정 (서울·부산·대전) | 데미코리아 공식 인스타그램 `@demi_korea` — 1월 교육 스케줄 게시물(`/p/Dgq-QdioL_f/`, 2026-12-08) · 세미나 게시물(`/p/Dgq6CTwILI7/`, 2026-12-07). 세부 시간·교육장 주소·전화는 데미코리아 홈페이지 `demikorea.com/education/edu_plan*.php`·`company/location*.php` | 2026-12-16 |
+| 컬렉션 모델컷 9장 (`assets/collection/look-01~09.webp`) | 2026-12-16 카톡 수신 `attachments/2026-12-16/KakaoTalk_Photo_2026-12-16-15-34-1*.jpg` 9장 → sRGB 변환·960px webp | 2026-12-16 |
+| 구 모델컷 14장 (`assets/models/mc-*.webp`, 페이지 미사용) | 구글 드라이브 `아이드블랑 / 32차_261127 / 이미지` | 2026-11 촬영 · 2026-12-16 컬렉션에서 제외 |
+| 매장 실사진 9장 (`assets/store/`) | 네이버 메일 `djaeogus123@naver.com` — 조민지 `[아이드블랑] 매장사진 보내드립니다.`(2026-12-16 13:15, 대용량 첨부 `매장사진.zip` 328.8MB) | 촬영 2025-11~2026-11 |
+| 로고 2종 (`assets/logo/`) | 2026-12-16 카톡 수신 이미지 2장 → 흰 배경 제거한 투명 PNG | 2026-12-16 |
+| 서체 (`assets/fonts/`) | Noto Serif KR 가변(200–400, 한글 305자 서브셋 96KB) + Cormorant Garamond(300–500, 영문 16KB) | 2026-12-16 |
+| 매장 사진 톤·화질 보정 (2026-12-16) | 원본 `매장사진.zip` → ICC(P3) sRGB 변환 → OpenCV/Pillow 결정적 색보정. 작업 폴더 `work/idblanc-store-grading/` (`grade.py`, 원본 `orig/`, 백업 `orig-webp/`, 보정본 `graded/`) | 2026-12-16 |
+
+### 매장 사진 출처 (zip 내 폴더 → 사용 파일)
+
+| 파일 | 매장 | 원본 폴더 |
+| --- | --- | --- |
+| `hero-01.webp` | 증산점 | `아이드블랑 증산점/…13-47-10_010.jpeg` |
+| `band-01.webp` | 하단점 | `하단점_26.07.10/…13-27-38 008.jpeg` |
+| `salon-01.webp` | 신불당점 | `신불당점_26.09.01/…13-29-01 002.jpeg` |
+| `salon-02.webp` | 증산점 | `아이드블랑 증산점/…13-47-09_009.jpeg` |
+| `salon-03.webp` | 대구 동성로점 | `11호점~20호점/16호 대구 동성로점/…140637660_04.jpg` |
+| `salon-04.webp` | 울산 송정점 | `24호 울산 송정점/…17-10-33_003.jpeg` |
+| `salon-05.webp` | 신월성점 | `신월성점_26.02.19/…13-15-04 003.jpeg` |
+| `salon-06.webp` | 하단점 | `하단점_26.07.10/…13-27-38 007.jpeg` |
+| `facade-night.webp` | 도담점 | `도담점_26.05.20/…13-27-13 002.png` |
+
+### 매장 목록 갱신
+
+1. 네이버 지도에서 `아이드블랑` 검색 → 매장 목록(플레이스 ID) 확인
+2. 각 매장의 `https://m.place.naver.com/hairshop/{ID}/home` 에서
+   이름 · roadAddress · phoneInfo.phone · businessHours · 예약 버튼(`/hairshop/{ID}/booking`) 추출
+3. `stores.json`의 `stores` 배열에 아래 형태로 반영
+
+```json
+{
+  "id": "1364462511",
+  "name": "아이드블랑 고잔점",
+  "sido": "경기", "sigungu": "안산시 단원구",
+  "address": "경기 안산시 단원구 광덕동로 91 시티프라자 2층 203호",
+  "phone": "0507-1468-6911",
+  "hours": "매일 10:00–20:00",
+  "placeUrl": "https://map.naver.com/p/entry/place/1364462511",
+  "bookingUrl": "https://m.place.naver.com/hairshop/1364462511/booking",
+  "review": { "score": 4.88, "count": 2197 },
+  "verified": true,
+  "checkedAt": "2026-12-16"
+}
+```
+
+`bookingUrl`이 `null`이면 카드에서 예약 버튼이 자동으로 숨겨집니다.
+`verified`가 `false`인 항목은 화면에 노출하지 않는 것을 원칙으로 합니다.
+
+## 고객 문의 게시판 (비공개 접수, 2026-12-16)
+
+- 동작: `index.html`의 `#contact` 섹션(`Contact — 08`, 헤더 내비 `Contact` · VISIT · 푸터에서 진입)에서 누구나 로그인 없이 작성 → `fetch(..., {mode:"no-cors"})`로 Google Form `formResponse`에 직접 POST(실패 시 숨은 iframe 폴백). 응답은 Google에만 저장되고 홈페이지에는 **어떤 문의 목록도 표시하지 않는다**.
+- Google Form: `아이드블랑 고객 문의·불편 접수 (비공개)` — ID `1QIcqmMIY3OyxCh868aDecrc_t6iXexMniI7O6HgKwrY` (`djaeogus321@gmail.com`)
+  - 공개 응답 주소: `https://docs.google.com/forms/d/e/1FAIpQLSdpZK75EdXsfPQq5AocsjenJKCdRLXCY2FVYwY4mgmbdTa0kg/viewform`
+  - `formResponse` 주소: `.../d/e/1FAIpQLSdpZK75EdXsfPQq5AocsjenJKCdRLXCY2FVYwY4mgmbdTa0kg/formResponse`
+  - 설정: 이메일 주소 수집 **안 함**, 응답 횟수 1회 제한 **꺼짐**(로그인 불필요) — 응답자가 구글 로그인 없이 제출 가능.
+  - 문항(모두 필수, 방문일만 선택): 문의 유형(택1) · 방문 지점(58개+`본사/기타` 드롭다운) · 방문일(선택) · 작성자 성함 · 연락처(휴대폰/이메일) · 문의 제목 · 문의·불편 내용 · 개인정보 수집·이용 동의.
+- 필드 매핑 (`index.html` 스크립트의 `ENTRY`):
+
+  | 항목 | entry |
+  | --- | --- |
+  | 문의 유형 | `entry.367261054` |
+  | 방문 지점 | `entry.1163396911` |
+  | 방문일 | `entry.1009884650_year` / `_month` / `_day` |
+  | 작성자 성함 | `entry.2125106773` |
+  | 연락처 | `entry.1226498945` |
+  | 문의 제목 | `entry.734597059` |
+  | 문의·불편 내용 | `entry.2093722740` |
+  | 개인정보 동의 | `entry.1676488104` (값: `개인정보 수집·이용에 동의합니다`) |
+
+- 관리자 확인: 같은 폼에 연결된 Google Sheet(대현 님 `djaeogus321@gmail.com` 계정 전용, 비공개 — 링크는 핸드오프 보고 참고). 시트에 자동 저장되고, 폼 편집 화면의 `응답` 탭에서도 볼 수 있다.
+- 방문 지점 목록은 `stores.json`을 그대로 읽어 채우므로 매장 목록 갱신 시 드롭다운도 자동 반영된다(폼 문항의 선택지는 별도라 지점이 늘면 Google Form 선택지도 함께 추가할 것).
+
+## 디자인 규칙 (2026-12-16 준오스타일 전면 개편)
+
+대현 님 지시: `그냥 기존꺼 기획 엎어버리고 준오스타일로 바꿔줄수있어?` (참고: `https://www.junohair.com/junohair#juno`).
+
+- 기존 기획서 문구·구성은 전부 폐기: `하얀 바탕 위에, 머리를 그립니다` · `블랑, 하얀 바탕이라는 뜻입니다` · `동네 미용실` · `아이드블랑이 지키는 세 가지` · 텍스트 나열식 시술/후기/제품 목록 → 모두 제거.
+- 구조: 다크 유틸리티 바(36px) → 화이트 스티키 헤더(워드마크 + 영문 대문자 내비 `ABOUT · SALON · COLLECTION · EDUCATION · SERVICE · VENEL · STORE · CONTACT` + 로즈 `매장 찾기`) → **에디토리얼 스플릿 히어로 슬라이더 9장**(신규 모델컷 9장, 좌측 카피·우측 포트레이트 / 모바일 풀블리드, 자동 6초, 좌우 화살표·인디케이터·`01 / 09`) → 팩트 스트립(58 / 2020 / 05 / VENEL) → **01 ABOUT**(필소피 + 엠블럼 + 3원칙) → **풀블리드 스테이트먼트 밴드**(`BLANC`) → **02 SALON** 비대칭 7컷 모자이크(보정된 매장 사진) → **03 COLLECTION** 9컷 3×3 룩북(신규 모델컷만, ALL·CUT·WAVE·COLOR 필터, 모바일은 첫 컷 전체폭 + 2열) → **04 EDUCATION & SUPPORT** `GROW TOGETHER`(무료 교육 지원 스토리 + 3칸 카드 + 그 아래 `MONTHLY SUPPORT SCHEDULE · 2027.01` 데미(DEMI) 1월 스튜디오 교육일정: 서울·부산·대전 3열, 지역 필터 전체/서울/부산/대전, 서울 1/26 컨설팅 세미나 카드, 데미 공식 인스타그램·홈페이지 바로가기) → **05 SERVICE** 다크 섹션(5개 시술, 행에 마우스/포커스하면 우측 이미지 스왑) → **06 VENEL** 제품 3×3 카탈로그 → **07 VOICE** 리뷰 슬라이더(다크) → **08 STORE** 매장 찾기(`stores.json` 58곳, 시·도/시·군·구/검색, 12곳씩 더 보기) → **09 CONTACT** 비공개 고객문의(`#contact`) → **10 VISIT** CTA → 다크 푸터(`㈜베르보`).
+- 컬러: Paper `#FFFFFF` / Stone `#F6F4F1` / Ink `#111111` / Muted `#6F6A64` / Line `#E4E0DA` / Rose `#BE8592`(포인트, 버튼) / Rose deep `#A26876`. 밴드 리듬: 화이트(팩트) → 스톤(ABOUT) → 다크 사진(STATEMENT) → 화이트(SALON) → 스톤(COLLECTION) → 화이트(EDUCATION) → 다크 `#0F0F0F`(SERVICE) → 화이트(VENEL) → 다크 사진(VOICE) → 화이트(STORE) → 스톤(CONTACT) → 다크 사진(VISIT) → 블랙(푸터).
+- **EDUCATION & SUPPORT (04, 2026-12-16 개편)**: COLLECTION 바로 아래(페이지 중간) 배치. 키커 `EDUCATION & SUPPORT — 04` · 영문 타이틀 `GROW TOGETHER` · 국문 헤드라인 “아이드블랑과 함께하면, 배움은 본사가 지원합니다.” · 리드 카피 → 무료 지원 포인트 3칸 카드(01 분기별(쿼터) 시즌 트렌드 교육 · 02 데미(DEMI) 공식 아카데미 무료 지원 · 03 서울·부산·대전 전국 연계 & 세미나) → 소제목 `MONTHLY SUPPORT SCHEDULE · 2027.01` / `실제로 무료 지원 중인 데미(DEMI) 1월 교육 일정` 아래에 기존 데미 1월 일정표(전체/서울/부산/대전 필터, 3열, 1/26 매출 성장 세미나 카드, `@demi_korea`·데미코리아 교육일정 링크 유지). 섹션 번호·내비·모바일 메뉴·푸터 Explore 순서도 `01 ABOUT → 02 SALON → 03 COLLECTION → 04 EDUCATION → 05 SERVICE → 06 VENEL → 07 VOICE → 08 STORE → 09 CONTACT → 10 VISIT`로 정렬.
+- 서체: 영문 대제목 `IDB Display`(Cormorant Garamond, 300–500, 대문자 자간 넓게) + 한글 제목·본문 `Pretendard Variable`(한글 대제목은 굵은 고딕 700 — 준오헤어식). `Noto Serif KR` 서브셋은 파일만 유지(새 카피 글자 미포함 가능). 외부 폰트 CDN은 Google Fonts가 이 환경에서 로드되지 않아 Pretendard는 jsdelivr로 불러온다.
+- 유지 요소: 공식 로고 2종(`emblem.png`·`wordmark.png`), 핑크 포인트 버튼 `#BE8592`, 겨울 눈 `#snow`, 푸터 `㈜베르보`, `stores.json` 58곳.
+- 겨울 시즌: `#snow` 캔버스 — `position:fixed`·`pointer-events:none`·z-index 60(헤더·모바일 메뉴 아래), 어두운 섹션(`.hero,.statement,.service,.voice,.visit,.site-foot`)에서는 흰 눈, 밝은 섹션에서는 낮은 투명도의 더스티 로즈 톤. 파티클 22~72개, `prefers-reduced-motion: reduce`면 정지. 상단 유틸리티 바(`>1000px`만)와 히어로 상단에 `Winter · Holiday Season` 문구.
+- 푸터 상호: `㈜베르보` (BERVO Co.,Ltd.) — 대표 이영주 · 사업자등록번호 `140-81-55476` · 경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 `1577-9111` · 통신판매업신고 `2022-경기안산-1074`.
+- 확인되지 않은 숫자, 만들어낸 후기·주소 금지 (운영시간·가격은 기준일 표기)
+- 매장 사진 보정 규칙(2026-12-16): 원본(매장사진.zip)은 그대로 두고 `work/idblanc-store-grading/grade.py`로만 재생성한다(생성형 AI 재합성 금지 — 매장 구조·로고 글자 보존). 목표 톤: 웜 뉴트럴 스톤(중립 화이트 a≈+0.5, b≈+3), 하이라이트 소프트 롤오프(p99≈93~96), 암부 살짝 리프트, 채도 완화·소프트 리밋, CLAHE는 평탄한 영역을 건드리지 않게 마스크, 출력 해상도는 HTML의 width/height와 동일.
+
+## 히어로 C안(3컷 윈터 룩북 통배너) + 워터마크 제거 (2026-12-16)
+
+- **히어로 `#hero` 교체**: 기존 에디토리얼 스플릿 슬라이더(9장, 좌 카피·우 포트레이트) → 풀와이드 **3컷 윈터 룩북 통배너**. `look-01 · look-05 · look-08` 3열(`grid-template-columns: repeat(3,1fr)`, `object-fit:cover`, `object-position:50% 16%`, `filter:brightness(.88)`) + 다크 스크림 → 중앙 `2026 WINTER`(데스크톱 `2026 WINTER LOOKBOOK`, 900px 이하에서 LOOKBOOK 숨김) + `IE DE BLANC · 58 SALONS`, 하단 중앙 준오헤어식 슬라이드 바 3개. 3세트 × 3컷 = 9컷 순환(6초 자동, 바 클릭·좌우 스와이프).
+- **상단 유틸리티 바(`.util`) 제거**: 다크 36px 바(Hair Design Laboratory / Winter · Holiday Season / 가맹 문의 / VENEL 공식몰 링크) 삭제 → 화이트 스티키 헤더가 최상단. 링크는 푸터·문의 섹션에 그대로 있음.
+- **모바일(390×844)**: `.hero` 높이 `calc(100svh - 194px)`(≈650px) → 3컷 세로 스트립. 하단 고정 바(`전화 문의` / `매장 찾기`) 위로 다음 `ABOUT — 01` 섹션 kicker가 보이도록 `#about` 모바일 상단 패딩 26px.
+- **팩트 스트립 이동·개편**: 히어로 바로 아래 4칸(58/2020/05/VENEL) → **`01 ABOUT` 아래 `#facts`**로 이동. 2026년 실제 연간 실적 6개(연간 총 매출 **196억 9천** · 연간 방문 고객 **469,837명** · 고객 리뷰 **60,328개** · 디자이너 입사 **137명** · AI 실무 자료 배포 **554개** · 연간 교육 횟수 **118회**) 3×2 그리드 + 각주 `2026년 아이드블랑 × 루씨엘브넬 통합 연간 실적 기준`, 그 아래 `.facts-base`로 `58 SALONS / 2020 SINCE / 05 SERVICE LINES / VENEL PROFESSIONAL PRODUCT` 유지.
+- **04 EDUCATION 리드문**: `2026년 한 해 동안 데미·브넬·피디하이·S3아카데미·달밤 등 다양한 과정을 연 118회 진행했습니다.` 문장 추가.
+- **워터마크 제거**(`work/idblanc-wm/`, 원본 백업 `work/idblanc-wm/orig-backup/`): `look-04` = `VENEL HAIR`, `look-05`·`look-06`·`look-07`·`look-09` = `IE DE BLANC`(+작은 캡션·언더라인). `look-01`·`look-02`·`look-03`·`look-08`과 `assets/store/` 9장은 워터마크 없음. 제거 방법: 워터마크 영역 마스크 → LaMa(big-lama.pt) crop 인페인팅 → 960px WebP(q86) 재저장. (구 `assets/models/mc-*.webp` 14장은 페이지 미사용이며 워터마크가 남아 있음 — 패키지에 포함되나 화면에 노출되지 않음)
