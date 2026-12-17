@@ -161,17 +161,21 @@ html.lenis,html.lenis body{height:auto}
 
 /* ── ⑨ 히어로 인트로 (1.5초 이내 · 스크롤 고정 없음) ─────── */
 .hero-curtain{position:absolute;inset:0;z-index:7;pointer-events:none}
-.curtain-half{position:absolute;left:0;right:0;background:#fff;will-change:transform}
-.curtain-half.is-top{top:0;height:50%;transform-origin:50% 100%;animation:curtainTop .55s cubic-bezier(.76,0,.24,1) .8s both}
-.curtain-half.is-bottom{bottom:0;height:50%;transform-origin:50% 0;animation:curtainBottom .55s cubic-bezier(.76,0,.24,1) .8s both}
+.curtain-half{
+  position:absolute;left:0;right:0;background:#fff;will-change:clip-path;
+  -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);
+}
+/* 커튼이 선을 기준으로 위·아래로 열린다 (clip-path) */
+.curtain-half.is-top{top:0;height:50%;animation:curtainTop .55s cubic-bezier(.76,0,.24,1) .8s both}
+.curtain-half.is-bottom{bottom:0;height:50%;animation:curtainBottom .55s cubic-bezier(.76,0,.24,1) .8s both}
 .curtain-line{
   position:absolute;top:calc(50% - 1px);left:0;height:2px;width:100%;background:var(--rose);
   transform:scaleX(0);transform-origin:0 50%;opacity:1;
   animation:curtainLine .8s cubic-bezier(.62,0,.36,1) both,
             curtainLineOut .32s ease .78s both;
 }
-@keyframes curtainTop{from{transform:scaleY(1)}to{transform:scaleY(0)}}
-@keyframes curtainBottom{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes curtainTop{from{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}to{-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0)}}
+@keyframes curtainBottom{from{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}to{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0)}}
 @keyframes curtainLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes curtainLineOut{from{opacity:1}to{opacity:0}}
 
