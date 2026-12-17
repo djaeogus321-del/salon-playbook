@@ -1895,7 +1895,7 @@ body.lb-lock{overflow:hidden}
     return (m / 1000).toFixed(m < 10000 ? 1 : 0) + "km";
   }
   function card(s){
-    var dist = (s.dist != null) ? '<p class="dist">' + esc(fmtKm(s.dist)) + ' 내 위치에서</p>' : '';
+    var dist = (s.dist != null) ? '<p class="dist">내 위치에서 ' + esc(fmtKm(s.dist)) + '</p>' : '';
     var acts = "";
     if (s.bookingUrl) acts += '<a class="is-primary" href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">예약하기</a>';
     if (s.phone) acts += '<a href="tel:' + esc(String(s.phone).replace(/[^0-9+]/g,"")) + '">전화</a>';
