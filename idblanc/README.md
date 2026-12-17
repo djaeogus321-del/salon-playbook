@@ -196,3 +196,19 @@
 - 사진 커튼 등장(`clip-path`)은 없음 — SALON·COLLECTION 사진은 처음부터 그대로 보인다(`.js .salon-mosaic .sm-item.reveal, .js #lookGrid .look.reveal{opacity:1;transform:none;transition:none}`).
 - `prefers-reduced-motion: reduce`면 모든 모션 정지·최종 상태.
 - 이식 스크립트: `work/idblanc-live-upgrade/patch_live.py` (preview v2 → 라이브 변환 + 로고 모션 CSS), 검증: `work/idblanc-live-upgrade/check_live_local.py`.
+
+## 2차 수정 (2026-12-17 낮, 라이브)
+
+빌드: `work/idblanc-2nd/build.py` (원본 `work/idblanc-2nd/index_prestep2r.html` = STEP 2 배포본, 여러 번 실행해도 동일 결과) · 검증: `work/idblanc-2nd/check_local.py` · 스타일 `assets/css/refine.css` · 모션 `assets/js/motion.js` · 라이브러리 `assets/vendor/{gsap,ScrollTrigger,lenis}.min.js`.
+
+- **히어로**: 룩북 타이틀 아래 버튼 2개 — `[가까운 매장 찾기]`(위치 정렬 실행 + `#store`) · `[예약하기]`(`#store`). 샤이머는 `[예약하기]`에만(`.hero-btn--shimmer`). 카피 `머리보다 먼저, 사람을 봅니다.`를 글자 단위 Split Text로 등장.
+- **인트로**(1.5초 이내, 스크롤 고정 없음): 흰 커튼 위에 버건디 선이 가로로 그려지고(0.8초) 위·아래가 `scaleY`로 열리며(0.55초) 룩북 사진이 드러난다. 모션은 CSS 키프레임만 사용(라이브러리 실패에도 동작).
+- **실적**: `469,837명 연간 방문 고객` · `60,328개 고객 리뷰` · `58 Salons` · `2020 Since` 4개만. 매출·디자이너 입사·AI 자료·교육 횟수·`루씨엘브넬` 문구는 전 페이지에서 삭제.
+- **컬렉션 라이트박스**: 하단 `[이 스타일 상담 예약하기]` → 닫고 `#store`.
+- **Service**: 시술별 `기준가 15,000/44,000/33,000/22,000/35,000원~`(기장 추가 없음) + 두피 케어에 `전 매장 AI 두피 진단기로 두피 상태를 먼저 확인합니다`.
+- **리뷰**: 지점 중복 없이 12개(네이버 플레이스 방문자 리뷰 원문, 2026-12-17 확인) + `네이버 리뷰 60,000+` 요약. 마퀴 복제 카드 `aria-hidden="true"`.
+- **매장 찾기**: 58개 지점에 네이버 플레이스 지도 좌표(위·경도) 추가 → `[내 위치로 찾기]` 거리순 정렬 + `m/km` 표시, 권한 거부·미지원 안내 문구. 시·군·구는 선택한 시·도 기준으로 동적 갱신.
+- **핑크 제거**: `--rose-soft`를 버건디 `#7A1F2E`로 통일(어두운 섹션의 선·글자는 흰색 계열, 인디케이터는 버건디+흰 테두리). 폼 오류·광택·로고 시인의 분홍 계열도 버건디로 교체.
+- **연락처**: `010-5629-2000` → 대표번호 `1577-9111` (index·careers·privacy·README 전수, 0건 잔존).
+- **모션**: Lenis + GSAP ScrollTrigger. About 제목 Split Text·철학 문단 Scroll Reveal·컬렉션 hover 버건디 번짐·매장 갤러리 가로 패럴랙스(xPercent scrub)·PC 룩북 마우스 패럴랙스(최대 8px)·필름 그레인(opacity .04). `prefers-reduced-motion: reduce`면 전부 정지하고 완성 화면만 표시. 마그네틱 버튼·`pin`·이미지 시퀀스는 사용하지 않는다.
+- 미포함(사용자 확정): `Our Designers`, `Before/After`, SNS·카톡 상담 버튼.

@@ -19,7 +19,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "dunchon"
+   "slug": "dunchon",
+   "lat": 37.5348374,
+   "lng": 127.1454105
   },
   {
    "id": "1285134704",
@@ -37,7 +39,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "sinbanghwa"
+   "slug": "sinbanghwa",
+   "lat": 37.5669462,
+   "lng": 126.816969
   },
   {
    "id": "1479434518",
@@ -55,7 +59,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "siheung"
+   "slug": "siheung",
+   "lat": 37.4469194,
+   "lng": 126.9031021
   },
   {
    "id": "1294705939",
@@ -73,7 +79,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "yeonsinnae"
+   "slug": "yeonsinnae",
+   "lat": 37.6178315,
+   "lng": 126.9218732
   },
   {
    "id": "1243884392",
@@ -91,7 +99,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "migeum"
+   "slug": "migeum",
+   "lat": 37.3511826,
+   "lng": 127.1095077
   },
   {
    "id": "1264810191",
@@ -109,7 +119,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "mangpo"
+   "slug": "mangpo",
+   "lat": 37.239556,
+   "lng": 127.0555556
   },
   {
    "id": "1603887938",
@@ -127,7 +139,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "buksuwon-hanil"
+   "slug": "buksuwon-hanil",
+   "lat": 37.3038799,
+   "lng": 127.0050113
   },
   {
    "id": "1885570938",
@@ -145,7 +159,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "suwon-terminal"
+   "slug": "suwon-terminal",
+   "lat": 37.2502066,
+   "lng": 127.0227578
   },
   {
    "id": "1364462511",
@@ -163,7 +179,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "gojan"
+   "slug": "gojan",
+   "lat": 37.312574,
+   "lng": 126.8326662
   },
   {
    "id": "1357921510",
@@ -181,7 +199,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "sangnoksu"
+   "slug": "sangnoksu",
+   "lat": 37.2981426,
+   "lng": 126.8633913
   },
   {
    "id": "1245230555",
@@ -199,7 +219,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "jungang"
+   "slug": "jungang",
+   "lat": 37.3181297,
+   "lng": 126.8365322
   },
   {
    "id": "1647909151",
@@ -217,7 +239,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "indeokwon"
+   "slug": "indeokwon",
+   "lat": 37.4011407,
+   "lng": 126.977408
   },
   {
    "id": "2078129662",
@@ -235,7 +259,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "osandae"
+   "slug": "osandae",
+   "lat": 37.170536,
+   "lng": 127.0657863
   },
   {
    "id": "2091544103",
@@ -253,7 +279,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "yeokbuk"
+   "slug": "yeokbuk",
+   "lat": 37.2322192,
+   "lng": 127.1880324
   },
   {
    "id": "1126802505",
@@ -271,7 +299,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "uijeongbu-2"
+   "slug": "uijeongbu-2",
+   "lat": 37.740347,
+   "lng": 127.0484903
   },
   {
    "id": "1700286490",
@@ -289,7 +319,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "uijeongbu"
+   "slug": "uijeongbu",
+   "lat": 37.7384776,
+   "lng": 127.0490053
   },
   {
    "id": "2063510279",
@@ -307,7 +339,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "hoeryong"
+   "slug": "hoeryong",
+   "lat": 37.7245536,
+   "lng": 127.0459631
   },
   {
    "id": "1249217333",
@@ -325,7 +359,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "pyeongtaek-sosabeol"
+   "slug": "pyeongtaek-sosabeol",
+   "lat": 37.0006556,
+   "lng": 127.1117285
   },
   {
    "id": "2073333121",
@@ -343,7 +379,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "bongdam"
+   "slug": "bongdam",
+   "lat": 37.2141946,
+   "lng": 126.9770596
   },
   {
    "id": "1478611208",
@@ -361,7 +399,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "nonhyeon"
+   "slug": "nonhyeon",
+   "lat": 37.4013931,
+   "lng": 126.7246229
   },
   {
    "id": "1279462371",
@@ -379,7 +419,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "yeonsu"
+   "slug": "yeonsu",
+   "lat": 37.4142364,
+   "lng": 126.6782632
   },
   {
    "id": "1853175371",
@@ -397,7 +439,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "musil"
+   "slug": "musil",
+   "lat": 37.3333505,
+   "lng": 127.9299317
   },
   {
    "id": "1075186456",
@@ -415,7 +459,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "chungbuk-innovation"
+   "slug": "chungbuk-innovation",
+   "lat": 36.9080925,
+   "lng": 127.5413839
   },
   {
    "id": "1991532695",
@@ -433,7 +479,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "chungju-yeonsu"
+   "slug": "chungju-yeonsu",
+   "lat": 36.9874916,
+   "lng": 127.9411519
   },
   {
    "id": "2073260904",
@@ -451,7 +499,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "baebang"
+   "slug": "baebang",
+   "lat": 36.7745748,
+   "lng": 127.054892
   },
   {
    "id": "2039261642",
@@ -469,7 +519,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "asan-segyo"
+   "slug": "asan-segyo",
+   "lat": 36.7785868,
+   "lng": 127.094659
   },
   {
    "id": "1589107660",
@@ -487,7 +539,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "asan-terminal"
+   "slug": "asan-terminal",
+   "lat": 36.7839496,
+   "lng": 127.0159404
   },
   {
    "id": "1038284649",
@@ -505,7 +559,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "tangjeong"
+   "slug": "tangjeong",
+   "lat": 36.7875386,
+   "lng": 127.086089
   },
   {
    "id": "1652141488",
@@ -523,7 +579,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "dujeong"
+   "slug": "dujeong",
+   "lat": 36.8335447,
+   "lng": 127.1458041
   },
   {
    "id": "1713684763",
@@ -541,7 +599,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "baekseok"
+   "slug": "baekseok",
+   "lat": 36.8265044,
+   "lng": 127.1238968
   },
   {
    "id": "1890515217",
@@ -559,7 +619,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "sinbang"
+   "slug": "sinbang",
+   "lat": 36.7881547,
+   "lng": 127.1284553
   },
   {
    "id": "1091748054",
@@ -577,7 +639,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "sinbuldang"
+   "slug": "sinbuldang",
+   "lat": 36.8168312,
+   "lng": 127.1087544
   },
   {
    "id": "1178206190",
@@ -595,7 +659,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "cheongdang"
+   "slug": "cheongdang",
+   "lat": 36.783623,
+   "lng": 127.1536021
   },
   {
    "id": "2095566912",
@@ -613,7 +679,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "dodam"
+   "slug": "dodam",
+   "lat": 36.5146129,
+   "lng": 127.2593444
   },
   {
    "id": "1466818872",
@@ -631,7 +699,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "gao"
+   "slug": "gao",
+   "lat": 36.306588,
+   "lng": 127.4567344
   },
   {
    "id": "1566639016",
@@ -649,7 +719,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "tanbang"
+   "slug": "tanbang",
+   "lat": 36.3418704,
+   "lng": 127.3892981
   },
   {
    "id": "1133314139",
@@ -667,7 +739,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "doryang"
+   "slug": "doryang",
+   "lat": 36.1387478,
+   "lng": 128.3174972
   },
   {
    "id": "1270164553",
@@ -685,7 +759,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "hyeonggok"
+   "slug": "hyeonggok",
+   "lat": 36.1129173,
+   "lng": 128.3387815
   },
   {
    "id": "1690454804",
@@ -703,7 +779,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "siwoe-terminal"
+   "slug": "siwoe-terminal",
+   "lat": 36.0133435,
+   "lng": 129.3509103
   },
   {
    "id": "1336753216",
@@ -721,7 +799,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "yeongildae"
+   "slug": "yeongildae",
+   "lat": 36.0595339,
+   "lng": 129.3782611
   },
   {
    "id": "1434150339",
@@ -739,7 +819,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "gimhae-naeoe"
+   "slug": "gimhae-naeoe",
+   "lat": 35.2319301,
+   "lng": 128.8652192
   },
   {
    "id": "1221205274",
@@ -757,7 +839,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "gimhae-samgye"
+   "slug": "gimhae-samgye",
+   "lat": 35.2604486,
+   "lng": 128.8708476
   },
   {
    "id": "1667788356",
@@ -775,7 +859,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "gimhae-eobang"
+   "slug": "gimhae-eobang",
+   "lat": 35.2449401,
+   "lng": 128.904171
   },
   {
    "id": "2072234273",
@@ -793,7 +879,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "yangsan-jeungsan"
+   "slug": "yangsan-jeungsan",
+   "lat": 35.3172103,
+   "lng": 129.0028103
   },
   {
    "id": "1982534510",
@@ -811,7 +899,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "gyemyeongdae"
+   "slug": "gyemyeongdae",
+   "lat": 35.8554284,
+   "lng": 128.4935899
   },
   {
    "id": "2087219677",
@@ -829,7 +919,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "sinwolseong"
+   "slug": "sinwolseong",
+   "lat": 35.8262638,
+   "lng": 128.5293374
   },
   {
    "id": "1300657891",
@@ -847,7 +939,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "dasa"
+   "slug": "dasa",
+   "lat": 35.8585669,
+   "lng": 128.4637826
   },
   {
    "id": "1138937832",
@@ -865,7 +959,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "chilgok"
+   "slug": "chilgok",
+   "lat": 35.9416463,
+   "lng": 128.5642665
   },
   {
    "id": "1526006014",
@@ -883,7 +979,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "chimsan"
+   "slug": "chimsan",
+   "lat": 35.8899273,
+   "lng": 128.5910235
   },
   {
    "id": "1935184415",
@@ -901,7 +999,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "suseong"
+   "slug": "suseong",
+   "lat": 35.8549136,
+   "lng": 128.6107167
   },
   {
    "id": "1408989787",
@@ -919,7 +1019,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "siji"
+   "slug": "siji",
+   "lat": 35.8401583,
+   "lng": 128.7065365
   },
   {
    "id": "1242799490",
@@ -937,7 +1039,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "dongseongro"
+   "slug": "dongseongro",
+   "lat": 35.8684132,
+   "lng": 128.5983294
   },
   {
    "id": "1807425913",
@@ -955,7 +1059,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "oncheon"
+   "slug": "oncheon",
+   "lat": 35.2125301,
+   "lng": 129.0727908
   },
   {
    "id": "2009336016",
@@ -973,7 +1079,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "hadan"
+   "slug": "hadan",
+   "lat": 35.1059313,
+   "lng": 128.9676121
   },
   {
    "id": "1428717766",
@@ -991,7 +1099,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "centum-jaesong"
+   "slug": "centum-jaesong",
+   "lat": 35.1910751,
+   "lng": 129.1176594
   },
   {
    "id": "1685508497",
@@ -1009,7 +1119,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "samsan"
+   "slug": "samsan",
+   "lat": 35.5441513,
+   "lng": 129.3360857
   },
   {
    "id": "1037318174",
@@ -1027,7 +1139,9 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "ulsan-songjeong"
+   "slug": "ulsan-songjeong",
+   "lat": 35.5941671,
+   "lng": 129.3660229
   },
   {
    "id": "1807557074",
@@ -1045,7 +1159,10 @@
    },
    "verified": true,
    "checkedAt": "2026-12-16",
-   "slug": "yeomju"
+   "slug": "yeomju",
+   "lat": 35.1424729,
+   "lng": 126.8749357
   }
- ]
+ ],
+ "coordSource": "네이버 플레이스 지도 좌표(2026-12-17 확인)"
 }

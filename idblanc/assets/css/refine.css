@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════════════════════
+   IE DE BLANC — 2차 수정(2026-12-17) 추가 스타일
+   ① 히어로 카피·버튼 ③ 라이트박스 예약 CTA ④ 시술 기준가
+   ⑦ 핑크 제거(전 구간 버건디 통일) ⑨ 모션(컬렉션 hover·필름 그레인·인트로 커튼)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Lenis 사용을 위해 브라우저 기본 스무스 스크롤을 끈다 (Lenis가 끊기지 않도록) ── */
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* ── ⑦ 남은 핑크 계열 제거 → 버건디 #7A1F2E ─────────────── */
+:root{ --rose-soft:#7A1F2E; }
+
+/* 어두운 섹션 위에서는 같은 버건디가 묻히므로 선(line)·글자는 중립 흰색으로,
+   버건디는 채워진 면(인디케이터·칩)에 쓴다. 분홍빛 색상은 남기지 않는다. */
+.kicker--light::before{background:rgba(255,255,255,.55);opacity:1}
+.statement :focus-visible,.service :focus-visible,.voice :focus-visible,.visit :focus-visible,.site-foot :focus-visible{outline-color:#fff}
+.svc-item .n{color:rgba(255,255,255,.58)}
+.svc-item.is-active .plus{color:#fff}
+.mnav nav a:hover{color:#fff}
+.mnav nav a:hover small{color:rgba(255,255,255,.72)}
+/* 스포트라이트·광택의 분홍 반사 → 버건디 */
+.glare::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(122,31,46,.30) 0,rgba(122,31,46,.12) 38%,rgba(122,31,46,0) 68%)}
+.svc-item.glare::after{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),rgba(122,31,46,.34),rgba(122,31,46,.10) 45%,rgba(122,31,46,0) 72%)}
+/* 로고 광택의 로즈 하이라이트 → 버건디 */
+.js .brandlink::after{
+  background:linear-gradient(112deg,
+    rgba(255,255,255,0) 41%,
+    rgba(196,198,206,.88) 47%,
+    rgba(255,255,255,.98) 50%,
+    rgba(122,31,46,.9) 53%,
+    rgba(255,255,255,0) 59%);
+}
+/* 폼 오류 표시(붉은 계열)도 버건디로 통일 */
+.ct-err{color:var(--rose-deep)}
+.ct-f.is-invalid .ct-input,.ct-f.is-invalid .ct-select,.ct-f.is-invalid .ct-textarea{border-color:rgba(122,31,46,.62);background:#FCF7F7}
+.ct-f.is-invalid .ct-type span{border-color:rgba(122,31,46,.62)}
+.ct-f.is-invalid .ct-agree-box{border-color:rgba(122,31,46,.62)}
+.ct-form-err{border-color:rgba(122,31,46,.35);background:#FCF7F7;color:var(--rose-deep)}
+
+/* 룩북 인디케이터 — 활성 막대를 버건디로 (어두운 사진 위에서도 보이게 얇은 흰 테두리) */
+.hero-bars button.is-active::before,
+.hero-bars button.is-active:hover::before{
+  background:var(--rose);
+  box-shadow:0 0 0 1px rgba(255,255,255,.62);
+}
+
+/* ── ④ 시술 기준가 ─────────────────────────────────────── */
+.svc-price{
+  display:inline-block;margin-top:8px;font-family:var(--display);
+  font-size:13px;letter-spacing:.14em;color:#fff;
+  padding-bottom:2px;border-bottom:1px solid rgba(122,31,46,.9);
+}
+.svc-item:not(.is-active) .svc-price{color:rgba(255,255,255,.72);border-bottom-color:rgba(122,31,46,.55)}
+.svc-item .svc-desc2{display:block;margin-top:6px;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.5)}
+
+/* ── ① 히어로 카피 · 버튼 ──────────────────────────────── */
+.hero-kicker{
+  margin:0 0 clamp(10px,1.4vw,16px);
+  font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.3em;
+  color:rgba(255,255,255,.82);text-shadow:0 1px 14px rgba(0,0,0,.35);
+}
+.hero-motto{
+  margin-top:clamp(12px,1.6vw,18px);
+  font-size:clamp(15px,1.5vw,21px);font-weight:500;line-height:1.6;
+  letter-spacing:-.01em;color:rgba(255,255,255,.95);
+  text-shadow:0 2px 18px rgba(0,0,0,.42);
+}
+.hero-cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin-top:clamp(20px,2.6vw,30px);pointer-events:auto;
+}
+.hero-cta .btn{
+  height:48px;padding:0 24px;font-size:13.5px;font-weight:600;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.hero-cta .btn--line{border-color:rgba(255,255,255,.7);background:rgba(12,11,10,.22)}
+.hero-cta .btn--line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.hero-cta .btn--rose{border-color:var(--rose)}
+
+/* 샤이머는 [예약하기] 한 곳에만 */
+.btn--rose::after,.mbar a.primary::after{display:none}
+.hero-btn--shimmer{position:relative;overflow:hidden;isolation:isolate}
+.hero-btn--shimmer::after{
+  content:"";display:block;position:absolute;top:-40%;bottom:-40%;left:0;width:42%;z-index:-1;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.46) 48%,rgba(255,255,255,.66) 52%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-180%,0,0) rotate(8deg);opacity:0;pointer-events:none;
+  animation:btnSheen 3.6s cubic-bezier(.45,0,.35,1) .35s infinite;
+}
+
+@media (max-width:720px){
+  .hero{height:auto;min-height:clamp(500px,86vh,660px)}
+  .hero-copy{padding:0 16px;justify-content:flex-end;padding-bottom:clamp(64px,13vw,96px)}
+  .hero-set{grid-template-columns:repeat(3,1fr)}
+  .hero-title{font-size:clamp(16px,5.1vw,26px);letter-spacing:.03em}
+  .hero-title-x{display:inline}
+  .hero-kicker{font-size:10px;letter-spacing:.22em;margin-bottom:8px}
+  .hero-motto{margin-top:10px}
+  .hero-motto{font-size:clamp(14px,4vw,17px)}
+  .hero-cta{gap:8px;margin-top:18px}
+  .hero-cta .btn{height:44px;padding:0 18px;font-size:12.5px}
+}
+
+/* ── ③ 라이트박스 예약 CTA ─────────────────────────────── */
+.lb-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:4px;height:46px;padding:0 26px;border-radius:999px;
+  background:var(--rose);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  transition:background-color .3s var(--ease),transform .3s var(--ease);
+}
+.lb-cta:hover{background:var(--rose-deep)}
+.lb-cta:active{transform:scale(.985)}
+
+/* ── ⑤ 리뷰 요약 · 12개 카드 ──────────────────────────── */
+.voice-sum{
+  margin-top:14px;font-size:12.5px;letter-spacing:.06em;color:rgba(255,255,255,.56);
+}
+.voice-sum b{
+  font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.12em;
+  color:#fff;margin-right:2px;
+}
+.voice-sum span{color:rgba(255,255,255,.44)}
+.vc-card{box-shadow:0 24px 48px -40px rgba(0,0,0,.9)}
+
+/* ── ⑥ 매장 찾기: 내 위치 정렬 ────────────────────────── */
+.near-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.near-btn{height:40px;padding:0 18px;font-size:12.5px}
+.near-btn[disabled]{opacity:.55;cursor:progress}
+.near-status{font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:.01em}
+.near-status.is-error{color:var(--rose-deep)}
+.s-card .dist{
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;
+  font-family:var(--display);font-size:11.5px;letter-spacing:.16em;color:var(--rose-deep);
+}
+.s-card .dist::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose)}
+
+/* ── ⑨ 모션: 컬렉션 hover 버건디 번짐 (Lookbook Hover 01) ── */
+.look{isolation:isolate}
+.look::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(122,31,46,.66) 0%,rgba(122,31,46,.28) 44%,rgba(122,31,46,0) 76%);
+  opacity:0;transform:scaleY(.14);transform-origin:50% 100%;
+  transition:opacity .55s var(--ease),transform .8s var(--ease);
+}
+.look:hover::after,.look:focus-visible::after{opacity:1;transform:none}
+.look img{transition:transform 1.15s var(--ease),filter .7s ease}
+.look:hover img{transform:scale(1.075);filter:saturate(1.04) brightness(.98)}
+.look .look-cap{z-index:2}
+.look .look-cap b{transition:letter-spacing .5s var(--ease)}
+.look:hover .look-cap b{letter-spacing:.02em}
+
+/* ── ⑨ 모션: 필름 그레인 ───────────────────────────────── */
+.grain{
+  position:fixed;inset:-40px;z-index:95;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  background-size:160px 160px;background-repeat:repeat;
+}
+
+/* ── ⑨ 히어로 인트로 (1.5초 이내 · 스크롤 고정 없음) ─────── */
+.hero-curtain{position:absolute;inset:0;z-index:7;pointer-events:none}
+.curtain-half{position:absolute;left:0;right:0;background:#fff;will-change:transform}
+.curtain-half.is-top{top:0;height:50%;transform-origin:50% 100%;animation:curtainTop .55s cubic-bezier(.76,0,.24,1) .8s both}
+.curtain-half.is-bottom{bottom:0;height:50%;transform-origin:50% 0;animation:curtainBottom .55s cubic-bezier(.76,0,.24,1) .8s both}
+.curtain-line{
+  position:absolute;top:calc(50% - 1px);left:0;height:2px;width:100%;background:var(--rose);
+  transform:scaleX(0);transform-origin:0 50%;opacity:1;
+  animation:curtainLine .8s cubic-bezier(.62,0,.36,1) both,
+            curtainLineOut .32s ease .78s both;
+}
+@keyframes curtainTop{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes curtainBottom{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes curtainLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes curtainLineOut{from{opacity:1}to{opacity:0}}
+
+/* 분할 텍스트 */
+.split-line{display:inline-block}
+.split-char{display:inline-block;will-change:transform}
+
+/* ── 2차 수정: 실적 4개 ───────────────────────────────── */
+.facts-grid{grid-template-columns:repeat(4,1fr)}
+.facts-grid li:nth-child(3n+1){border-left:1px solid var(--line)}
+.facts-grid li:first-child{border-left:0}
+.facts-grid li:nth-child(n+4){border-top:0}
+@media (max-width:860px){
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .facts-grid li:nth-child(3n+1){border-left:1px solid var(--line)}
+  .facts-grid li:nth-child(odd){border-left:0}
+  .facts-grid li:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts-grid li:nth-child(2){border-left:1px solid var(--line)}
+}
+
+/* ── 움직임 줄이기 ────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .hero-curtain{display:none}
+  .btn--rose::after,.hero-btn--shimmer::after{display:none;animation:none}
+  .look::after{transition:none}
+  .look:hover img{transform:none;filter:none}
+  .grain{opacity:.028}
+}
