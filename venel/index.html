@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>루씨엘 브넬헤어 | LUCIEL VENEL HAIR — Hair Salon</title>
+<meta name="description" content="루씨엘 브넬헤어(LUCIEL VENEL HAIR). 기장 추가 없는 1:1 책임 시술과 본사 브랜드 브넬(VENEL) 제품, AI 두피 진단기까지. 전국 13개 살롱이 같은 기준으로 운영합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="루씨엘 브넬헤어 | LUCIEL VENEL HAIR">
+<meta property="og:description" content="기장 추가 없는 1:1 책임 시술. 전국 13개 살롱이 같은 기준으로 상담하고 시술합니다.">
+<meta property="og:image" content="https://luciel-venel.pages.dev/assets/collection/look-05.webp">
+<meta property="og:url" content="https://luciel-venel.pages.dev/">
+<link rel="canonical" href="https://luciel-venel.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/display-en.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/collection/look-05.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{
+  font-family:"LV Serif KR";
+  src:url("assets/fonts/serif-kr.woff2") format("woff2");
+  font-weight:200 400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"LV Display";
+  src:url("assets/fonts/display-en.woff2") format("woff2");
+  font-weight:300 500;font-style:normal;font-display:swap;
+}
+:root{
+  --ink:#14120F;
+  --ink-soft:#3E382F;
+  --muted:#736C61;
+  --paper:#FCFAF6;
+  --stone:#F5F0E7;
+  --stone-deep:#EBE3D6;
+  --line:#E5DCCD;
+  --line-2:#D1C5B1;
+  --line-dark:rgba(255,255,255,.16);
+  /* 브랜드 포인트 컬러 — 샴페인 브론즈. 아래 세 값만 바꾸면 사이트 전체 포인트 색이 바뀝니다 */
+  --brand-accent:#7E5F33;
+  --brand-accent-deep:#5E4420;
+  --brand-accent-soft:#D8BE92;
+  --rose:var(--brand-accent);
+  --rose-deep:var(--brand-accent-deep);
+  --rose-soft:var(--brand-accent-soft);
+  --display:"LV Display",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1320px;
+  --pad:44px;
+  --sec:clamp(76px,9.5vw,136px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.8;font-weight:400;
+  letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.statement :focus-visible,.service :focus-visible,.voice :focus-visible,.visit :focus-visible,.site-foot :focus-visible{outline-color:var(--rose-soft)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* ───────── 공통 타이포 ───────── */
+.kicker{
+  display:inline-flex;align-items:center;gap:14px;margin:0;
+  font-family:var(--display);font-size:12.5px;font-weight:400;
+  letter-spacing:.4em;text-transform:uppercase;color:var(--muted);
+}
+.kicker::before{content:"";flex:0 0 26px;height:1px;background:var(--rose);opacity:.9}
+.kicker--center{justify-content:center}
+.kicker--light{color:rgba(255,255,255,.72)}
+.kicker--light::before{background:var(--rose-soft);opacity:.95}
+.display{
+  font-family:var(--display);font-weight:500;line-height:.98;
+  letter-spacing:.035em;text-transform:uppercase;color:var(--ink);
+}
+.h-sm{font-size:clamp(36px,4.8vw,70px)}
+.h-lg{font-size:clamp(56px,10.5vw,150px)}
+.h-kr{
+  font-family:var(--sans);font-weight:700;letter-spacing:-.04em;
+  font-size:clamp(27px,3.9vw,52px);line-height:1.24;color:var(--ink);
+}
+.lead{font-size:16.5px;line-height:1.92;color:var(--ink-soft)}
+.quiet{font-size:13px;line-height:1.8;color:var(--muted)}
+.sec{padding:var(--sec) 0}
+.sec--stone{background:var(--stone)}
+
+/* ───────── 버튼 ───────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:52px;padding:0 28px;border-radius:999px;border:1px solid transparent;
+  font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),opacity .3s ease;
+}
+.btn--rose{background:var(--rose);color:#fff}
+.btn--rose:hover{background:var(--rose-deep)}
+.btn--line{border-color:rgba(255,255,255,.55);color:#fff}
+.btn--line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn--ink{border-color:var(--line-2);color:var(--ink);background:#fff}
+.btn--ink:hover{border-color:var(--ink)}
+.btn--sm{height:42px;padding:0 20px;font-size:12.5px;letter-spacing:.02em}
+.link-u{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);
+  border-bottom:1px solid var(--rose);padding-bottom:4px;transition:color .3s ease,border-color .3s ease;
+}
+.link-u:hover{color:var(--rose-deep);border-color:var(--rose-deep)}
+
+/* ───────── 헤더 ───────── */
+.site-head{
+  position:sticky;top:0;z-index:80;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+.site-head.is-scrolled{border-bottom-color:var(--line);box-shadow:0 14px 34px -28px rgba(0,0,0,.5)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:28px;height:78px}
+.brandlink{display:flex;align-items:center;flex:0 0 auto}
+.brandlink img{width:auto;height:30px}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.5vw,38px)}
+.nav a{
+  position:relative;font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--ink-soft);
+  padding:6px 0;text-transform:uppercase;transition:color .3s ease;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rose);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
+}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.head-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.menu-btn span{display:block;width:22px;height:1px;background:var(--ink);transition:transform .3s var(--ease),opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-3.5px) rotate(-45deg)}
+
+/* 모바일 메뉴 */
+.mnav{
+  position:fixed;inset:0;z-index:90;background:var(--paper);
+  display:flex;flex-direction:column;padding:20px var(--pad) 34px;
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s;
+}
+.mnav.is-open{opacity:1;visibility:visible;transform:none}
+.mnav-head{display:flex;align-items:center;justify-content:space-between;height:60px;margin-bottom:20px}
+.mnav-head img{height:26px;width:auto}
+.mnav-close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;color:var(--ink)}
+.mnav nav{display:flex;flex-direction:column;margin-top:8px}
+.mnav nav a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  font-family:var(--display);font-size:26px;letter-spacing:.12em;text-transform:uppercase;
+  padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink);
+}
+.mnav nav a small{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.mnav-foot{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.mnav-foot .tel{font-family:var(--display);font-size:22px;letter-spacing:.08em;color:var(--ink)}
+
+/* ───────── 히어로 · 2026 WINTER LOOKBOOK (3컷 윈터 룩북 통배너) ───────── */
+.hero{position:relative;height:clamp(520px,45.3vw,780px);overflow:hidden;background:#141312;isolation:isolate}
+.hero-sets{position:absolute;inset:0}
+.hero-set{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);opacity:0;visibility:hidden;transition:opacity 1.15s ease,visibility 1.15s}
+.hero-set.is-active{opacity:1;visibility:visible}
+.hero-set figure{position:relative;margin:0;overflow:hidden;background:#1a1918}
+.hero-set img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:brightness(.88)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,13,12,.20) 0%,rgba(14,13,12,.24) 45%,rgba(14,13,12,.42) 100%)}
+.hero-copy{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px 28px;pointer-events:none}
+.hero-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1.08;letter-spacing:.075em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.30)}
+.hero-title-x{display:inline}
+.hero-sub{margin-top:14px;font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.22em;color:rgba(255,255,255,.92);text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-bars{position:absolute;left:0;right:0;bottom:26px;z-index:4;display:flex;justify-content:center;gap:10px}
+.hero-bars button{position:relative;display:block;width:44px;height:22px;padding:0;background:none}
+.hero-bars button::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.62);transition:background-color .3s ease}
+.hero-bars button:hover::before{background:rgba(255,255,255,.88)}
+.hero-bars button.is-active::before,.hero-bars button.is-active:hover::before{background:var(--rose-soft)}
+
+/* ───────── 팩트 스트립 · 2026 ANNUAL PERFORMANCE (01 ABOUT 아래) ───────── */
+.facts{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(44px,5vw,70px) 0 clamp(34px,4vw,52px)}
+.facts .kicker{display:flex;justify-content:center}
+.facts-grid{list-style:none;margin:clamp(26px,3vw,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2)}
+.facts-grid li{padding:28px 14px 24px;text-align:center;border-left:1px solid var(--line)}
+.facts-grid li:nth-child(3n+1){border-left:0}
+.facts-grid li:nth-child(n+4){border-top:1px solid var(--line)}
+.facts-grid b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(32px,3.3vw,46px);letter-spacing:.02em;line-height:1.06;color:var(--ink)}
+.facts-grid b small{font-family:var(--sans);font-weight:600;font-size:.42em;letter-spacing:0;margin-left:4px;color:var(--ink-soft)}
+.facts-grid span{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:500}
+.facts-note{margin-top:20px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.facts-base{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px}
+.facts-base li{display:flex;align-items:baseline;gap:8px}
+.facts-base b{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:.08em;color:var(--ink-soft);line-height:1}
+.facts-base span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* ───────── ABOUT ───────── */
+.about-head{text-align:center;max-width:860px;margin:0 auto}
+.about-head .h-kr{margin-top:20px}
+.about-head .lead{margin:20px auto 0;max-width:620px;font-size:17px}
+.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(32px,6vw,88px);align-items:center;margin-top:clamp(44px,6vw,74px)}
+.about-emblem{background:#fff;border:1px solid var(--line);padding:clamp(28px,4vw,54px);display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;text-align:center}
+.about-emblem img{width:76%;height:auto}
+.about-emblem figcaption{margin-top:20px;font-family:var(--display);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.about-body p{font-size:16.5px;line-height:1.95;color:var(--ink-soft)}
+.about-body p+p{margin-top:20px}
+.about-body .sig{margin-top:26px;font-family:var(--display);font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(52px,7vw,92px);border-top:1px solid var(--ink)}
+.pillar{padding:28px 32px 6px 0;border-right:1px solid var(--line-2)}
+.pillar+.pillar{padding-left:32px}
+.pillar:last-child{border-right:0}
+.pillar .num{font-family:var(--display);font-size:clamp(34px,3.6vw,50px);line-height:1;color:var(--rose-deep);letter-spacing:.03em}
+.pillar .en{margin-top:10px;font-family:var(--display);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.pillar h3{margin-top:14px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.pillar p{margin-top:10px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+
+/* 풀블리드 스테이트먼트 밴드 */
+.statement{position:relative;overflow:hidden;min-height:clamp(420px,64vh,660px);display:flex;align-items:center;justify-content:center;background:#131211}
+.statement>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.statement::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,8,7,.62),rgba(9,8,7,.44) 45%,rgba(9,8,7,.68))}
+.statement-in{position:relative;z-index:2;text-align:center;color:#fff;padding:76px 24px}
+.statement .kicker{color:rgba(255,255,255,.74)}
+.statement .big{
+  margin-top:6px;font-family:var(--display);font-weight:500;text-transform:uppercase;
+  font-size:clamp(80px,17vw,250px);line-height:.9;letter-spacing:.08em;color:#fff;
+}
+.statement .line{margin:18px auto 0;max-width:24em;font-size:clamp(17px,1.9vw,24px);line-height:1.62;letter-spacing:-.02em;color:rgba(255,255,255,.93)}
+.statement .sig{margin-top:26px;font-family:var(--display);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ───────── SALON 쇼케이스 ───────── */
+.salon-head{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap}
+.salon-head .display{margin-top:12px}
+.salon-head .side{max-width:330px;padding-bottom:8px}
+.salon-mosaic{margin-top:clamp(34px,4vw,54px);display:flex;flex-direction:column;gap:10px}
+.sm-row{display:flex;gap:10px}
+.sm-row--a{height:clamp(340px,40vw,560px)}
+.sm-row--b{height:clamp(260px,30vw,420px)}
+.sm-wide{height:clamp(280px,33vw,470px)}
+.sm-item{position:relative;overflow:hidden;background:var(--stone-deep);flex:1 1 0;min-width:0}
+.sm-row--a .sm-item:nth-child(1){flex-grow:4}
+.sm-row--a .sm-item:nth-child(2){flex-grow:5}
+.sm-row--a .sm-item:nth-child(3){flex-grow:3}
+.sm-row--b .sm-item:nth-child(1){flex-grow:3.3}
+.sm-row--b .sm-item:nth-child(2){flex-grow:4.4}
+.sm-row--b .sm-item:nth-child(3){flex-grow:4.3}
+.sm-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--ease)}
+.sm-item:hover img{transform:scale(1.045)}
+.sm-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;color:#fff;
+  background:linear-gradient(0deg,rgba(10,9,8,.62),rgba(10,9,8,0));
+}
+.sm-cap b{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.sm-cap span{font-family:var(--display);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.salon-note{margin-top:20px}
+
+/* ───────── COLLECTION 룩북 ───────── */
+.coll-head{text-align:center}
+.coll-head .display{margin-top:12px}
+.coll-head .lead{margin:16px auto 0;max-width:560px}
+.coll-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:32px}
+.coll-tab{
+  height:40px;padding:0 20px;border:1px solid var(--line-2);border-radius:999px;
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+}
+.coll-tab:hover{border-color:var(--ink);color:var(--ink)}
+.coll-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.look-grid{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.look{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--stone-deep)}
+.look img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;transition:transform 1.5s var(--ease)}
+.look:hover img{transform:scale(1.05)}
+.look-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:38px 16px 13px;
+  display:flex;flex-direction:column;gap:3px;color:#fff;
+  background:linear-gradient(0deg,rgba(10,9,8,.6),rgba(10,9,8,0));
+}
+.look-cap b{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.look-cap span{font-family:var(--display);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.look.is-hidden{display:none}
+.coll-note{margin-top:22px;text-align:center}
+
+/* ───────── SERVICE ───────── */
+.service{background:#0F0F0F;color:#fff;padding:var(--sec) 0}
+.svc-in{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(32px,6vw,88px);align-items:start}
+.svc-h{margin-top:14px;color:#fff}
+.svc-lead{margin-top:20px;max-width:520px;font-size:15.5px;line-height:1.9;color:rgba(255,255,255,.68)}
+.svc-list{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.svc-item{
+  display:grid;grid-template-columns:70px 1fr 36px;gap:14px;align-items:start;
+  padding:22px 4px;border-bottom:1px solid rgba(255,255,255,.16);cursor:pointer;
+  transition:background-color .4s ease,padding .4s var(--ease);
+}
+.svc-item .n{font-family:var(--display);font-size:19px;letter-spacing:.08em;color:var(--rose-soft);padding-top:4px}
+.svc-item h3{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.86)}
+.svc-item h3 em{font-style:normal;font-family:var(--display);font-weight:400;font-size:12.5px;letter-spacing:.3em;color:rgba(255,255,255,.5)}
+.svc-item p{margin-top:6px;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.6)}
+.svc-item .plus{
+  justify-self:end;width:30px;height:30px;position:relative;margin-top:2px;opacity:.6;
+  transition:opacity .3s ease,transform .45s var(--ease);
+}
+.svc-item .plus::before,.svc-item .plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor}
+.svc-item .plus::before{width:14px;height:1px;transform:translate(-50%,-50%)}
+.svc-item .plus::after{width:1px;height:14px;transform:translate(-50%,-50%)}
+.svc-item:hover{background:rgba(255,255,255,.035)}
+.svc-item.is-active h3{color:#fff}
+.svc-item.is-active .plus{opacity:1;color:var(--rose-soft);transform:rotate(45deg)}
+.svc-item.is-active p{color:rgba(255,255,255,.76)}
+.svc-note{margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.45)}
+.svc-media{position:sticky;top:104px}
+.svc-frame{position:relative;overflow:hidden;aspect-ratio:4/5;background:#1B1A19}
+.svc-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transition:opacity .45s ease}
+.svc-frame.is-swapping img{opacity:0}
+.svc-frame .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  background:linear-gradient(0deg,rgba(10,9,8,.62),rgba(10,9,8,0));
+  font-family:var(--display);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff;
+}
+.svc-frame .cap b{font-weight:500;font-size:13px}
+
+/* ───────── VENEL PRODUCT ───────── */
+.prod-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.prod-head .display{margin-top:10px}
+.prod-lead{margin-top:16px;max-width:580px;font-size:16px;line-height:1.9;color:var(--ink-soft)}
+.prod-lead b{font-weight:600;color:var(--ink)}
+.prod-grid{margin-top:clamp(34px,4vw,52px);display:grid;grid-template-columns:repeat(3,1fr);gap:34px 22px}
+.p-card{display:block}
+.p-thumb{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--stone)}
+.p-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.p-card:hover .p-thumb img{transform:scale(1.05)}
+.p-info{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.p-name{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.5}
+.p-meta{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.p-meta b{color:var(--ink);font-weight:600}
+.p-go{flex:0 0 auto;font-family:var(--display);font-size:11.5px;letter-spacing:.22em;color:var(--muted);transition:color .3s ease}
+.p-card:hover .p-go{color:var(--rose-deep)}
+.prod-note{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* ───────── VOICE 리뷰 ───────── */
+.voice{position:relative;overflow:hidden;background:#121110;color:#fff;padding:clamp(80px,10vw,138px) 0}
+.voice-bg{position:absolute;inset:0}
+.voice-bg img{width:100%;height:100%;object-fit:cover;opacity:.3;filter:grayscale(.4)}
+.voice::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.62),rgba(11,10,9,.72))}
+.voice-in{position:relative;z-index:2;text-align:center}
+.voice .kicker{color:rgba(255,255,255,.7)}
+.voice-h{color:#fff;margin-top:10px;font-size:clamp(38px,5.4vw,72px)}
+.v-slide{display:none}
+.v-slide.is-active{display:block;animation:vIn .7s var(--ease)}
+@keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.v-quote{max-width:900px;margin:38px auto 0;padding:0 12px;font-size:clamp(18px,2.05vw,26px);line-height:1.72;font-weight:300;letter-spacing:-.02em;color:#fff}
+.v-meta{margin-top:26px;font-family:var(--display);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.v-meta b{color:#fff;font-weight:500}
+.voice-ui{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:34px}
+.voice-ui button{
+  width:44px;height:44px;border:1px solid rgba(255,255,255,.36);border-radius:50%;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+}
+.voice-ui button:hover{background:#fff;color:var(--ink);border-color:#fff}
+.voice-ui svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+.voice-idx{font-family:var(--display);min-width:60px;font-size:14px;letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.voice-note{position:relative;z-index:2;text-align:center;margin-top:26px;font-size:12px;color:rgba(255,255,255,.42)}
+
+/* ───────── STORE 매장 찾기 ───────── */
+.store-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.store-head .display{margin-top:12px}
+.store-head .side{max-width:440px;padding-bottom:8px}
+.filters{display:grid;grid-template-columns:200px 220px 1fr;margin-top:38px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.field{position:relative;border-left:1px solid var(--line)}
+.field:first-child{border-left:0}
+select,input[type=search]{
+  -webkit-appearance:none;appearance:none;width:100%;height:56px;padding:0 18px;
+  border:0;border-radius:0;background:transparent;font:inherit;font-size:14.5px;color:var(--ink);
+  transition:background-color .3s ease,box-shadow .3s ease;
+}
+select:focus,input[type=search]:focus{outline:none;background:#FCFBF9;box-shadow:inset 0 -2px 0 var(--rose)}
+input[type=search]::placeholder{color:#A9A39C}
+select{cursor:pointer;padding-right:42px}
+.field::after{
+  content:"";position:absolute;right:20px;top:24px;width:6px;height:6px;
+  border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);
+  transform:rotate(45deg);pointer-events:none;
+}
+.field--search::after{content:none}
+.count{margin:20px 0 10px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.count b{color:var(--ink);font-weight:600}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.s-card{
+  display:flex;flex-direction:column;padding:24px 0 22px;border-top:1px solid var(--line);
+  transition:border-color .4s ease;
+}
+.s-card:hover{border-top-color:var(--ink)}
+.s-card h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.s-card .addr,.s-card .hrs,.s-card .tel{font-size:13.5px;color:var(--muted);line-height:1.75}
+.s-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+.s-card .acts a{
+  display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 15px;
+  border:1px solid var(--line-2);border-radius:999px;background:#fff;
+  font-size:12.5px;font-weight:500;color:var(--ink);white-space:nowrap;
+  transition:border-color .3s ease,background-color .3s ease,color .3s ease;
+}
+.s-card .acts a:hover{border-color:var(--ink)}
+.s-card .acts a.is-primary{background:var(--rose);border-color:var(--rose);color:#fff}
+.s-card .acts a.is-primary:hover{background:var(--rose-deep);border-color:var(--rose-deep)}
+.more{display:flex;justify-content:center;margin-top:42px}
+.more[hidden]{display:none}
+.empty{padding:40px 0;color:var(--muted);font-size:15px}
+.store-note{margin-top:30px}
+
+/* ───────── EDUCATION & SUPPORT 무료 교육 지원 ───────── */
+.edu-intro{text-align:center;max-width:920px;margin:0 auto}
+.edu-intro .display{margin-top:12px}
+.edu-h{margin-top:20px;font-size:clamp(24px,3.2vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.34;color:var(--ink)}
+.edu-lead{margin:20px auto 0;max-width:700px;font-size:16.5px}
+.edu-lead b{font-weight:600;color:var(--ink)}
+.edu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,64px)}
+.edu-card{min-width:0;background:var(--stone);border-top:2px solid var(--ink);padding:28px 28px 30px}
+.edu-card .num{font-family:var(--display);font-size:clamp(28px,2.9vw,40px);line-height:1;letter-spacing:.04em;color:var(--rose-deep)}
+.edu-card .en{margin-top:10px;font-family:var(--display);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.edu-card h3{margin-top:12px;font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.42}
+.edu-desc{margin-top:10px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+.edu-schedule{margin-top:clamp(56px,7vw,88px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line-2)}
+.edu-sched-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 32px;flex-wrap:wrap}
+.edu-kicker{font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
+.edu-sched-title{margin-top:8px;font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.35}
+.edu-actions{display:flex;flex-wrap:wrap;gap:8px}
+.edu-tabs{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-top:28px}
+.edu-tab{
+  height:40px;padding:0 20px;border:1px solid var(--line-2);border-radius:999px;
+  font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.08em;
+  color:var(--muted);transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+}
+.edu-tab:hover{border-color:var(--ink);color:var(--ink)}
+.edu-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.edu-grid{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;align-items:start}
+.edu-col{min-width:0}
+.edu-col.is-hidden{display:none}
+.edu-col-head{border-top:2px solid var(--ink);padding-top:16px}
+.edu-region{display:block;font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
+.edu-col-head h3{margin-top:4px;font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.25}
+.edu-venue{margin-top:10px;font-size:13px;line-height:1.7;color:var(--muted)}
+.edu-venue b{display:block;font-weight:600;color:var(--ink-soft)}
+.edu-venue a{color:var(--ink-soft);border-bottom:1px solid var(--line-2)}
+.edu-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--ink)}
+.edu-item{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.edu-date{display:flex;flex-direction:column;line-height:1.15;padding-top:1px}
+.edu-date b{font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--ink)}
+.edu-date span{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.edu-body{min-width:0}
+.edu-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}
+.edu-track{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.6;padding:0 8px;white-space:nowrap;border:1px solid rgba(126,95,51,.45);border-radius:999px;color:var(--rose-deep)}
+.edu-track--t{color:var(--ink-soft);border-color:var(--line-2)}
+.edu-time{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.edu-item--seminar{background:var(--stone);border:1px solid rgba(126,95,51,.4);padding:15px 14px;margin:2px 0 0}
+.edu-event{display:block;margin-bottom:3px;font-family:var(--display);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-deep)}
+.edu-sub{display:block;margin-top:4px;font-size:13px;line-height:1.6;color:var(--ink-soft)}
+.edu-meta{display:block;margin-top:4px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.edu-more{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--rose);padding-bottom:2px;transition:color .3s ease,border-color .3s ease}
+.edu-more:hover{color:var(--rose-deep);border-color:var(--rose-deep)}
+.edu-how{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px;color:var(--muted);line-height:1.75}
+.edu-how b{color:var(--ink-soft);font-weight:600;margin-right:6px}
+.edu-note{margin-top:12px}
+
+/* ───────── CONTACT 비공개 고객문의 ───────── */
+.contact{position:relative;overflow:hidden}
+.ct-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,6vw,88px);align-items:start}
+.ct-intro .display{margin-top:14px}
+.ct-title{font-size:clamp(40px,4.4vw,64px);line-height:1.02}
+.ct-kr{margin-top:22px;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.38;color:var(--ink)}
+.ct-lead{margin-top:18px;max-width:31em;font-size:15.5px;line-height:1.92;color:var(--ink-soft)}
+.ct-lead b{font-weight:600;color:var(--ink)}
+.ct-points{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink)}
+.ct-points li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ct-points .n{flex:0 0 auto;font-family:var(--display);font-size:15px;letter-spacing:.12em;color:var(--rose-deep);padding-top:3px}
+.ct-points b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.ct-points p{margin-top:4px;font-size:13px;line-height:1.75;color:var(--muted)}
+.ct-alt{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ct-alt small{font-size:12.5px;color:var(--muted)}
+.ct-alt a{font-family:var(--display);font-size:24px;letter-spacing:.08em;color:var(--ink);border-bottom:1px solid var(--rose);padding-bottom:2px;transition:color .3s ease,border-color .3s ease}
+.ct-alt a:hover{color:var(--rose-deep);border-color:var(--rose-deep)}
+.ct-card{background:#fff;border:1px solid var(--line);padding:clamp(24px,3.2vw,46px);box-shadow:0 40px 70px -60px rgba(17,17,17,.5)}
+.ct-card-head{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ct-card-en{font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
+.ct-card-head h3{margin-top:10px;font-size:clamp(21px,2.2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.ct-priv{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:13px;line-height:1.65;color:var(--ink-soft)}
+.ct-priv svg{flex:0 0 auto;width:15px;height:15px;margin-top:3px;fill:none;stroke:var(--rose-deep);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ct-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:26px}
+.ct-f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ct-f--full{grid-column:1 / -1}
+.ct-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.ct-label .req{color:var(--rose-deep);font-weight:500}
+.ct-label .opt{font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0}
+.ct-input,.ct-select,.ct-textarea{
+  width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:0;
+  background:#fff;font:inherit;font-size:14.5px;color:var(--ink);letter-spacing:-.01em;
+  transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease;
+}
+.ct-sel{position:relative}
+.ct-sel::after{
+  content:"";position:absolute;right:16px;top:50%;width:6px;height:6px;margin-top:-5px;
+  border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);
+  transform:rotate(45deg);pointer-events:none;
+}
+.ct-select{padding-right:38px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ct-textarea{height:auto;min-height:150px;padding:13px 14px;line-height:1.7;resize:vertical}
+.ct-input::placeholder,.ct-textarea::placeholder{color:#A9A39C}
+.ct-input:focus,.ct-select:focus,.ct-textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(126,95,51,.16)}
+.ct-input[type=date]{-webkit-appearance:none;appearance:none}
+.ct-input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.ct-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ct-type{position:relative;display:block}
+.ct-type input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ct-type span{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;
+  border:1px solid var(--line-2);border-radius:999px;background:#fff;
+  font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ink-soft);text-align:center;cursor:pointer;
+  transition:border-color .25s ease,background-color .25s ease,color .25s ease;
+}
+.ct-type:hover span{border-color:var(--rose)}
+.ct-type input:checked + span{border-color:var(--rose);background:var(--rose);color:#fff}
+.ct-type input:checked:hover + span{border-color:var(--rose-deep);background:var(--rose-deep)}
+.ct-type input:focus-visible + span{outline:2px solid var(--rose);outline-offset:2px}
+.ct-agree-box{border:1px solid var(--line);background:#FAF8F5;padding:16px 16px 12px}
+.ct-agree{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6;color:var(--ink);cursor:pointer}
+.ct-agree input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:var(--rose);cursor:pointer}
+.ct-agree b{font-weight:600}
+.ct-priv-more{margin-top:10px;border-top:1px dashed var(--line-2);padding-top:10px}
+.ct-priv-more summary{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;list-style:none}
+.ct-priv-more summary::-webkit-details-marker{display:none}
+.ct-priv-more summary::after{content:"+";font-size:14px;line-height:1;color:var(--rose-deep)}
+.ct-priv-more[open] summary::after{content:"–"}
+.ct-priv-more ul{list-style:none;margin:10px 0 0;padding:0;font-size:12px;line-height:1.75;color:var(--muted)}
+.ct-priv-more li{position:relative;padding-left:10px}
+.ct-priv-more li::before{content:"";position:absolute;left:0;top:9px;width:3px;height:3px;border-radius:50%;background:var(--rose)}
+.ct-priv-more b{color:var(--ink-soft);font-weight:500}
+.ct-err{display:none;margin:0;font-size:12px;line-height:1.5;color:#B0453F}
+.ct-f.is-invalid .ct-err{display:block}
+.ct-f.is-invalid .ct-input,.ct-f.is-invalid .ct-select,.ct-f.is-invalid .ct-textarea{border-color:#C6554E;background:#FFFBFA}
+.ct-f.is-invalid .ct-type span{border-color:#C6554E}
+.ct-f.is-invalid .ct-agree-box{border-color:#C6554E}
+.ct-form-err{grid-column:1 / -1;display:none;margin:0;padding:12px 14px;border:1px solid #E7C3BF;background:#FFF5F4;font-size:12.5px;line-height:1.65;color:#8E3A34}
+.ct-form-err.is-on{display:block}
+.ct-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:4px}
+.ct-btn{min-width:220px;height:54px;padding:0 32px;font-size:14.5px}
+.ct-btn[disabled]{opacity:.6;cursor:wait}
+.ct-footnote{flex:1 1 220px;font-size:12px;line-height:1.65;color:var(--muted);text-align:center}
+.ct-done{padding:clamp(12px,2.6vw,34px) 0 clamp(6px,1.4vw,18px);text-align:center;outline:none}
+.ct-done-ico{width:64px;height:64px;margin:0 auto;border-radius:50%;border:1px solid var(--rose);display:flex;align-items:center;justify-content:center}
+.ct-done-ico svg{width:26px;height:26px;fill:none;stroke:var(--rose-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct-done-en{margin-top:20px;font-family:var(--display);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep)}
+.ct-done h3{margin-top:12px;font-size:clamp(21px,2.2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.4}
+.ct-done p{margin:12px auto 0;max-width:24em;font-size:14.5px;line-height:1.85;color:var(--ink-soft)}
+.ct-done .btn{margin-top:26px}
+.ct-form[hidden],.ct-done[hidden]{display:none}
+
+/* ───────── VISIT CTA ───────── */
+.visit{position:relative;overflow:hidden;background:#141312;color:#fff;text-align:center;padding:clamp(88px,12vw,168px) 0}
+.visit-bg{position:absolute;inset:0}
+.visit-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.visit::after{content:"";position:absolute;inset:0;background:rgba(10,9,8,.64)}
+.visit-in{position:relative;z-index:2}
+.visit .kicker{color:rgba(255,255,255,.72)}
+.visit-h{margin-top:10px;color:#fff}
+.visit-kr{margin-top:18px;font-size:clamp(19px,2.2vw,29px);font-weight:600;letter-spacing:-.03em;line-height:1.4}
+.visit p.sub{margin:14px auto 0;max-width:34em;font-size:15px;line-height:1.9;color:rgba(255,255,255,.78)}
+.visit-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px}
+.visit-sig{margin-top:34px;font-family:var(--display);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.52)}
+
+/* ───────── 푸터 ───────── */
+.site-foot{background:#0B0B0B;color:#9C968F;padding:clamp(54px,7vw,84px) 0 32px;font-size:13.5px}
+.foot-top{display:grid;grid-template-columns:1.12fr 1fr;gap:54px;padding-bottom:46px;border-bottom:1px solid var(--line-dark)}
+.foot-brand img.emblem{height:78px;width:auto;filter:invert(1);opacity:.9}
+.foot-brand .foot-wordmark{height:24px;width:auto;margin-top:20px;filter:invert(1);opacity:.92}
+.foot-brand p{margin-top:18px;max-width:30em;line-height:1.9;color:#9C968F}
+.foot-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.foot-cols h4{font-family:var(--display);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#7C766F;font-weight:400;margin-bottom:14px}
+.foot-cols a{display:block;padding:6px 0;color:#B7B2AC;transition:color .3s ease}
+.foot-cols a:hover{color:#fff}
+.foot-info{margin-top:38px;line-height:2.05;color:#8C8781;font-size:12.5px}
+.foot-info span{white-space:nowrap}
+.foot-info b{color:#C7C1BA;font-weight:500}
+.foot-bottom{margin-top:32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#67625D}
+
+/* 모바일 하단 바 */
+.mbar{display:none}
+
+/* ───────── 겨울 눈 효과 ───────── */
+.snow{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;user-select:none;-webkit-user-select:none}
+
+/* 등장 애니메이션 */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ───────── 반응형 ───────── */
+@media (max-width:1180px){
+  :root{--pad:34px}
+  .about-grid{gap:48px}
+  .svc-in{gap:52px}
+}
+@media (max-width:1000px){
+  .nav{display:none}
+  .head-act .btn{display:none}
+  .menu-btn{display:flex}
+  .stores{grid-template-columns:repeat(2,1fr);gap:0 28px}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .ct-grid{grid-template-columns:1fr;gap:40px}
+  .ct-intro{max-width:640px}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .about-emblem{aspect-ratio:16/10}
+  .about-emblem img{width:auto;height:78%;max-height:280px}
+  .pillars{gap:0}
+  .foot-top{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:900px){
+  .hero{height:calc(100vh - 194px);height:calc(100svh - 194px);min-height:520px;max-height:760px}
+  .hero-title{font-size:clamp(30px,9vw,44px);letter-spacing:.07em}
+  .hero-title-x{display:none}
+  .hero-sub{margin-top:12px;font-size:11.5px;letter-spacing:.2em}
+  .hero-bars{bottom:22px;gap:8px}
+  .hero-bars button{width:36px}
+}
+@media (max-width:820px){
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .facts-grid li{border-left:0;border-top:1px solid var(--line);padding:22px 8px 20px}
+  .facts-grid li:nth-child(1),.facts-grid li:nth-child(2){border-top:0}
+  .facts-grid li:nth-child(even){border-left:1px solid var(--line)}
+  .facts-base{gap:6px 20px}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar+.pillar{padding:24px 0 6px;border-right:0;border-top:1px solid var(--line-2)}
+  .pillar:first-child{border-top:0}
+  .svc-in{grid-template-columns:1fr}
+  .svc-media{position:static;order:-1;margin-bottom:6px}
+  .svc-frame{aspect-ratio:16/10}
+  .svc-frame img{object-position:50% 6%}
+  .svc-item{grid-template-columns:48px 1fr 32px;padding:20px 2px}
+  .salon-mosaic{gap:8px}
+  .sm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:auto}
+  .sm-row--a .sm-item,.sm-row--b .sm-item{flex-grow:0}
+  .sm-item{aspect-ratio:3/4}
+  .sm-row--a .sm-item:nth-child(1){grid-column:1 / -1;aspect-ratio:4/3}
+  .sm-row--b .sm-item:nth-child(2){grid-column:1 / -1;aspect-ratio:4/3;order:3}
+  .sm-wide{height:auto;aspect-ratio:16/10}
+  .filters{grid-template-columns:1fr 1fr}
+  .field--search{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
+  .stores{grid-template-columns:1fr}
+  .edu-cards{grid-template-columns:1fr;gap:10px}
+  .edu-grid{grid-template-columns:1fr;gap:30px}
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
+  .foot-cols{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (max-width:768px){
+  :root{--pad:20px}
+  body{font-size:15.5px;padding-bottom:86px}
+  html{scroll-padding-top:64px}
+  .head-in{height:64px}
+  .brandlink img{height:25px}
+  #about{padding-top:26px}
+  .facts{padding:38px 0 30px}
+  .facts-grid li{padding:20px 6px 18px}
+  .facts-grid b{font-size:30px}
+  .facts-grid span{font-size:11px;letter-spacing:.1em}
+  .facts-note{margin-top:16px;font-size:11.5px}
+  .facts-base{margin-top:20px;padding-top:18px;gap:6px 16px}
+  .facts-base b{font-size:16px}
+  .facts-base span{font-size:9.5px;letter-spacing:.12em}
+  .h-lg{font-size:clamp(48px,15vw,72px)}
+  .h-sm{font-size:clamp(34px,10.4vw,52px)}
+  .h-kr{font-size:clamp(25px,7.2vw,32px)}
+  .about-head .lead{font-size:15.5px}
+  .about-emblem{aspect-ratio:4/3;padding:26px}
+  .about-body p{font-size:15.5px}
+  .statement{min-height:420px}
+  .statement .big{font-size:clamp(72px,22vw,120px)}
+  .statement .line{font-size:16.5px}
+  .salon-head .side,.store-head .side{max-width:100%}
+  .look-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .look:first-child{grid-column:1 / -1}
+  .look-cap{padding:30px 12px 10px}
+  .look-cap b{font-size:12.5px}
+  .look-cap span{font-size:9.5px;letter-spacing:.22em}
+  .coll-tab{height:38px;padding:0 16px;font-size:11.5px}
+  .edu-h{font-size:clamp(22px,6.4vw,30px)}
+  .edu-lead{font-size:15px}
+  .edu-card{padding:22px 20px 24px}
+  .edu-sched-head{align-items:flex-start}
+  .edu-actions{width:100%}
+  .edu-actions .btn{width:100%}
+  .edu-tab{height:38px;padding:0 16px;font-size:12px}
+  .svc-lead{font-size:15px}
+  .svc-item h3{font-size:18px}
+  .svc-item p{font-size:13.5px}
+  .prod-head .btn{margin-top:4px}
+  .p-name{font-size:14px}
+  .p-meta{font-size:12.5px}
+  .p-go{display:none}
+  .v-quote{font-size:17.5px;line-height:1.7}
+  .ct-card{padding:24px 18px 26px}
+  .ct-form{grid-template-columns:1fr;gap:16px}
+  .ct-types{grid-template-columns:repeat(2,1fr)}
+  .ct-btn{width:100%}
+  .visit{padding:84px 0}
+  .visit-cta .btn{flex:1 1 100%}
+  .site-foot{padding:52px 0 28px}
+  .foot-bottom{flex-direction:column;gap:8px;font-size:10px}
+  .mbar{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.97);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .mbar a{display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;font-size:14px;font-weight:600}
+  .mbar a.primary{background:var(--rose);color:#fff}
+  .mbar a.ghost{border:1px solid var(--line-2);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+
+<style id="motion-enhance">
+/* ═══════════════════════════════════════════════════════════
+   모션 레이어 (검증본 v2 이식 + 브랜드 로고 모션)
+   ① 카운트업  ③ 제목 블러 페이드  ④ CTA 샤이머 + 후기 마퀴  ⑤ 스포트라이트·광택
+   ⑥ 상단 스크롤 진행 선  ⑦ 룩북 라이트박스  ⑧ 반투명 블러 헤더
+   ⑨ 브랜드 로고 모션 — 헤더 워드마크 페이드·광택 / ABOUT 엠블럼 등장·부유
+   (사진 커튼 등장 없음 — 사진은 처음부터 그대로 보인다)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── ① 숫자 카운트업 ── */
+/* 주의: .facts-grid span{display:block;font-size:12px} 규칙이 숫자 span까지 잡으므로 되돌린다 */
+.facts-grid b .cu-n{
+  display:inline;position:static;margin:0;padding:0;border:0;
+  font-size:inherit;font-weight:inherit;font-family:inherit;line-height:inherit;
+  letter-spacing:inherit;color:inherit;
+}
+
+/* ── 사진은 처음부터 그대로 (커튼 제거) ── */
+/* 원본의 .js .reveal{opacity:0;transform:translateY(24px)} 를 SALON·COLLECTION 사진에만 되돌린다 */
+.js .salon-mosaic .sm-item.reveal,
+.js #lookGrid .look.reveal{opacity:1;transform:none;transition:none}
+
+/* ── ③ 제목 블러 페이드 ── */
+.js .blurtext .bt-l{display:block}
+.js .blurtext .bt-i{
+  display:inline-block;opacity:0;filter:blur(8px);transform:translateY(22px);
+  transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease);
+  transition-delay:calc(var(--i,0) * 100ms);
+}
+.js .blurtext.is-in .bt-i{opacity:1;filter:blur(0);transform:none}
+
+/* ── ④-a CTA 빛 반사(샤이머) ── */
+.btn--rose,.mbar a.primary{position:relative;overflow:hidden;isolation:isolate}
+.btn--rose::after,.mbar a.primary::after{
+  content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:42%;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.52) 48%,rgba(255,255,255,.72) 52%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-180%,0,0) rotate(8deg);opacity:0;pointer-events:none;
+  z-index:-1;           /* 버튼 글자는 항상 빛 위에 — 격리된 스택 문맥 안에서 배경 바로 위에 그려진다 */
+  animation:btnSheen 3s cubic-bezier(.45,0,.35,1) infinite;
+}
+@keyframes btnSheen{
+  0%{transform:translate3d(-180%,0,0) rotate(8deg);opacity:0}
+  8%{opacity:.85}
+  38%{opacity:.85}
+  55%{transform:translate3d(320%,0,0) rotate(8deg);opacity:0}
+  100%{transform:translate3d(320%,0,0) rotate(8deg);opacity:0}
+}
+
+/* ── ④-b 후기 흐르는 띠(마퀴) ── */
+.v-marquee{
+  position:relative;margin-top:clamp(30px,3.6vw,48px);overflow:hidden;
+  width:100vw;margin-left:calc(50% - 50vw);   /* VOICE 띠만 화면 끝까지 (부모 .voice 의 overflow:hidden 이 잘라 준다) */
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
+}
+.v-track{display:flex;align-items:stretch;width:max-content;animation:vScroll 42s linear infinite;will-change:transform}
+.v-marquee:hover .v-track,
+.v-marquee.is-paused .v-track,
+.v-marquee.is-off .v-track{animation-play-state:paused}
+@keyframes vScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.vc-card{
+  flex:0 0 auto;width:clamp(276px,32vw,392px);margin-right:14px;padding:24px 26px 20px;
+  display:flex;flex-direction:column;gap:16px;text-align:left;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+.vc-card:last-child{margin-right:0}
+.vc-q{
+  margin:0;flex:1;font-size:15px;line-height:1.85;font-weight:300;letter-spacing:-.01em;
+  color:rgba(255,255,255,.9);
+}
+.vc-meta{
+  margin:0;display:flex;align-items:center;gap:9px;
+  font-family:var(--display);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(255,255,255,.52);
+}
+.vc-meta b{color:#fff;font-weight:500;letter-spacing:.2em}
+.vc-meta span::before{content:"·";margin-right:9px;color:rgba(255,255,255,.32)}
+.v-hint{
+  position:relative;z-index:2;margin-top:22px;text-align:center;
+  font-size:11.5px;letter-spacing:.02em;color:rgba(255,255,255,.42);
+}
+@media (max-width:768px){
+  .vc-card{width:min(76vw,320px);padding:22px 20px 18px;gap:14px}
+  .vc-q{font-size:14px;line-height:1.8}
+  .v-track{animation-duration:34s}
+}
+
+/* ── ⑤ 스포트라이트·유리 광택 ── */
+.glare{position:relative}
+.glare::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),
+    rgba(200,170,120,.28) 0,rgba(126,95,51,.12) 38%,rgba(126,95,51,0) 68%);
+  opacity:0;transition:opacity .5s var(--ease);
+}
+.glare.is-lit::after{opacity:1}
+.p-thumb.glare::after{mix-blend-mode:multiply;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),
+    rgba(126,95,51,.16) 0,rgba(126,95,51,.07) 40%,rgba(126,95,51,0) 70%)}
+.p-thumb.glare{overflow:hidden}
+.svc-frame.glare::after{mix-blend-mode:screen}
+.svc-item.glare::after{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),
+    rgba(216,190,146,.18),rgba(216,190,146,.06) 45%,rgba(216,190,146,0) 72%)}
+
+/* ═══ ⑥ 상단 스크롤 진행 선 (2px · 버건디 #7E5F33) ═══ */
+.scroll-progress{
+  position:fixed;left:0;right:0;top:0;height:2px;z-index:96;
+  pointer-events:none;background:transparent;overflow:hidden;
+}
+.scroll-progress i{
+  display:block;height:100%;width:100%;background:var(--rose);
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform;
+  box-shadow:0 0 8px rgba(126,95,51,.45);
+}
+
+/* ═══ ⑧ 반투명 블러 헤더 (스크롤 24px 초과) ═══ */
+.js .site-head.is-frosted{
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(12px) saturate(1.08);
+  backdrop-filter:blur(12px) saturate(1.08);
+}
+
+/* ═══ ⑦ 룩북 라이트박스 ═══ */
+.look,.salon-mosaic .sm-item{cursor:zoom-in}
+.look:focus-visible,.salon-mosaic .sm-item:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+.lb{
+  position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;
+  padding:clamp(18px,4vw,58px);
+  background:rgba(10,9,8,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .34s var(--ease),visibility .34s;
+  touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+}
+.lb.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.lb-figure{
+  margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.6vw,18px);
+  max-width:min(94vw,1180px);max-height:100%;
+}
+.lb-img{
+  display:block;max-width:100%;max-height:min(74vh,760px);width:auto;height:auto;
+  object-fit:contain;background:#141312;
+  box-shadow:0 46px 90px -46px rgba(0,0,0,.95);
+  transform:scale(.965);opacity:.35;
+  transition:transform .46s var(--ease),opacity .46s var(--ease);
+  -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+}
+.lb.is-swiping .lb-img{transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.lb.is-open .lb-img{transform:none;opacity:1}
+.lb-cap{
+  display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;
+  color:#fff;text-align:center;
+}
+.lb-cap b{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.lb-cap span{font-family:var(--display);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.lb-cap em{font-style:normal;font-family:var(--display);font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.42)}
+
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .28s ease,border-color .28s ease,opacity .28s ease;
+}
+.lb-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.52)}
+.lb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lb-prev{left:clamp(6px,2.6vw,30px)}
+.lb-next{right:clamp(6px,2.6vw,30px)}
+.lb-close{
+  position:absolute;top:clamp(10px,2.4vw,24px);right:clamp(10px,2.4vw,24px);
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;
+  font-size:20px;line-height:1;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .28s ease,border-color .28s ease;
+}
+.lb-close:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.52)}
+.lb-swipe-hint{
+  position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));
+  text-align:center;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.38);
+  pointer-events:none;
+}
+body.lb-lock{overflow:hidden}
+
+@media (max-width:768px){
+  .lb{padding:56px 12px calc(26px + env(safe-area-inset-bottom))}
+  .lb-img{max-height:68vh}
+  .lb-btn{width:40px;height:40px;top:auto;bottom:calc(44px + env(safe-area-inset-bottom));transform:none}
+  .lb-btn svg{width:16px;height:16px}
+  .lb-prev{left:16vw}
+  .lb-next{right:16vw}
+  .lb-close{width:40px;height:40px;font-size:19px}
+  .lb-cap b{font-size:13px}
+  .lb-cap span{font-size:10px;letter-spacing:.24em}
+}
+
+/* ═══ ⑨ 브랜드 로고 모션 ═══ */
+/* 헤더 워드마크: 첫 진입 0.7초 페이드-인 (JS가 있을 때만 초기 숨김) */
+.js .brandlink img{
+  opacity:0;
+  animation:brandIn .7s cubic-bezier(.22,1,.36,1) .05s both;
+}
+@keyframes brandIn{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+/* 헤더 워드마크: 5초마다 대각선 실버/로즈 광택 스침 (워드마크 글자 모양 안에서만 반짝인다) */
+.brandlink{position:relative}
+.js .brandlink::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(112deg,
+    rgba(255,255,255,0) 41%,
+    rgba(196,198,206,.88) 47%,
+    rgba(255,255,255,.98) 50%,
+    rgba(224,203,164,.92) 53%,
+    rgba(255,255,255,0) 59%);
+  background-size:260% 100%;background-repeat:no-repeat;background-position:0% 0;
+  -webkit-mask-image:url("assets/logo/wordmark.png");-webkit-mask-repeat:no-repeat;
+  -webkit-mask-position:center;-webkit-mask-size:contain;
+  mask-image:url("assets/logo/wordmark.png");mask-repeat:no-repeat;
+  mask-position:center;mask-size:contain;
+  opacity:0;
+  animation:wordSheen 5s cubic-bezier(.45,.05,.35,1) .95s infinite;
+}
+@keyframes wordSheen{
+  0%{background-position:0% 0;opacity:0}
+  4%{opacity:.92}
+  26%{background-position:100% 0;opacity:.92}
+  32%,100%{background-position:100% 0;opacity:0}
+}
+
+/* 01 ABOUT 엠블럼: 스크롤 진입 시 스케일·블러-인 + 아주 미세한 부유 호흡(5초, -3px) */
+.js .about-emblem img{
+  opacity:0;transform:scale(.9);filter:blur(9px);
+  transition:opacity 1s var(--ease),transform 1.15s var(--ease),filter 1.15s var(--ease);
+  will-change:transform,filter;
+}
+.js .about-emblem.is-in img{
+  opacity:1;transform:none;filter:blur(0);
+  animation:emblemFloat 5s ease-in-out 1.25s infinite;
+}
+@keyframes emblemFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+
+/* ── 움직임을 줄이는 설정 존중 ── */
+@media (prefers-reduced-motion:reduce){
+  .js .blurtext .bt-i{opacity:1;filter:none;transform:none}
+  .btn--rose::after,.mbar a.primary::after{display:none}
+  .v-track{animation:none}
+  .v-marquee{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .lb,.lb-img{transition:none}
+  .lb-img{transform:none;opacity:1}
+  .brandlink img{opacity:1;animation:none;transform:none}
+  .brandlink::after{display:none}
+  .js .about-emblem img{opacity:1;transform:none;filter:none;animation:none}
+}
+</style>
+<style id="step1-privacy">
+/* ═══ STEP 1 (2026-12-17) — 푸터 개인정보처리방침 링크 · 동의란 안내 링크 · 제출 스피너 ═══ */
+.foot-legal{display:flex;align-items:center;gap:20px;padding-bottom:27px}
+.foot-legal-priv{display:inline-flex;align-items:center;gap:9px;padding-bottom:2px;font-size:14.5px;font-weight:700;letter-spacing:.01em;color:#fff;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.foot-legal-priv::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose-soft)}
+.foot-legal-priv:hover{color:var(--rose-soft);border-bottom-color:var(--rose-soft)}
+.ct-priv-go{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:12px;font-weight:600;color:var(--rose-deep);border-bottom:1px solid rgba(126,95,51,.45);padding-bottom:1px;transition:color .3s ease,border-color .3s ease}
+.ct-priv-go:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.ct-priv-more .ct-priv-go{margin-top:9px}
+.ct-spin{display:none;width:16px;height:16px;flex:0 0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.32);border-top-color:#fff;animation:ctSpin .72s linear infinite}
+.ct-btn.is-loading .ct-spin{display:inline-block}
+.ct-btn.is-loading{opacity:.94;cursor:progress}
+@keyframes ctSpin{to{transform:rotate(360deg)}}
+.ct-done-ico svg path{stroke-dasharray:46;stroke-dashoffset:0}
+.ct-done:not([hidden]) .ct-done-ico svg path{animation:ctCheck .72s var(--ease) .08s both}
+@keyframes ctCheck{from{stroke-dashoffset:46}to{stroke-dashoffset:0}}
+@media (max-width:640px){.foot-legal{padding-bottom:21px}.foot-legal-priv{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){
+  .ct-spin{animation-duration:2.4s}
+  .ct-done:not([hidden]) .ct-done-ico svg path{animation:none}
+}
+</style>
+<style id="step2-nav">
+/* ═══ STEP 2 (2026-12-17) — 상단 메뉴 · 전체화면 햄버거(스태거) · 하단 3버튼 · 푸터 링크 ═══ */
+/* 우측 작은 링크 Careers · Franchise */
+.head-links{display:flex;align-items:center;gap:16px;padding-left:18px;border-left:1px solid var(--line)}
+.head-links a{position:relative;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:4px 0;transition:color .3s ease}
+.head-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.head-links a:hover{color:var(--ink)}
+.head-links a:hover::after{transform:scaleX(1)}
+
+/* 전체화면 모바일 메뉴 */
+.mnav{background:#0C0B0A;color:#fff;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));overflow-y:auto}
+.mnav-head{height:70px;margin-bottom:6px}
+.mnav-head img{height:24px;filter:invert(1) brightness(1.05) contrast(.95)}
+.mnav-close{color:#fff}
+.mnav nav a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(27px,7.8vw,36px);color:#fff;opacity:0;transform:translateY(-22px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s ease}
+.mnav nav a small{color:rgba(255,255,255,.52)}
+.mnav.is-open nav a{opacity:1;transform:none;transition-delay:calc(70ms + var(--i,0) * 55ms)}
+.mnav nav a:hover{color:var(--rose-soft)}
+.mnav-sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mnav-sub a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.86);opacity:0;transform:translateY(-14px);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s ease,color .3s ease}
+.mnav.is-open .mnav-sub a{opacity:1;transform:none;transition-delay:calc(160ms + var(--i,0) * 55ms)}
+.mnav-sub a:hover{border-color:var(--rose-soft);color:#fff}
+.mnav-foot{padding-top:26px;opacity:0;transform:translateY(-14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.mnav.is-open .mnav-foot{opacity:1;transform:none;transition-delay:340ms}
+.mnav-foot .tel{color:#fff;display:inline-flex;align-items:center;gap:10px}
+.mnav-foot .tel small{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+
+/* 푸터 법적 링크 3종 */
+.foot-legal{flex-wrap:wrap;gap:12px 20px}
+.foot-legal-sub{display:inline-flex;align-items:center;gap:7px;padding-bottom:2px;font-size:13px;font-weight:600;color:#C7C1BA;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.foot-legal-sub::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.32)}
+.foot-legal-sub:hover{color:#fff;border-bottom-color:var(--rose-soft)}
+
+/* 매장 카드 [자세히] */
+.s-card .acts a.is-detail{margin-left:auto;height:auto;padding:0 0 2px;border:0;border-radius:0;background:none;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rose)}
+.s-card .acts a.is-detail:hover{color:var(--rose-deep);border:0;text-decoration-color:var(--rose-deep)}
+
+/* 모바일 하단 바 3버튼 */
+@media (max-width:1000px){.head-links{display:none}}
+@media (max-width:768px){
+  .mbar{grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+  .mbar a{height:46px;font-size:13px;letter-spacing:-.01em}
+  .foot-legal{gap:10px 16px;padding-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mnav nav a,.mnav-sub a,.mnav-foot{opacity:1;transform:none;transition:none;transition-delay:0s !important}
+}
+</style>
+<style id="venel-logo">
+/* ═══ LUCIEL VENEL — 공식 로고(가로형 워드마크 1100×123) 크기 보정 ═══ */
+.brandlink img{height:24px;width:auto}
+.mnav-head img{height:20px;width:auto}
+.foot-brand img.emblem{height:72px;width:auto}
+.about-emblem img{width:72%}
+
+/* ═══ LUCIEL VENEL — 매장 카드 보강 (NEW 태그 · 방문자 리뷰 · 전환 안내) ═══ */
+.s-card h3 .s-new{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid rgba(126,95,51,.55);border-radius:999px;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--rose-deep);vertical-align:middle}
+.s-card .rev{font-size:12.5px;color:var(--muted);line-height:1.7}
+.s-card .rev b{color:var(--ink);font-weight:600}
+.store-note2{margin-top:8px;max-width:78em}
+.store-note2 a{border-bottom:1px solid var(--rose);color:var(--ink-soft)}
+.store-note2 a:hover{color:var(--rose-deep)}
+.foot-brand .foot-wordmark{height:18px;width:auto;margin-top:14px;filter:invert(1);opacity:.85}
+</style>
+<link rel="stylesheet" href="assets/css/refine.css">
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
+
+<header class="site-head" id="head">
+  <div class="wrap head-in">
+    <a class="brandlink" href="#top" aria-label="루씨엘 브넬헤어 홈">
+      <img src="assets/logo/wordmark.png" alt="LUCIEL VENEL" width="1100" height="123">
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">About</a>
+      <a href="#collection">Collection</a>
+      <a href="#service">Service</a>
+      <a href="#product">Venel</a>
+      <a href="#store">Store</a>
+    </nav>
+    <div class="head-act">
+      <div class="head-links">
+        <a href="careers/">Careers</a>
+        <a href="franchise/">Franchise</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav-head">
+    <img src="assets/logo/wordmark.png" alt="LUCIEL VENEL" width="1100" height="123">
+    <button class="mnav-close" id="mnavClose" type="button" aria-label="메뉴 닫기">×</button>
+  </div>
+  <nav aria-label="모바일 메뉴">
+    <a href="#about" style="--i:0">About<small>브랜드</small></a>
+    <a href="#collection" style="--i:1">Collection<small>컬렉션</small></a>
+    <a href="#service" style="--i:2">Service<small>시술</small></a>
+    <a href="#product" style="--i:3">Venel<small>제품</small></a>
+    <a href="#store" style="--i:4">Store<small>매장 찾기</small></a>
+  </nav>
+  <div class="mnav-sub">
+    <a href="careers/" style="--i:0">디자이너 채용</a>
+    <a href="franchise/" style="--i:1">가맹·제휴 문의</a>
+    <a href="#contact" style="--i:2">고객 문의</a>
+  </div>
+  <div class="mnav-foot">
+    <a class="tel" href="tel:15779111">1577-9111 <small>대표전화</small></a>
+    <a class="btn btn--rose" href="#store">가까운 매장 찾기</a>
+  </div>
+</div>
+
+<main id="top">
+  <h1 class="sr-only">루씨엘 브넬헤어 — LUCIEL VENEL HAIR</h1>
+
+  <!-- HERO SLIDER -->
+  <!-- HERO · 2026 WINTER LOOKBOOK (3컷 윈터 룩북 통배너 · C안) -->
+  <section class="hero" id="hero" aria-label="루씨엘 브넬헤어 2026 윈터 룩북">
+    <div class="hero-curtain" aria-hidden="true">
+      <span class="curtain-half is-top"></span>
+      <span class="curtain-half is-bottom"></span>
+      <i class="curtain-line"></i>
+    </div>
+    <div class="hero-sets" id="heroSets">
+      <div class="hero-set is-active">
+        <figure><img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 — 크림 니트 모델" width="960" height="1219" fetchpriority="high"></figure>
+        <figure><img src="assets/collection/look-05.webp" alt="롱 웨이브 — 크림 니트 모델" width="960" height="1262"></figure>
+        <figure><img src="assets/collection/look-08.webp" alt="단발 태슬 보브 — 화이트 탑 모델" width="960" height="1245"></figure>
+      </div>
+      <div class="hero-set">
+        <figure><img src="assets/collection/look-03.webp" alt="롱 레이어드 스트레이트 — 화이트 탑 모델" width="960" height="1192" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-09.webp" alt="롱 레이어드 — 블랙 립 탑 모델" width="960" height="1252" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-02.webp" alt="브라운 웨이브 뒷모습 모델" width="960" height="1131" loading="lazy"></figure>
+      </div>
+      <div class="hero-set">
+        <figure><img src="assets/collection/look-04.webp" alt="중단발 레이어드 — 화이트 가디건 모델" width="960" height="1257" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-06.webp" alt="롱 히피펌 — 라벤더 니트 모델" width="960" height="1218" loading="lazy"></figure>
+        <figure><img src="assets/collection/look-07.webp" alt="미디엄 웨이브 펌 — 블랙 슬리브리스 모델" width="960" height="1219" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-kicker">LUCIEL VENEL HAIR · 13 SALONS</p>
+      <h2 class="hero-title">2026 WINTER <span class="hero-title-x">LOOKBOOK</span></h2>
+      <p class="hero-motto" data-split>기장 추가 없는 1:1 책임 시술.</p>
+      <div class="hero-cta">
+        <button class="btn btn--line" type="button" id="heroNear">가까운 매장 찾기</button>
+        <a class="btn btn--rose hero-btn--shimmer" href="#store" id="heroBook">예약하기</a>
+      </div>
+    </div>
+    <div class="hero-bars" id="heroBars" role="tablist" aria-label="룩북 세트 선택">
+      <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="룩북 1번째 세트"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="룩북 2번째 세트"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="룩북 3번째 세트"></button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec sec--stone" id="about">
+    <div class="wrap">
+      <div class="about-head reveal">
+        <p class="kicker kicker--center">About — 01</p>
+        <h2 class="h-kr">한 사람의 머리결을,<br>끝까지 봅니다.</h2>
+        <p class="lead">루씨엘 브넬헤어는 헤어와 뷰티의 오랜 노하우를 담아 탄생한 살롱입니다. 2018년 첫 살롱을 시작으로, 전국 13개 살롱이 기장 추가 없는 1:1 시술과 같은 기준으로 손님을 맞습니다.</p>
+      </div>
+
+      <div class="about-grid">
+        <figure class="about-emblem reveal">
+          <img src="assets/logo/emblem-circle.png" alt="LUCIEL VENEL 엠블럼" width="766" height="767" loading="lazy">
+          <figcaption>LUCIEL VENEL — Est. 2018</figcaption>
+        </figure>
+        <div class="about-body reveal">
+          <p>유행하는 스타일을 그대로 얹기보다, 지금의 모발에 가장 잘 맞는 선과 톤을 찾습니다. 인턴 없이 디자이너가 처음부터 끝까지 1:1로 책임지고 시술합니다.</p>
+          <p>기장과 숱에 따른 추가금 없이 안내된 금액 그대로 시술합니다. 살롱에서 쓰는 제품은 본사 브랜드 브넬(VENEL)이 직접 만들고, 시술로 완성한 결을 집에서도 같은 방식으로 이어갈 수 있도록 사용법까지 함께 안내합니다.</p>
+          <p class="sig">Professional Hair Salon — LUCIEL VENEL</p>
+        </div>
+      </div>
+
+      <div class="pillars reveal">
+        <div class="pillar">
+          <p class="num">01</p>
+          <p class="en">Consult</p>
+          <h3>상담이 먼저</h3>
+          <p>모발과 두피를 확인한 뒤, 필요한 시술만 제안합니다. 무리한 시술은 권하지 않습니다.</p>
+        </div>
+        <div class="pillar">
+          <p class="num">02</p>
+          <p class="en">Product</p>
+          <h3>본사가 만드는 제품</h3>
+          <p>살롱에서 쓰는 제품을 본사가 직접 만듭니다. 시술과 홈케어가 같은 결로 이어집니다.</p>
+        </div>
+        <div class="pillar">
+          <p class="num">03</p>
+          <p class="en">Standard</p>
+          <h3>같은 기준</h3>
+          <p>청결, 제품 관리, 상담 방식까지 전국 살롱이 같은 기준으로 운영합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS · 2026 ANNUAL PERFORMANCE (01 ABOUT 아래) -->
+  <section class="facts" id="facts" aria-label="루씨엘 브넬헤어 2026년 기준 지표">
+    <div class="wrap">
+      <p class="kicker kicker--center">LUCIEL VENEL — 2026</p>
+      <ul class="facts-grid" id="factsGrid">
+        <li><b data-countup>22,629<small>개</small></b><span>네이버 방문자 리뷰</span></li>
+        <li><b>13</b><span>Salons</span></li>
+        <li><b>2018</b><span>Since</span></li>
+        <li><b>0<small>원</small></b><span>기장 추가</span></li>
+      </ul>
+      <p class="facts-note">2026년 12월 기준 · 전국 13개 살롱 네이버 플레이스 방문자 리뷰 합계 · 방배카페거리점 제외</p>
+    </div>
+  </section>
+
+  <!-- STATEMENT BAND -->
+  <section class="statement" aria-label="브랜드 문장">
+    <img src="assets/store/band-01.webp" alt="브넬 살롱 공간 — 매장 전경" width="1900" height="1425" loading="lazy">
+    <div class="statement-in reveal">
+      <p class="kicker kicker--center kicker--light">The Name</p>
+      <p class="big">VENEL</p>
+      <p class="line">건강하고 아름다운 뷰티 라이프 스타일로,<br>당신의 일상을 빛내보세요.</p>
+      <p class="sig">LUCIEL VENEL — Professional Hair Salon</p>
+    </div>
+  </section>
+
+  <!-- SALON -->
+  <section class="sec" id="salon">
+    <div class="wrap">
+      <div class="salon-head reveal">
+        <div>
+          <p class="kicker">Salon — 02</p>
+          <h2 class="display h-sm">Spaces of LUCIEL VENEL</h2>
+        </div>
+        <p class="side lead">매장마다 구조와 분위기는 다르지만, 손님을 맞는 방식과 시술의 기준은 같습니다. 브넬 살롱이 함께 쓰는 공간의 결을 담았습니다.</p>
+      </div>
+
+      <div class="salon-mosaic">
+        <div class="sm-row sm-row--a">
+          <figure class="sm-item reveal">
+            <img src="assets/store/salon-01.webp" alt="브넬 살롱 공간 — 대리석 카운터" width="1200" height="1600" loading="lazy">
+            <figcaption class="sm-cap"><b>Salon Space</b><span>Counter</span></figcaption>
+          </figure>
+          <figure class="sm-item reveal">
+            <img src="assets/store/salon-02.webp" alt="브넬 살롱 공간 — 시술 홀 전경" width="1200" height="900" loading="lazy">
+            <figcaption class="sm-cap"><b>Salon Space</b><span>Hall</span></figcaption>
+          </figure>
+          <figure class="sm-item reveal">
+            <img src="assets/store/salon-05.webp" alt="브넬 살롱 공간 — 샹들리에와 거울" width="1200" height="1600" loading="lazy">
+            <figcaption class="sm-cap"><b>Salon Space</b><span>Detail</span></figcaption>
+          </figure>
+        </div>
+        <div class="sm-row sm-row--b">
+          <figure class="sm-item reveal">
+            <img src="assets/store/salon-03.webp" alt="브넬 살롱 공간 — 시술 좌석" width="1200" height="1200" loading="lazy">
+            <figcaption class="sm-cap"><b>Salon Space</b><span>Station</span></figcaption>
+          </figure>
+          <figure class="sm-item reveal">
+            <img src="assets/store/salon-04.webp" alt="브넬 살롱 공간 — 라운지와 창가" width="1200" height="900" loading="lazy">
+            <figcaption class="sm-cap"><b>Salon Space</b><span>Lounge</span></figcaption>
+          </figure>
+          <figure class="sm-item reveal">
+            <img src="assets/store/salon-06.webp" alt="브넬 살롱 공간 — 샴푸 스테이션" width="1200" height="900" loading="lazy">
+            <figcaption class="sm-cap"><b>Salon Space</b><span>Shampoo</span></figcaption>
+          </figure>
+        </div>
+        <figure class="sm-item sm-wide reveal">
+          <img class="img-facade" src="assets/store/facade-night.webp" alt="브넬 살롱 공간 — 야간 외관" width="1400" height="1050" loading="lazy">
+          <figcaption class="sm-cap"><b>Salon Space</b><span>Facade</span></figcaption>
+        </figure>
+      </div>
+      <p class="quiet salon-note">사진은 브넬 본사가 함께 쓰는 살롱 공간입니다. 일부 매장은 리뉴얼로 분위기가 달라질 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="sec sec--stone" id="collection">
+    <div class="wrap">
+      <div class="coll-head reveal">
+        <p class="kicker kicker--center">Collection — 03</p>
+        <h2 class="display h-sm">Winter Collection</h2>
+        <p class="lead">겨울의 표정을 담은 아홉 가지 헤어. 루씨엘 브넬헤어가 제안하는 2026 윈터 컬렉션입니다.</p>
+      </div>
+
+      <div class="coll-tabs reveal" id="collTabs" role="tablist" aria-label="컬렉션 분류">
+        <button type="button" class="coll-tab is-active" data-cat="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="coll-tab" data-cat="cut" role="tab" aria-selected="false">Cut</button>
+        <button type="button" class="coll-tab" data-cat="wave" role="tab" aria-selected="false">Wave</button>
+        <button type="button" class="coll-tab" data-cat="color" role="tab" aria-selected="false">Color</button>
+      </div>
+
+      <div class="look-grid" id="lookGrid">
+        <figure class="look reveal" data-cat="wave"><img src="assets/collection/look-01.webp" alt="긴머리 레이어드 C컬 — 크림 니트 모델" width="960" height="1219" loading="lazy"><figcaption class="look-cap"><b>Layered C-Curl</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="color wave"><img src="assets/collection/look-02.webp" alt="브라운 웨이브 뒷모습 모델" width="960" height="1131" loading="lazy"><figcaption class="look-cap"><b>Milk Brown Wave</b><span>Color</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-03.webp" alt="롱 레이어드 스트레이트 — 화이트 탑 모델" width="960" height="1192" loading="lazy"><figcaption class="look-cap"><b>Long Layer Straight</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-04.webp" alt="중단발 레이어드 — 화이트 가디건 모델" width="960" height="1257" loading="lazy"><figcaption class="look-cap"><b>Medium Layer</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="color wave"><img src="assets/collection/look-05.webp" alt="롱 웨이브 — 크림 니트 모델" width="960" height="1262" loading="lazy"><figcaption class="look-cap"><b>Winter Long Wave</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="wave"><img src="assets/collection/look-06.webp" alt="롱 히피펌 — 라벤더 니트 모델" width="960" height="1218" loading="lazy"><figcaption class="look-cap"><b>Hippie Perm</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="wave"><img src="assets/collection/look-07.webp" alt="미디엄 웨이브 펌 — 블랙 슬리브리스 모델" width="960" height="1219" loading="lazy"><figcaption class="look-cap"><b>Medium Wave Perm</b><span>Wave</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-08.webp" alt="단발 태슬 보브 — 화이트 탑 모델" width="960" height="1245" loading="lazy"><figcaption class="look-cap"><b>Tassel Bob</b><span>Cut</span></figcaption></figure>
+        <figure class="look reveal" data-cat="cut"><img src="assets/collection/look-09.webp" alt="롱 레이어드 — 블랙 립 탑 모델" width="960" height="1252" loading="lazy"><figcaption class="look-cap"><b>Soft Long Layer</b><span>Cut</span></figcaption></figure>
+      </div>
+      <p class="quiet coll-note">2026 윈터 컬렉션 · 루씨엘 브넬헤어 룩북</p>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section class="service" id="service">
+    <div class="wrap svc-in">
+      <div class="svc-left">
+        <p class="kicker kicker--light">Service — 04</p>
+        <h2 class="display h-sm svc-h">What We Do</h2>
+        <p class="svc-lead">같은 커트라도 모발 상태에 따라 방법이 달라집니다. 루씨엘 브넬헤어는 시술 전 두피와 모발 확인을 가장 중요한 단계로 봅니다.</p>
+        <ul class="svc-list" id="svcList">
+          <li class="svc-item is-active" tabindex="0" data-img="assets/collection/look-08.webp" data-cat="Cut" data-name="Cut">
+            <span class="n">01</span>
+            <div><h3>커트 <em>Cut</em></h3><p>기장과 숱, 얼굴선을 먼저 봅니다. 자라도 손질이 편한 선으로 다듬습니다. 디자인컷 기준가입니다.</p><p class="svc-price">기준가 15,000원~</p></div>
+            <span class="plus" aria-hidden="true"></span>
+          </li>
+          <li class="svc-item" tabindex="0" data-img="assets/collection/look-06.webp" data-cat="Perm" data-name="Perm">
+            <span class="n">02</span>
+            <div><h3>펌 <em>Perm</em></h3><p>모발 상태에 따라 가능한 컬과 약제를 정합니다. 일반펌 기준가이며 셋팅·매직은 55,000원~입니다.</p><p class="svc-price">기준가 44,000원~</p></div>
+            <span class="plus" aria-hidden="true"></span>
+          </li>
+          <li class="svc-item" tabindex="0" data-img="assets/collection/look-02.webp" data-cat="Color" data-name="Color">
+            <span class="n">03</span>
+            <div><h3>컬러 <em>Color</em></h3><p>새치와 톤을 함께 보고, 원하는 밝기까지 상담합니다. 뿌리 염색 기준가이며 전체 염색은 55,000원~입니다.</p><p class="svc-price">기준가 33,000원~</p></div>
+            <span class="plus" aria-hidden="true"></span>
+          </li>
+          <li class="svc-item" tabindex="0" data-img="assets/collection/look-01.webp" data-cat="Clinic" data-name="Clinic">
+            <span class="n">04</span>
+            <div><h3>클리닉 <em>Clinic</em></h3><p>상한 모발에는 필요한 관리만 골라 진행합니다. 브넬 클리닉으로 시술 후 손상을 정리합니다.<span class="svc-desc2">케라틴 스페셜 · CMC 풀케어 · 딥레이어 · 신데렐라 클리닉</span></p><p class="svc-price">기준가 22,000원~</p></div>
+            <span class="plus" aria-hidden="true"></span>
+          </li>
+          <li class="svc-item" tabindex="0" data-img="assets/collection/look-03.webp" data-cat="Scalp" data-name="Scalp Care">
+            <span class="n">05</span>
+            <div><h3>두피 케어 <em>Scalp</em></h3><p>두피 타입에 맞춰 각질과 유분을 정리합니다.<span class="svc-desc2">전 매장 AI 두피 진단기로 두피 상태를 먼저 확인하고, 진단 결과에 맞춰 스켈프 케어를 진행합니다.</span></p><p class="svc-price">기준가 33,000원~</p></div>
+            <span class="plus" aria-hidden="true"></span>
+          </li>
+        </ul>
+        <p class="svc-note">기준가는 기장 추가 없이 안내하며, 시술 항목과 금액은 매장별로 다를 수 있습니다. 예약 전 매장에 확인해 주세요.</p>
+      </div>
+      <div class="svc-media" aria-hidden="true">
+        <div class="svc-frame" id="svcFrame">
+          <img id="svcImg" src="assets/collection/look-08.webp" alt="" width="960" height="1245">
+          <div class="cap"><b id="svcName">Cut</b><span>LUCIEL VENEL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENEL PRODUCT -->
+  <section class="sec" id="product">
+    <div class="wrap">
+      <div class="prod-head reveal">
+        <div>
+          <p class="kicker">Professional Product — 05</p>
+          <h2 class="display h-sm">VENEL</h2>
+          <p class="prod-lead">루씨엘 브넬헤어 살롱이 시술에 쓰는 제품은 본사 브랜드 <b>브넬(VENEL)</b>이 직접 만듭니다. 헤어와 뷰티의 오랜 노하우를 담은 프로페셔널 코스메틱으로, 매장에서의 관리를 집에서도 같은 결로 이어갈 수 있습니다.</p>
+        </div>
+        <a class="btn btn--ink" href="https://venel.co.kr" target="_blank" rel="noopener">VENEL 공식몰</a>
+      </div>
+
+      <div class="prod-grid">
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=84" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/84.webp" alt="데미지 케어 클리닉 샴푸 1000ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">데미지 케어 클리닉 샴푸</span><span class="p-meta">1000ml · <b>32,900원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=20" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/20.webp" alt="데미지 케어 애씨드 샴푸 1000ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">데미지 케어 애씨드 샴푸</span><span class="p-meta">1000ml · <b>30,900원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=98" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/98.webp" alt="LPP 클리닉 헤어팩 1000ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">LPP 클리닉 헤어팩</span><span class="p-meta">1000ml · <b>35,200원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=76" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/76.webp" alt="CLPP 원 클리닉 1000ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">CLPP 원 클리닉</span><span class="p-meta">1000ml · <b>65,900원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=121" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/121.webp" alt="오일 플렉스 200ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">오일 플렉스</span><span class="p-meta">200ml · <b>24,800원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=172" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/172.webp" alt="폴리쉬 오일 120ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">폴리쉬 오일</span><span class="p-meta">120ml · <b>28,000원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=11" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/11.webp" alt="디디 노워시 트리트먼트 180ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">디디 노워시 트리트먼트</span><span class="p-meta">180ml · <b>17,500원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=54" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/54.webp" alt="원픽 볼륨 컬링 에센스 150ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">원픽 볼륨 컬링 에센스</span><span class="p-meta">150ml · <b>14,200원</b></span></span><span class="p-go">View</span></span>
+        </a>
+        <a class="p-card reveal" href="https://venel.co.kr/product/detail.html?product_no=175" target="_blank" rel="noopener">
+          <span class="p-thumb"><img src="assets/products/175.webp" alt="스타일링 매트 왁스 100ml" width="560" height="560" loading="lazy"></span>
+          <span class="p-info"><span><span class="p-name">스타일링 매트 왁스</span><span class="p-meta">100ml · <b>16,500원</b></span></span><span class="p-go">View</span></span>
+        </a>
+      </div>
+
+      <div class="prod-note reveal">
+        <p class="quiet">가격은 브넬 공식몰 판매가 기준입니다 (2026년 12월). 매장 판매 구성은 매장에 문의해 주세요.</p>
+        <a class="link-u" href="https://venel.co.kr" target="_blank" rel="noopener">제품 전체 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="voice" id="voice" aria-label="손님 리뷰">
+    <div class="voice-bg" aria-hidden="true">
+      <img src="assets/store/salon-01.webp" alt="" width="1200" height="1600" loading="lazy">
+    </div>
+    <div class="wrap voice-in">
+      <p class="kicker kicker--center kicker--light">Voice — 06</p>
+      <h2 class="display h-sm voice-h">Voice of Guests</h2>
+      <p class="voice-sum"><b>네이버 리뷰 22,629개</b> <span>· 전국 13개 지점 방문자 리뷰</span></p>
+
+      <div class="v-marquee" id="vMarquee" role="group" aria-label="손님 리뷰가 흐르는 띠">
+        <div class="v-track" id="vTrack">
+          <figure class="vc-card">
+            <blockquote class="vc-q">“오랜만에 펌 했는데 너무 마음에 들어요! 🥰 원하는 스타일에 맞춰 꼼꼼하게 상담해 주시고, 시술도 정성스럽게 해주셔서 정말 만족합니다. 진짜 컬이 안나오는 머리결인데 ㅠㅠ 다른곳에서 시술했을때는 금방풀리기도 하더라고여. 오늘은 컬도 자연스럽게 잘 나왔고 머리 분위기가 한층 예뻐진 것 같아요. 시술 내내 편안하게 해주셔서 감사해요. 다음에도 꼭 방문할게요! ❤️”</blockquote>
+            <figcaption class="vc-meta"><b>초지점</b><span>2026.12.05</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“미용실 유목민... 바로 접니다. 미용실 가고 싶어서 찾다가 집이랑 멀지 않고 후기도 괜찮아서 방문했는데 오랜만에 너무 괜찮은 곳을 찾은 거 같아요! 채윤 실장님한테 매직 셋팅펌 받았는데, 제가 설명을 잘 못했는데도 원하는 스타일로 해주셔서 너무너무 맘에 들어요 ㅎㅎ 할인 기간이라 비싼 시술 가성비 좋게 받은 거 같습니다! 다음에 또 오고 싶어요!”</blockquote>
+            <figcaption class="vc-meta"><b>안산중앙점</b><span>2026.11.28</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“예약없이 급하게 가게 되었는데도 넘친절하게 잘해주셨어요 평상시 아이머리만하다가 저는 처음 해본건데 너무 제 요구사항에 대해 디테일하게 잘 짚어서 재차 확인하시고 커트해주셨어요 예약손님들 있으신 사이에 해주시면서도 허투루 하지 않으시고 꼼꼼하게 해주신 부분이 인상깊었어요!”</blockquote>
+            <figcaption class="vc-meta"><b>분평점</b><span>2026.12.08</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“쿨블랙했는데 너무 맘에들어요! 염색도 너무 잘 나오고 클리닉도 같이 했는데 결과가 정말 좋아요 이렇게 머리 부드럽게 빗기는게 얼마만인지 모르겠어요! 알렉스 실장님 너무 친절하시구 꼼꼼하게 시술해주십니다 감사합니다◡̈ 다음에 또 방문할게요!”</blockquote>
+            <figcaption class="vc-meta"><b>청대점</b><span>2026.12.16</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“남자아이 둘 커트했어요~ 손이 빠르셔서 빠르게 커트하고 왔네요^^ 둘 다 깔끔하고 예뻐졌어요ㅎㅎ 감사합니다~~”</blockquote>
+            <figcaption class="vc-meta"><b>주성점</b><span>2026.11.18</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“집근처라 가까워서 예약했는데 뿌염은 처음 해봤지만 손이 정말 빠르고 꼼꼼 하게 시술해주셨어요 전체 염색도 기장 추가 없이 써있는 금액 그대로라고 하셔서 가성비 완전 좋더라구요 나중에 전체염색도 하러 갈게요오 그리고 리뷰 서비스로 평소 써보고 싶었던 제품 받아서 넘 좋아용 ㅎㅎㅎ”</blockquote>
+            <figcaption class="vc-meta"><b>금천점</b><span>2026.11.18</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“청주 미용실 갈거면 브넬헤어 진실장님께 받아야합니다!! 완전 잘하시구 머리 할 때마다 진실장님께 받는데 항상 만족하구 손상모였는데 진짜 머릿결도 좋아지고 어떻게 관리하는지 자세히 알려주셔서 너뮤 만족이었습니당 감사합니다 쌤🫶”</blockquote>
+            <figcaption class="vc-meta"><b>성안점</b><span>2026.12.13</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“20인치 했습니다! 사장님 정말 친절하시고 중간중간 불편한 점, 아픈 부분 없는지 계속 확인해 주십니다😆 원하는 스타일이랑 두상에 관한 고민도 듣자마자 더 나은 방향대로 해주셔서 너무 만족스럽습니다!!! 리터치 하러 또 올거에요 감사합니다🩷🩷🫳🫳”</blockquote>
+            <figcaption class="vc-meta"><b>가경점</b><span>2026.12.11</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“너무 오랜만에 마음에 쏙 드는 레이어드 펌 했어요 ㅎㅅㅎ 디자이너님 너무너무 친절하시고 꼼꼼하셔서 진짜루 편안하고 좋았어요😊☺️😊 다음에도 머리하러 꼭꼭 갈게요 !! 감사합니다 💗⭐️🎀”</blockquote>
+            <figcaption class="vc-meta"><b>동성로점</b><span>2026.12.17</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“장발인데 기장 추가 없이 매직할 수 있어서 좋아요! 손 엄청 빠르셔서 금방 했어요 염색모인데도 매직 깔끔하게 잘 해주셨어요”</blockquote>
+            <figcaption class="vc-meta"><b>경북대북문점</b><span>2026.12.04</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“머리가 너무 많이 길어서 한달만에 다시 방문 했숩니당!! 머리 할 때마다 저희 어머니한테도 머리스타일 보여드리면서 우진 실장님 실력 너무 좋으시다고 말씀드렸었는데, 대구 놀러 오신김에 어머니와 함께 방문했어요ㅎㅎ 저는 하고싶은 머리스타일 사진 들고 가서 내밀었는데 진짜 똑같이 만들어 주셨어요😍 말해뭐해 너무 이쁘고 맘에 쏙 들었어요😭 저희 어머니는 앞머리 숱도 적고 모발이 약해 머리가 자꾸 가라앉는 스타일여서 고민을 많이 했는데 실장님께서 히피펌을 추천해주셨어요!! 어머니께서 히피펌 첨 해보셨는데 진~~~짜 맘에 쏙 드신다며 너무 만족해하십니다☺️ 이때까지 한 머리중에 최고로 맘에 드신대요!!! 머리도 풍성해 보이면서 볼륨도 생생하게 살아있어요👍🏻 어머니께서 머리스타일 만족해하시면서 너무 행복해하시는 모습 보니 저도 기분이 넘 좋네여😍 담에 또 갈게용~!! 이쁘게 해주셔서 너무 감사드리고 고생 많으셨습니당💓”</blockquote>
+            <figcaption class="vc-meta"><b>서부정류장점</b><span>2026.12.06</span></figcaption>
+          </figure>
+          <figure class="vc-card">
+            <blockquote class="vc-q">“설아실장님께서 머리 해주시는 동안 세심함이 정말 돋보였어요. 중간중간 불편한 점 없는지 계속 확인해 주시고, 시술 내용도 알기 쉽게 차근차근 설명해 주셔서 머무는 내내 대접받는 느낌이었습니다. 손길도 섬세하시고 결과도 만족스러워 다음에도 꼭 다시 방문할게요!”</blockquote>
+            <figcaption class="vc-meta"><b>대실역점</b><span>2026.11.05</span></figcaption>
+          </figure>
+
+        </div>
+      </div>
+      <p class="v-hint">카드를 누르면 잠시 멈춥니다</p>
+    </div>
+    <p class="voice-note">네이버 플레이스에 남겨주신 방문자 리뷰를 그대로 옮겼습니다 (2026년 12월 21일 확인).</p>
+  </section>
+
+  <!-- STORE -->
+  <section class="sec" id="store">
+    <div class="wrap">
+      <div class="store-head reveal">
+        <div>
+          <p class="kicker">Store — 07</p>
+          <h2 class="display h-sm">Find a Salon</h2>
+        </div>
+        <p class="side lead">네이버 플레이스에서 확인한 루씨엘 브넬헤어 매장 <b id="storeTotal">13</b>곳입니다. 지역을 고르거나 매장 이름으로 찾아보세요.</p>
+      </div>
+
+      <div class="filters reveal">
+        <div class="field">
+          <label class="sr-only" for="fSido">시·도</label>
+          <select id="fSido"><option value="">시·도 전체</option></select>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="fGugun">시·군·구</label>
+          <select id="fGugun"><option value="">시·군·구 전체</option></select>
+        </div>
+        <div class="field field--search">
+          <label class="sr-only" for="fQuery">매장 검색</label>
+          <input type="search" id="fQuery" placeholder="매장명이나 주소로 검색 (예: 청주 · 동성로)">
+        </div>
+      </div>
+
+      <div class="near-row">
+        <button class="btn btn--ink near-btn" type="button" id="nearBtn">내 위치로 찾기</button>
+        <span class="near-status" id="nearStatus" role="status" aria-live="polite">현재 위치를 허용하면 가까운 매장부터 보여드립니다.</span>
+      </div>
+
+      <p class="count" id="storeCount" aria-live="polite"></p>
+      <div class="stores" id="storeList"></div>
+      <p class="empty" id="storeEmpty" hidden>조건에 맞는 매장이 없습니다. 다른 지역을 선택해 보세요.</p>
+      <div class="more" id="moreWrap" hidden><button class="btn btn--ink btn--sm" type="button" id="moreBtn">매장 더 보기</button></div>
+      <p class="quiet store-note">매장 정보는 네이버 플레이스 기준(2026년 12월 21일)이며, 영업시간과 예약 가능 여부는 매장 사정에 따라 달라질 수 있습니다.</p>
+      <p class="quiet store-note2">· 방배카페거리점은 네이버 플레이스에 등록되어 있지 않아 공공데이터·Google 지도 정보 기준으로 안내합니다.<br>· 공식 13개 지점 중 신불당점(천안)은 2026년 8월 <a href="https://iedeblanc.pages.dev/store/sinbuldang/" target="_blank" rel="noopener">아이드블랑 신불당점</a>으로 브랜드 전환되었습니다.<br>· 안산중앙점은 2026년 4월에 새로 문을 연 지점입니다.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT — 비공개 고객문의 -->
+  <section class="sec sec--stone contact" id="contact">
+    <div class="wrap">
+      <div class="ct-grid">
+        <div class="ct-intro reveal">
+          <p class="kicker">Contact — 08</p>
+          <h2 class="display h-sm ct-title">Tell us,<br>privately</h2>
+          <p class="ct-kr">불편했던 일도, 궁금한 점도<br>비공개로 접수합니다.</p>
+          <p class="ct-lead">루씨엘 브넬헤어 매장 이용 중 불편을 겪으셨거나 시술·예약에 대해 궁금한 점이 있다면 아래 문의로 남겨 주세요. 접수된 내용은 <b>본사 담당자만</b> 확인하며, 다른 방문객에게는 공개되지 않습니다.</p>
+          <ul class="ct-points">
+            <li>
+              <span class="n">01</span>
+              <div><b>모든 문의 비공개 접수</b><p>작성하신 문의는 게시판에 노출되지 않으며, 본사 담당자만 열람합니다.</p></div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div><b>확인 후 연락처로 회신</b><p>내용을 확인한 뒤 남겨 주신 휴대폰 번호 또는 이메일로 연락드립니다.</p></div>
+            </li>
+          </ul>
+          <p class="ct-alt"><small>전화 상담이 편하시다면</small> <a href="tel:15779111">1577-9111</a></p>
+        </div>
+
+        <div class="ct-card reveal">
+          <div class="ct-card-head">
+            <p class="ct-card-en">Private Inquiry</p>
+            <h3>고객 문의 · 불편 접수</h3>
+            <p class="ct-priv">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+              <span>모든 문의는 비공개로 접수되며 본사 담당자만 확인합니다.</span>
+            </p>
+          </div>
+
+          <form class="ct-form" id="contactForm" novalidate>
+            <div class="ct-f ct-f--full" data-field="type">
+              <span class="ct-label" id="ctTypeLabel">문의 유형 <span class="req">*</span></span>
+              <div class="ct-types" role="radiogroup" aria-labelledby="ctTypeLabel">
+                <label class="ct-type"><input type="radio" name="ctype" value="매장 불편사항"><span>매장 불편사항</span></label>
+                <label class="ct-type"><input type="radio" name="ctype" value="시술·서비스 문의"><span>시술·서비스 문의</span></label>
+                <label class="ct-type"><input type="radio" name="ctype" value="예약·매장 이용"><span>예약·매장 이용</span></label>
+                <label class="ct-type"><input type="radio" name="ctype" value="가맹·제휴 문의"><span>가맹·제휴 문의</span></label>
+              </div>
+              <p class="ct-err" id="errType">문의 유형을 선택해 주세요.</p>
+            </div>
+
+            <div class="ct-f" data-field="store">
+              <label class="ct-label" for="ctStore">방문 지점 <span class="req">*</span></label>
+              <div class="ct-sel">
+                <select class="ct-select" id="ctStore" name="store">
+                  <option value="">지점을 선택해 주세요</option>
+                  <option value="본사/기타">본사/기타</option>
+                </select>
+              </div>
+              <p class="ct-err" id="errStore">방문하신 지점을 선택해 주세요.</p>
+            </div>
+
+            <div class="ct-f" data-field="date">
+              <label class="ct-label" for="ctDate">방문일 <span class="opt">선택</span></label>
+              <input class="ct-input" type="date" id="ctDate" name="date">
+            </div>
+
+            <div class="ct-f" data-field="name">
+              <label class="ct-label" for="ctName">작성자 성함 <span class="req">*</span></label>
+              <input class="ct-input" type="text" id="ctName" name="name" maxlength="40" autocomplete="name" placeholder="성함을 입력해 주세요">
+              <p class="ct-err" id="errName">성함을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f" data-field="contact">
+              <label class="ct-label" for="ctContact">연락처 <span class="req">*</span><span class="opt">휴대폰 번호 또는 이메일</span></label>
+              <input class="ct-input" type="text" id="ctContact" name="contact" maxlength="80" placeholder="예: 010-1234-5678 또는 이메일">
+              <p class="ct-err" id="errContact">휴대폰 번호 또는 이메일을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f ct-f--full" data-field="title">
+              <label class="ct-label" for="ctTitle">문의 제목 <span class="req">*</span></label>
+              <input class="ct-input" type="text" id="ctTitle" name="title" maxlength="100" placeholder="한 줄로 요약해 주세요">
+              <p class="ct-err" id="errTitle">제목을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f ct-f--full" data-field="body">
+              <label class="ct-label" for="ctBody">문의 · 불편 내용 <span class="req">*</span></label>
+              <textarea class="ct-textarea" id="ctBody" name="body" rows="5" maxlength="3000" placeholder="불편을 겪으신 상황, 방문 일시, 담당자 등 구체적으로 적어 주시면 확인에 도움이 됩니다."></textarea>
+              <p class="ct-err" id="errBody">문의 내용을 입력해 주세요.</p>
+            </div>
+
+            <div class="ct-f ct-f--full" data-field="agree">
+              <div class="ct-agree-box">
+                <label class="ct-agree">
+                  <input type="checkbox" id="ctAgree" name="agree">
+                  <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span>
+                </label>
+                <a class="ct-priv-go" href="privacy/">안내 보기 — 개인정보처리방침</a>
+                <details class="ct-priv-more">
+                  <summary>개인정보 수집·이용 안내 보기</summary>
+                  <ul>
+                    <li><b>수집·이용 목적</b> — 고객 문의 및 불편사항 접수·확인·회신</li>
+                    <li><b>수집 항목</b> — 성함, 연락처(휴대폰 번호 또는 이메일), 방문 지점, 방문일, 문의 내용</li>
+                    <li><b>보유·이용 기간</b> — 회신 완료 후 1년 (기간 경과 시 지체 없이 파기)</li>
+                    <li><b>동의 거부 권리</b> — 동의를 거부하실 수 있으며, 이 경우 문의 접수가 제한됩니다.</li>
+                    <li>모든 문의는 비공개로 접수되며 본사 담당자만 확인합니다.</li>
+                  </ul>
+                  <a class="ct-priv-go" href="privacy/">개인정보처리방침 전문 보기 →</a>
+                </details>
+              </div>
+              <p class="ct-err" id="errAgree">개인정보 수집·이용에 동의해 주세요.</p>
+            </div>
+
+            <p class="ct-form-err" id="ctFormErr" role="alert">접수에 실패했습니다. 잠시 후 다시 시도하시거나 1577-9111로 연락해 주세요.</p>
+
+            <div class="ct-f ct-f--full ct-actions">
+              <button class="btn btn--rose ct-btn" type="submit" id="ctSubmit"><span class="ct-spin" aria-hidden="true"></span><span class="ct-btn-label">비공개로 접수하기</span></button>
+              <p class="ct-footnote">접수된 문의는 본사 담당자만 확인합니다.<br>확인 후 남겨 주신 연락처로 회신드립니다.</p>
+            </div>
+          </form>
+
+          <div class="ct-done" id="contactDone" hidden tabindex="-1">
+            <div class="ct-done-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </div>
+            <p class="ct-done-en">Private Inquiry Received</p>
+            <h3>비공개로 정상 접수되었습니다.</h3>
+            <p>본사 담당자 확인 후 연락드리겠습니다.<br>접수하신 내용은 다른 방문객에게 공개되지 않습니다.</p>
+            <button type="button" class="btn btn--ink" id="ctReset">새 문의 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-bg" aria-hidden="true">
+      <img src="assets/store/salon-04.webp" alt="" width="1200" height="900" loading="lazy">
+    </div>
+    <div class="wrap visit-in">
+      <p class="kicker kicker--center kicker--light reveal">Visit — 09</p>
+      <h2 class="display h-sm visit-h reveal">Visit LUCIEL VENEL</h2>
+      <p class="visit-kr reveal">가까운 루씨엘 브넬헤어에서<br>상담부터 시작해 보세요.</p>
+      <p class="sub reveal">모발과 두피를 확인하고, 필요한 시술만 이야기해 보세요.</p>
+      <div class="visit-cta reveal">
+        <a class="btn btn--rose" href="#store">매장 찾기</a>
+        <a class="btn btn--line" href="#contact">고객 문의 접수</a>
+        <a class="btn btn--line" href="tel:15779111">1577-9111</a>
+      </div>
+      <p class="visit-sig">Professional Hair Salon · LUCIEL VENEL HAIR</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-legal">
+      <a class="foot-legal-priv" href="privacy/">개인정보처리방침</a>
+      <a class="foot-legal-sub" href="careers/">디자이너 채용</a>
+      <a class="foot-legal-sub" href="franchise/">가맹·제휴 문의</a>
+    </div>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img class="emblem" src="assets/logo/emblem.png" alt="LUCIEL VENEL 엠블럼" width="662" height="624" loading="lazy">
+        <p>헤어와 뷰티의 오랜 노하우를 담은 살롱. 전국 13개 살롱이 같은 기준으로 운영됩니다.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="#about">About</a>
+          <a href="#salon">Salon</a>
+          <a href="#collection">Collection</a>
+          <a href="#service">Service</a>
+          <a href="#product">Venel</a>
+          <a href="#store">Store</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="careers/">디자이너 채용</a>
+          <a href="franchise/">가맹·제휴 문의</a>
+          <a href="#contact">고객 문의 (비공개 접수)</a>
+          <a href="tel:15779111">대표전화 1577-9111</a>
+          <a href="https://venel.co.kr" target="_blank" rel="noopener">VENEL 공식몰</a>
+          <a href="#voice">손님 리뷰</a>
+          <a href="#top">맨 위로</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot-info">
+      <b>㈜베르보</b> <span>(BERVO Co.,Ltd.)</span> · 대표 이영주 · 사업자등록번호 <span>140-81-55476</span><br>
+      경기도 안산시 단원구 한양대학로 204 (고잔동) · 대표전화 <span>1577-9111</span> · 통신판매업신고 <span>2022-경기안산-1074</span>
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 LUCIEL VENEL HAIR. All rights reserved.</span>
+      <span>Professional Hair Salon</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="ghost" href="tel:15779111">전화</a>
+  <a class="ghost" href="#contact">문의하기</a>
+  <a class="primary" href="#store">매장 찾기</a>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 헤더 스크롤 상태 */
+  var head = document.getElementById("head");
+  function onScrollHead(){ if (head) head.classList.toggle("is-scrolled", window.scrollY > 8); }
+  onScrollHead();
+  window.addEventListener("scroll", onScrollHead, {passive:true});
+
+  /* 모바일 메뉴 */
+  var menuBtn = document.getElementById("menuBtn");
+  var mnav = document.getElementById("mnav");
+  var mnavClose = document.getElementById("mnavClose");
+  function setMenu(open){
+    if (!mnav) return;
+    mnav.classList.toggle("is-open", open);
+    mnav.setAttribute("aria-hidden", open ? "false" : "true");
+    if (menuBtn){
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    }
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function(){ setMenu(!mnav.classList.contains("is-open")); });
+  if (mnavClose) mnavClose.addEventListener("click", function(){ setMenu(false); });
+  if (mnav) mnav.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+
+  /* 등장 애니메이션 */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce.matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, {threshold:0.1, rootMargin:"0px 0px -5% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* ───── 히어로 룩북 (3컷 통배너 · 3세트 = 9컷 순환) ───── */
+  var sets = Array.prototype.slice.call(document.querySelectorAll("#hero .hero-set"));
+  var bars = Array.prototype.slice.call(document.querySelectorAll("#heroBars button"));
+  var cur = 0, heroTimer = 0, HERO_MS = 6000;
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function showSlide(i){
+    cur = (i + sets.length) % sets.length;
+    sets.forEach(function(s, k){ s.classList.toggle("is-active", k === cur); });
+    bars.forEach(function(b, k){
+      b.classList.toggle("is-active", k === cur);
+      b.setAttribute("aria-selected", k === cur ? "true" : "false");
+    });
+  }
+  function restartHero(){
+    clearInterval(heroTimer);
+    if (reduce.matches) return;
+    heroTimer = setInterval(function(){ showSlide(cur + 1); }, HERO_MS);
+  }
+  if (sets.length){
+    showSlide(0); restartHero();
+    bars.forEach(function(b, k){ b.addEventListener("click", function(){ showSlide(k); restartHero(); }); });
+    var heroEl = document.getElementById("hero");
+    if (heroEl){
+      heroEl.addEventListener("mouseenter", function(){ clearInterval(heroTimer); });
+      heroEl.addEventListener("mouseleave", restartHero);
+      var heroTx = 0;
+      heroEl.addEventListener("touchstart", function(e){ heroTx = e.changedTouches[0].clientX; }, {passive:true});
+      heroEl.addEventListener("touchend", function(e){
+        var dx = e.changedTouches[0].clientX - heroTx;
+        if (Math.abs(dx) > 40){ showSlide(cur + (dx < 0 ? 1 : -1)); restartHero(); }
+      }, {passive:true});
+    }
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) clearInterval(heroTimer); else restartHero();
+    });
+  }
+
+  /* ───── 컬렉션 필터 ───── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("#collTabs .coll-tab"));
+  var looks = Array.prototype.slice.call(document.querySelectorAll("#lookGrid .look"));
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      var cat = t.getAttribute("data-cat");
+      tabs.forEach(function(x){ x.classList.toggle("is-active", x === t); x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      looks.forEach(function(l){
+        var cats = (l.getAttribute("data-cat") || "").split(" ");
+        var show = (cat === "all") || (cats.indexOf(cat) > -1);
+        l.classList.toggle("is-hidden", !show);
+        if (show) l.classList.add("is-in");
+      });
+    });
+  });
+
+  /* ───── 데미 교육 지역 필터 ───── */
+  var eduTabs = Array.prototype.slice.call(document.querySelectorAll("#eduTabs .edu-tab"));
+  var eduCols = Array.prototype.slice.call(document.querySelectorAll("#eduCols .edu-col"));
+  eduTabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      var reg = t.getAttribute("data-region");
+      eduTabs.forEach(function(x){ x.classList.toggle("is-active", x === t); x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      eduCols.forEach(function(c){
+        var show = (reg === "all") || (c.getAttribute("data-region") === reg);
+        c.classList.toggle("is-hidden", !show);
+        if (show) c.classList.add("is-in");
+      });
+    });
+  });
+
+  /* ───── 서비스 이미지 스왑 ───── */
+  var svcItems = Array.prototype.slice.call(document.querySelectorAll("#svcList .svc-item"));
+  var svcImg = document.getElementById("svcImg");
+  var svcName = document.getElementById("svcName");
+  var svcFrame = document.getElementById("svcFrame");
+  function pickSvc(el){
+    if (!el || !svcImg) return;
+    if (el.classList.contains("is-active")) return;
+    svcItems.forEach(function(x){ x.classList.toggle("is-active", x === el); });
+    var src = el.getAttribute("data-img");
+    var name = el.getAttribute("data-name") || el.getAttribute("data-cat");
+    if (svcFrame) svcFrame.classList.add("is-swapping");
+    setTimeout(function(){
+      svcImg.src = src;
+      if (svcName) svcName.textContent = name;
+      if (svcFrame) svcFrame.classList.remove("is-swapping");
+    }, 180);
+  }
+  svcItems.forEach(function(el){
+    el.addEventListener("mouseenter", function(){ pickSvc(el); });
+    el.addEventListener("focus", function(){ pickSvc(el); });
+    el.addEventListener("click", function(){ pickSvc(el); });
+    el.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pickSvc(el); } });
+  });
+
+  /* ───── 리뷰 슬라이더 ───── */
+  var vSlides = Array.prototype.slice.call(document.querySelectorAll("#voiceSlides .v-slide"));
+  var vIdx = document.getElementById("vIdx");
+  var vCur = 0;
+  function showVoice(i){
+    if (!vSlides.length) return;
+    vCur = (i + vSlides.length) % vSlides.length;
+    vSlides.forEach(function(s, k){ s.classList.toggle("is-active", k === vCur); });
+    if (vIdx) vIdx.textContent = pad2(vCur + 1) + " / " + pad2(vSlides.length);
+  }
+  var vp = document.getElementById("vPrev"), vn = document.getElementById("vNext");
+  if (vp) vp.addEventListener("click", function(){ showVoice(vCur - 1); });
+  if (vn) vn.addEventListener("click", function(){ showVoice(vCur + 1); });
+  if (vSlides.length) showVoice(0);
+
+  /* ───── 매장 목록 ───── */
+  var listEl = document.getElementById("storeList");
+  var countEl = document.getElementById("storeCount");
+  var moreWrap = document.getElementById("moreWrap");
+  var moreBtn = document.getElementById("moreBtn");
+  var sidoEl = document.getElementById("fSido");
+  var gugunEl = document.getElementById("fGugun");
+  var qEl = document.getElementById("fQuery");
+  var emptyEl = document.getElementById("storeEmpty");
+  var STEP = 20;
+  var stores = [], filtered = [], shown = STEP;
+  var nearBtn = document.getElementById("nearBtn");
+  var nearStatus = document.getElementById("nearStatus");
+  var distanceSort = false;
+
+  function opt(v, label){ var o = document.createElement("option"); o.value = v; o.textContent = label; return o; }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtKm(m){
+    if (m == null) return "";
+    if (m < 950) return Math.max(10, Math.round(m / 10) * 10) + "m";
+    return (m / 1000).toFixed(m < 10000 ? 1 : 0) + "km";
+  }
+  function card(s){
+    var dist = (s.dist != null) ? '<p class="dist">내 위치에서 ' + esc(fmtKm(s.dist)) + '</p>' : '';
+    var acts = "";
+    if (s.bookingUrl) acts += '<a class="is-primary" href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">예약하기</a>';
+    if (s.phone) acts += '<a href="tel:' + esc(String(s.phone).replace(/[^0-9+]/g,"")) + '">전화</a>';
+    acts += '<a href="' + esc(s.placeUrl) + '" target="_blank" rel="noopener">플레이스</a>';
+    if (s.slug) acts += '<a class="is-detail" href="' + esc("store/" + s.slug + "/") + '">자세히 →</a>';
+    var tag = s.isNew ? ' <em class="s-new">NEW</em>' : '';
+    var rev = (s.review && s.review.count) ? '<p class="rev">네이버 방문자 리뷰 <b>' + Number(s.review.count).toLocaleString('ko-KR') + '</b>개</p>' : '';
+    return '<article class="s-card">'
+      + dist
+      + '<h3>' + esc(s.name) + tag + '</h3>'
+      + '<p class="addr">' + esc(s.address) + '</p>'
+      + '<p class="hrs">' + esc(s.hours) + '</p>'
+      + rev
+      + (s.phone ? '<p class="tel">' + esc(s.phone) + '</p>' : '')
+      + '<div class="acts">' + acts + '</div>'
+      + '</article>';
+  }
+  function render(){
+    if (!listEl) return;
+    var slice = filtered.slice(0, shown);
+    listEl.innerHTML = slice.map(card).join("");
+    countEl.innerHTML = (distanceSort ? "가까운 순 · " : "") + "매장 <b>" + filtered.length + "</b>곳"
+      + (filtered.length > slice.length ? " · " + slice.length + "곳 표시 중" : "");
+    if (emptyEl) emptyEl.hidden = filtered.length !== 0;
+    if (moreWrap) moreWrap.hidden = filtered.length <= shown;
+  }
+  function apply(){
+    var sido = sidoEl.value, gugun = gugunEl.value;
+    var q = (qEl.value || "").trim().toLowerCase();
+    filtered = stores.filter(function(s){
+      if (sido && s.sido !== sido) return false;
+      if (gugun && s.sigungu !== gugun) return false;
+      if (q){
+        var hay = (s.name + " " + s.address + " " + s.sigungu).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    if (distanceSort){
+      filtered.sort(function(a, b){
+        return (a.dist == null ? Infinity : a.dist) - (b.dist == null ? Infinity : b.dist);
+      });
+    }
+    shown = STEP;
+    render();
+  }
+  function fillGugun(){
+    var sido = sidoEl.value, keep = gugunEl.value;
+    gugunEl.innerHTML = "";
+    gugunEl.appendChild(opt("", "시·군·구 전체"));
+    var set = [];
+    stores.forEach(function(s){
+      if (sido && s.sido !== sido) return;
+      if (s.sigungu && set.indexOf(s.sigungu) === -1) set.push(s.sigungu);
+    });
+    set.sort(function(a,b){ return a.localeCompare(b, "ko"); });
+    set.forEach(function(g){ gugunEl.appendChild(opt(g, g)); });
+    if (keep && set.indexOf(keep) !== -1) gugunEl.value = keep;
+  }
+
+  if (listEl){
+    fetch("stores.json", {cache:"no-cache"}).then(function(r){
+      if (!r.ok) throw new Error("stores");
+      return r.json();
+    }).then(function(data){
+      stores = data.stores || [];
+      var sido = [];
+      stores.forEach(function(s){ if (sido.indexOf(s.sido) === -1) sido.push(s.sido); });
+      var order = ["서울","경기","인천","강원","충북","충남","세종","대전","전북","전남","광주","경북","경남","대구","부산","울산","제주"];
+      sido.sort(function(a,b){ return order.indexOf(a) - order.indexOf(b); });
+      sido.forEach(function(s){ sidoEl.appendChild(opt(s, s)); });
+      var total = document.getElementById("storeTotal");
+      if (total) total.textContent = stores.length;
+      fillGugun();
+      apply();
+      /* 매장 목록이 채워지며 페이지가 길어지므로, #contact 같은 아래쪽 앵커로 열었을 때 위치를 다시 맞춘다 */
+      if (location.hash.length > 1){
+        var anchor = document.getElementById(location.hash.slice(1));
+        if (anchor){
+          try { anchor.scrollIntoView({behavior:"instant", block:"start"}); }
+          catch (err) { anchor.scrollIntoView(true); }
+        }
+      }
+    }).catch(function(){
+      listEl.innerHTML = '<p class="empty">매장 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>';
+      if (countEl) countEl.textContent = "";
+      if (moreWrap) moreWrap.hidden = true;
+    });
+
+    sidoEl.addEventListener("change", function(){ fillGugun(); apply(); });
+    gugunEl.addEventListener("change", apply);
+    qEl.addEventListener("input", apply);
+    moreBtn.addEventListener("click", function(){ shown += STEP; render(); });
+
+    /* ── 내 위치로 찾기: 13개 지점 거리 계산 후 가까운 순 정렬 ── */
+    function haversine(lat1, lon1, lat2, lon2){
+      var R = 6371000, rad = Math.PI / 180;
+      var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+              + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+    function setStatus(msg, isErr){
+      if (!nearStatus) return;
+      nearStatus.textContent = msg || "";
+      nearStatus.classList.toggle("is-error", !!isErr);
+    }
+    function locate(){
+      if (!navigator.geolocation){
+        setStatus("이 브라우저에서는 위치 기능을 사용할 수 없습니다. 시·도와 시·군·구로 찾아 주세요.", true);
+        return;
+      }
+      if (nearBtn){ nearBtn.disabled = true; }
+      setStatus("현재 위치를 확인하는 중입니다…");
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var lat = pos.coords.latitude, lng = pos.coords.longitude;
+        stores.forEach(function(s){
+          s.dist = (typeof s.lat === "number" && typeof s.lng === "number")
+            ? haversine(lat, lng, s.lat, s.lng) : null;
+        });
+        distanceSort = true;
+        sidoEl.value = "";
+        qEl.value = "";
+        fillGugun();
+        apply();
+        if (nearBtn){ nearBtn.disabled = false; nearBtn.textContent = "내 위치로 다시 찾기"; }
+        setStatus("현재 위치에서 가까운 순으로 " + stores.length + "곳을 정렬했습니다.");
+        var sec = document.getElementById("store");
+        if (sec) sec.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "start"});
+      }, function(err){
+        if (nearBtn){ nearBtn.disabled = false; }
+        if (err && err.code === 1){
+          setStatus("위치 권한이 꺼져 있어 가까운 순으로 정렬하지 못했습니다. 주소창의 위치 권한을 ‘허용’으로 바꾼 뒤 다시 눌러 주세요.", true);
+        } else if (err && err.code === 3){
+          setStatus("위치 확인이 늦어지고 있습니다. 잠시 후 다시 눌러 주세요.", true);
+        } else {
+          setStatus("현재 위치를 확인하지 못했습니다. 잠시 후 다시 시도하거나 지역으로 찾아 주세요.", true);
+        }
+      }, {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000});
+    }
+    if (nearBtn) nearBtn.addEventListener("click", locate);
+    window.__idbLocate = locate;
+  }
+
+  /* 부드러운 앵커 이동 */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      setMenu(false);
+      t.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"start"});
+    });
+  });
+})();
+</script>
+
+<script>
+/* 비공개 고객 문의 폼 → Google Forms(formResponse)로 비공개 접수. 다른 방문객에게는 어떤 문의도 표시되지 않는다. */
+(function(){
+  "use strict";
+  var form = document.getElementById("contactForm");
+  if (!form) return;
+  var done = document.getElementById("contactDone");
+  var resetBtn = document.getElementById("ctReset");
+  var storeSel = document.getElementById("ctStore");
+  var submitBtn = document.getElementById("ctSubmit");
+  var formErr = document.getElementById("ctFormErr");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* 루씨엘 브넬헤어 전용 Google Form (아이드블랑 문의 양식과 별도 · 2026-12-21 생성) */
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScjsAsagxX863TqaGUqlSBETYsDrA2DpX34Cqu2KHKcDTyiYw/formResponse";
+  var ENTRY = {
+    brand: "entry.1330691450",
+    type: "entry.1300499584",
+    store: "entry.1037204907",
+    date: "entry.62992010",
+    name: "entry.1179094890",
+    contact: "entry.2084486863",
+    title: "entry.431880324",
+    body: "entry.1998447507",
+    agree: "entry.1815613508"
+  };
+  var BRAND_VALUE = "루씨엘 브넬헤어";
+  var AGREE_VALUE = "개인정보 수집·이용에 동의합니다";
+  var BUSY = false;
+  var submitLabel = submitBtn ? submitBtn.querySelector(".ct-btn-label") : null;
+
+  /* 제출 중/대기 상태 — 중복 제출 방지(disabled) + 로딩 스피너 + 보조기기 알림 */
+  function setSubmitting(on){
+    BUSY = !!on;
+    if (!submitBtn) return;
+    submitBtn.disabled = !!on;
+    submitBtn.classList.toggle("is-loading", !!on);
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    if (form) form.setAttribute("aria-busy", on ? "true" : "false");
+    var label = on ? "접수 중…" : "비공개로 접수하기";
+    if (submitLabel) submitLabel.textContent = label;
+    else submitBtn.textContent = label;
+  }
+
+  /* 방문 지점: stores.json 13개 지점을 '본사/기타' 앞에 채운다 */
+  if (storeSel){
+    fetch("stores.json", {cache:"no-cache"}).then(function(r){
+      if (!r.ok) throw new Error("stores");
+      return r.json();
+    }).then(function(data){
+      var last = storeSel.options[storeSel.options.length - 1];
+      (data.stores || []).forEach(function(s){
+        if (!s || !s.name) return;
+        var o = document.createElement("option");
+        o.value = s.name; o.textContent = s.name;
+        storeSel.insertBefore(o, last);
+      });
+    }).catch(function(){ /* 목록을 못 불러와도 '본사/기타'로 접수 가능 */ });
+  }
+
+  function field(name){ return form.querySelector('[data-field="' + name + '"]'); }
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function checkedType(){
+    var c = form.querySelector('input[name="ctype"]:checked');
+    return c ? c.value : "";
+  }
+  function looksLikeContact(s){
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;
+    if (!/^[0-9+\-().\s]{8,}$/.test(s)) return false;
+    var d = s.replace(/[^0-9]/g, "");
+    return d.length >= 9 && d.length <= 15;
+  }
+  function setInvalid(name, on, msg){
+    var f = field(name); if (!f) return;
+    f.classList.toggle("is-invalid", !!on);
+    var err = f.querySelector(".ct-err");
+    if (err && msg) err.textContent = msg;
+    var controls = f.querySelectorAll("input, select, textarea");
+    for (var i = 0; i < controls.length; i++){
+      if (on) controls[i].setAttribute("aria-invalid", "true");
+      else controls[i].removeAttribute("aria-invalid");
+    }
+  }
+  function clearErrors(){
+    ["type","store","name","contact","title","body","agree"].forEach(function(n){ setInvalid(n, false); });
+    if (formErr) formErr.classList.remove("is-on");
+  }
+
+  /* 입력을 고치면 해당 필드의 오류 표시를 지운다 */
+  function clearField(e){
+    var t = e.target;
+    var f = t && t.closest ? t.closest(".ct-f") : null;
+    if (f && f.classList.contains("is-invalid")){
+      f.classList.remove("is-invalid");
+      var controls = f.querySelectorAll("input, select, textarea");
+      for (var i = 0; i < controls.length; i++) controls[i].removeAttribute("aria-invalid");
+    }
+  }
+  form.addEventListener("input", clearField);
+  form.addEventListener("change", clearField);
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (BUSY) return;
+    clearErrors();
+    var bad = [];
+
+    if (!checkedType()){ setInvalid("type", true, "문의 유형을 선택해 주세요."); bad.push("type"); }
+    if (!val("ctStore")){ setInvalid("store", true, "방문하신 지점을 선택해 주세요."); bad.push("store"); }
+    if (!val("ctName")){ setInvalid("name", true, "성함을 입력해 주세요."); bad.push("name"); }
+    var contact = val("ctContact");
+    if (!contact){ setInvalid("contact", true, "휴대폰 번호 또는 이메일을 입력해 주세요."); bad.push("contact"); }
+    else if (!looksLikeContact(contact)){ setInvalid("contact", true, "휴대폰 번호 또는 이메일 형식으로 입력해 주세요."); bad.push("contact"); }
+    if (!val("ctTitle")){ setInvalid("title", true, "제목을 입력해 주세요."); bad.push("title"); }
+    if (!val("ctBody")){ setInvalid("body", true, "문의 내용을 입력해 주세요."); bad.push("body"); }
+    if (!document.getElementById("ctAgree").checked){ setInvalid("agree", true, "개인정보 수집·이용에 동의해 주세요."); bad.push("agree"); }
+
+    if (bad.length){
+      var first = field(bad[0]);
+      if (first){
+        first.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"center"});
+        var el = first.querySelector("input, select, textarea");
+        if (el) try { el.focus({preventScroll:true}); } catch (err) { el.focus(); }
+      }
+      return;
+    }
+
+    /* Google Forms로 보낼 항목 */
+    var p = {};
+    p[ENTRY.brand] = BRAND_VALUE;
+    p[ENTRY.type] = checkedType();
+    p[ENTRY.store] = val("ctStore");
+    var date = val("ctDate");
+    if (date){
+      var d = date.split("-");
+      if (d.length === 3){
+        p[ENTRY.date + "_year"] = d[0];
+        p[ENTRY.date + "_month"] = String(parseInt(d[1], 10));
+        p[ENTRY.date + "_day"] = String(parseInt(d[2], 10));
+      }
+    }
+    p[ENTRY.name] = val("ctName");
+    p[ENTRY.contact] = val("ctContact");
+    p[ENTRY.title] = val("ctTitle");
+    p[ENTRY.body] = val("ctBody");
+    p[ENTRY.agree] = AGREE_VALUE;
+
+    setSubmitting(true);
+
+    var body = Object.keys(p).map(function(k){
+      return encodeURIComponent(k) + "=" + encodeURIComponent(p[k]);
+    }).join("&");
+
+    fetch(FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+      body: body
+    }).then(function(){
+      showDone();
+    }).catch(function(){
+      sendByIframe(p);
+    });
+  });
+
+  /* fetch가 막히는 환경에서는 숨은 iframe으로 같은 요청을 보낸다 */
+  function sendByIframe(p){
+    var name = "ctSink";
+    var ifr = document.getElementById(name);
+    if (!ifr){
+      ifr = document.createElement("iframe");
+      ifr.name = name; ifr.id = name; ifr.title = "문의 접수";
+      ifr.style.display = "none";
+      document.body.appendChild(ifr);
+    }
+    var finished = false;
+    function finish(ok){
+      if (finished) return;
+      finished = true;
+      if (ok) showDone(); else failSubmit();
+    }
+    ifr.onload = function(){ finish(true); };
+    var f = document.createElement("form");
+    f.method = "POST"; f.action = FORM_ACTION; f.target = name;
+    f.style.display = "none"; f.acceptCharset = "UTF-8";
+    Object.keys(p).forEach(function(k){
+      var i = document.createElement("input");
+      i.type = "hidden"; i.name = k; i.value = p[k];
+      f.appendChild(i);
+    });
+    document.body.appendChild(f);
+    try { f.submit(); } catch (err) { finish(false); return; }
+    setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 20000);
+    setTimeout(function(){ if (!finished){ ifr.onload = null; finish(true); } }, 12000);
+  }
+
+  function failSubmit(){
+    setSubmitting(false);
+    if (formErr) formErr.classList.add("is-on");
+    if (submitBtn) try { submitBtn.focus({preventScroll:true}); } catch (err) { submitBtn.focus(); }
+  }
+
+  function showDone(){
+    setSubmitting(false);
+    form.reset();
+    clearErrors();
+    form.hidden = true;
+    done.hidden = false;
+    done.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"center"});
+    try { done.focus({preventScroll:true}); } catch (err) { done.focus(); }
+  }
+
+  if (resetBtn){
+    resetBtn.addEventListener("click", function(){
+      done.hidden = true;
+      form.hidden = false;
+      clearErrors();
+      form.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block:"center"});
+      var first = form.querySelector('input[name="ctype"]');
+      if (first) try { first.focus({preventScroll:true}); } catch (err) { first.focus(); }
+    });
+  }
+})();
+</script>
+
+<script>
+/* 겨울 눈 효과 — 캔버스 파티클 (pointer-events:none, prefers-reduced-motion 존중) */
+(function(){
+  "use strict";
+  var canvas = document.getElementById("snow");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var W = 0, H = 0, DPR = 1, flakes = [], darkRects = [];
+  var raf = 0, lastT = 0, time = 0, frameN = 0, running = false, resizeTimer = 0;
+  var sprites = { light: null, dark: null };
+  var DARK_SECTIONS = ".hero,.statement,.service,.voice,.visit,.site-foot";
+
+  function makeSprite(rgb){
+    var s = document.createElement("canvas");
+    s.width = s.height = 64;
+    var c = s.getContext("2d");
+    var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(" + rgb + ",1)");
+    g.addColorStop(0.28, "rgba(" + rgb + ",.92)");
+    g.addColorStop(0.56, "rgba(" + rgb + ",.28)");
+    g.addColorStop(1, "rgba(" + rgb + ",0)");
+    c.fillStyle = g;
+    c.beginPath(); c.arc(32, 32, 32, 0, Math.PI * 2); c.fill();
+    return s;
+  }
+
+  function measureDark(){
+    darkRects = [];
+    var els = document.querySelectorAll(DARK_SECTIONS);
+    var sy = window.scrollY || window.pageYOffset || 0;
+    for (var i = 0; i < els.length; i++){
+      var r = els[i].getBoundingClientRect();
+      darkRects.push({ top: r.top + sy, bottom: r.bottom + sy });
+    }
+  }
+  function overDark(docY){
+    for (var i = 0; i < darkRects.length; i++){
+      if (docY >= darkRects[i].top && docY <= darkRects[i].bottom) return true;
+    }
+    return false;
+  }
+
+  function seed(){
+    var count = Math.max(22, Math.min(72, Math.round((W * H) / 19000)));
+    var scale = W < 768 ? 0.9 : 1;
+    flakes = [];
+    for (var i = 0; i < count; i++){
+      var d = Math.random();
+      var r = (0.9 + d * 2.3) * scale;
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * (H + 40) - 40,
+        r: r,
+        vy: 12 + d * 36,
+        wind: -3 - Math.random() * 5,
+        swayA: 6 + d * 22,
+        swayW: 0.35 + Math.random() * 0.75,
+        ph: Math.random() * Math.PI * 2,
+        a: 0.34 + d * 0.52
+      });
+    }
+  }
+
+  function resize(){
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+    measureDark();
+  }
+
+  function step(t){
+    if (!running) return;
+    if (!lastT) lastT = t;
+    var dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+    time += dt;
+    if (++frameN % 90 === 0) measureDark();
+
+    ctx.clearRect(0, 0, W, H);
+    var sy = window.scrollY || window.pageYOffset || 0;
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += f.wind * dt;
+      if (f.y > H + 14){ f.y = -14 - Math.random() * 30; f.x = Math.random() * (W + 60); }
+      if (f.x < -50) f.x = W + 40; else if (f.x > W + 50) f.x = -40;
+      var px = f.x + Math.sin(time * f.swayW + f.ph) * f.swayA;
+      var dark = overDark(f.y + sy);
+      var size = f.r * (dark ? 3.6 : 3.0) * (0.85 + 0.15 * Math.sin(time * 1.1 + f.ph * 2));
+      ctx.globalAlpha = dark ? f.a : f.a * 0.4;
+      ctx.drawImage(dark ? sprites.light : sprites.dark, px - size / 2, f.y - size / 2, size, size);
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(step);
+  }
+
+  function start(){
+    if (running || mq.matches) return;
+    running = true;
+    lastT = 0;
+    raf = requestAnimationFrame(step);
+  }
+  function stop(){
+    running = false;
+    cancelAnimationFrame(raf);
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  sprites.light = makeSprite("255,255,255");
+  sprites.dark = makeSprite("170,100,112");
+  resize();
+  start();
+
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      resize();
+      if (running) lastT = 0;
+    }, 150);
+  }, { passive:true });
+
+  if (mq.addEventListener) mq.addEventListener("change", function(){ mq.matches ? stop() : start(); });
+  else if (mq.addListener) mq.addListener(function(){ mq.matches ? stop() : start(); });
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ cancelAnimationFrame(raf); }
+    else if (running){ lastT = 0; raf = requestAnimationFrame(step); }
+  });
+})();
+</script>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="룩북 사진 크게 보기" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="이전 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="다음 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img class="lb-img" id="lbImg" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    <figcaption class="lb-cap">
+      <b id="lbTitle"></b><span id="lbKind"></span><em id="lbIdx"></em>
+    </figcaption>
+    <button class="lb-cta" id="lbCta" type="button">이 스타일 상담 예약하기</button>
+  </figure>
+  <p class="lb-swipe-hint" id="lbHint">좌우로 밀거나 화면을 눌러 닫기</p>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   모션 레이어 스크립트 (검증본 v2 이식)
+   ① 카운트업 ③ 제목 블러 페이드 ④ 후기 마퀴 ⑤ 스포트라이트 광택
+   ⑥ 스크롤 진행 선 ⑦ 룩북 라이트박스 ⑧ 반투명 블러 헤더
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var calm = function(){ return reduce.matches; };
+  var hasIO = ("IntersectionObserver" in window);
+
+  /* ── ① 실적 숫자 카운트업 ── */
+  var facts = document.getElementById("factsGrid");
+  var cuEls = [];
+  function buildCounters(){
+    var bases = Array.prototype.slice.call(document.querySelectorAll("[data-countup]"));
+    bases.forEach(function(b){
+      b.innerHTML = b.innerHTML.replace(/[0-9][0-9,]*/g, function(m){
+        var comma = m.indexOf(",") > -1;
+        var to = parseInt(m.replace(/,/g, ""), 10);
+        if (isNaN(to)) return m;
+        return '<span class="cu-n" data-to="' + to + '"' + (comma ? ' data-comma="1"' : "") + '>0</span>';
+      });
+      Array.prototype.push.apply(cuEls, b.querySelectorAll(".cu-n"));
+    });
+  }
+  function fmtNum(n, comma){
+    return comma ? n.toLocaleString("en-US") : String(n);
+  }
+  function runCounters(){
+    if (!cuEls.length || facts.classList.contains("is-counted")) return;
+    facts.classList.add("is-counted", "is-counting");
+    if (calm()){
+      cuEls.forEach(function(el){ el.textContent = fmtNum(+el.getAttribute("data-to"), el.hasAttribute("data-comma")); });
+      return;
+    }
+    var DUR = 1500, STAG = 70, t0 = 0;
+    function tick(now){
+      if (!t0) t0 = now;
+      var moving = false;
+      for (var i = 0; i < cuEls.length; i++){
+        var el = cuEls[i];
+        var to = +el.getAttribute("data-to");
+        var comma = el.hasAttribute("data-comma");
+        var p = (now - t0 - i * STAG) / DUR;
+        if (p <= 0){ el.textContent = fmtNum(0, comma); moving = true; continue; }
+        if (p >= 1){ el.textContent = fmtNum(to, comma); continue; }
+        var e = 1 - Math.pow(1 - p, 4);          /* easeOutQuart — 부드럽게 정착 */
+        el.textContent = fmtNum(Math.round(to * e), comma);
+        moving = true;
+      }
+      if (moving) requestAnimationFrame(tick);
+      else facts.classList.remove("is-counting");
+    }
+    requestAnimationFrame(tick);
+  }
+  if (facts){
+    if (calm()) runCounters();
+    else {
+      buildCounters();
+      if (hasIO){
+        var cuIO = new IntersectionObserver(function(en){
+          en.forEach(function(x){ if (x.isIntersecting){ cuIO.disconnect(); runCounters(); } });
+        }, {threshold:0.28});
+        cuIO.observe(facts);
+      } else { runCounters(); }
+    }
+  }
+
+  /* ── ③ 섹션 제목 블러 페이드 (한 줄씩) ── */
+  var headSel = [
+    "#about .kicker",
+    "#salon .kicker", "#salon .display",
+    "#collection .kicker", "#collection .display",
+    "#education .kicker", "#education .display",
+    "#service .kicker", "#service .display",
+    "#product .kicker", "#product .display",
+    "#voice .kicker", "#voice .display"
+  ].join(",");
+  var btEls = Array.prototype.slice.call(document.querySelectorAll(headSel));
+  btEls.forEach(function(el){
+    if (calm()) return;
+    var parts = el.innerHTML.split(/<br\s*\/?>/i);
+    el.innerHTML = parts.map(function(line, i){
+      return '<span class="bt-l" style="--i:' + i + '"><span class="bt-i">' + line + '</span></span>';
+    }).join("");
+    el.classList.add("blurtext");
+  });
+  if (btEls.length && !calm()){
+    if (hasIO){
+      var btIO = new IntersectionObserver(function(en){
+        en.forEach(function(x){
+          if (x.isIntersecting){ x.target.classList.add("is-in"); btIO.unobserve(x.target); }
+        });
+      }, {threshold:0.2, rootMargin:"0px 0px -6% 0px"});
+      btEls.forEach(function(el){ btIO.observe(el); });
+    } else { btEls.forEach(function(el){ el.classList.add("is-in"); }); }
+  }
+
+  /* ── ⑥ 상단 스크롤 진행 선 ── */
+  var progFill = document.querySelector("#scrollProgress i");
+  var progTarget = 0, progCur = 0, progRaf = 0;
+  function readProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    progTarget = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / max)) : 0;
+  }
+  function paintProgress(){
+    progRaf = 0;
+    if (!progFill) return;
+    if (calm()){ progCur = progTarget; }
+    else {
+      var d = progTarget - progCur;
+      if (Math.abs(d) < 0.0008) progCur = progTarget;
+      else progCur += d * 0.24;                 /* 목표를 향해 부드럽게 차오름 */
+    }
+    progFill.style.transform = "scaleX(" + progCur.toFixed(4) + ")";
+    if (progCur !== progTarget) progRaf = requestAnimationFrame(paintProgress);
+  }
+  function queueProgress(){
+    readProgress();
+    if (!progRaf) progRaf = requestAnimationFrame(paintProgress);
+  }
+
+  /* ── ⑧ 반투명 블러 헤더 ── */
+  var headEl = document.getElementById("head");
+  function frostHead(){
+    if (headEl) headEl.classList.toggle("is-frosted", (window.scrollY || window.pageYOffset || 0) > 24);
+  }
+
+  var scrollRaf = 0;
+  function onScrollFrame(){
+    scrollRaf = 0;
+    queueProgress();
+    frostHead();
+  }
+  function queueScroll(){ if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame); }
+  window.addEventListener("scroll", queueScroll, {passive:true});
+  window.addEventListener("resize", queueScroll, {passive:true});
+  window.addEventListener("load", queueScroll);
+  queueScroll();
+
+  /* ── ④-b 후기 마퀴: 이음매 없는 순환 + 일시정지 ── */
+  var marquee = document.getElementById("vMarquee");
+  var track = document.getElementById("vTrack");
+  if (marquee && track){
+    var cells = Array.prototype.slice.call(track.children);
+    cells.forEach(function(c){
+      var clone = c.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+    if (calm()){
+      marquee.style.maskImage = "none";
+      marquee.style.webkitMaskImage = "none";
+    } else {
+      var pauseTimer = 0;
+      function hold(){
+        clearTimeout(pauseTimer);
+        marquee.classList.add("is-paused");
+      }
+      function release(){
+        clearTimeout(pauseTimer);
+        pauseTimer = setTimeout(function(){ marquee.classList.remove("is-paused"); }, 1200);
+      }
+      marquee.addEventListener("pointerdown", hold, {passive:true});
+      marquee.addEventListener("pointerup", release, {passive:true});
+      marquee.addEventListener("pointercancel", release, {passive:true});
+      marquee.addEventListener("pointerleave", release, {passive:true});
+      if (hasIO){
+        var mqIO = new IntersectionObserver(function(en){
+          en.forEach(function(x){ marquee.classList.toggle("is-off", !x.isIntersecting); });
+        }, {threshold:0.02});
+        mqIO.observe(marquee);
+      }
+      document.addEventListener("visibilitychange", function(){
+        marquee.classList.toggle("is-off", document.hidden);
+      });
+    }
+  }
+
+  /* ── ⑤ 스포트라이트·광택 ── */
+  Array.prototype.forEach.call(document.querySelectorAll(".p-thumb, .svc-frame"), function(el){
+    el.classList.add("glare");
+  });
+  if (!calm() && window.matchMedia("(hover:hover)").matches){
+    Array.prototype.forEach.call(document.querySelectorAll(".svc-item"), function(el){
+      el.classList.add("glare");
+    });
+  }
+  var glowEl = null, gx = 0, gy = 0, gRaf = 0;
+  function paintGlow(){
+    gRaf = 0;
+    if (!glowEl) return;
+    var r = glowEl.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    glowEl.style.setProperty("--gx", ((gx - r.left) / r.width * 100).toFixed(1) + "%");
+    glowEl.style.setProperty("--gy", ((gy - r.top) / r.height * 100).toFixed(1) + "%");
+  }
+  function pointGlow(e){
+    if (calm()) return;
+    var el = e.target && e.target.closest ? e.target.closest(".glare") : null;
+    if (el !== glowEl){
+      if (glowEl) glowEl.classList.remove("is-lit");
+      glowEl = el;
+      if (el) el.classList.add("is-lit");
+    }
+    if (!glowEl) return;
+    gx = e.clientX; gy = e.clientY;
+    if (!gRaf) gRaf = requestAnimationFrame(paintGlow);
+  }
+  document.addEventListener("pointermove", pointGlow, {passive:true});
+  document.addEventListener("pointerdown", pointGlow, {passive:true});
+  document.addEventListener("pointerup", function(){
+    setTimeout(function(){ if (glowEl) glowEl.classList.remove("is-lit"); }, 700);
+  }, {passive:true});
+
+  /* ═══ ⑦ 헤어 룩북 라이트박스 ═══ */
+  var lb = document.getElementById("lightbox");
+  if (lb){
+    var lbImg = document.getElementById("lbImg");
+    var lbTitle = document.getElementById("lbTitle");
+    var lbKind = document.getElementById("lbKind");
+    var lbIdx = document.getElementById("lbIdx");
+    var lbClose = document.getElementById("lbClose");
+    var lbPrev = document.getElementById("lbPrev");
+    var lbNext = document.getElementById("lbNext");
+    var lbHint = document.getElementById("lbHint");
+    var list = [], gi = 0, opener = null, lastFocus = null, lockedPad = "";
+
+    function groupOf(el){
+      if (el.closest("#lookGrid")) return {root: document.getElementById("lookGrid"), sel: ".look"};
+      if (el.closest(".salon-mosaic")) return {root: el.closest(".salon-mosaic"), sel: ".sm-item"};
+      return null;
+    }
+    function buildList(el){
+      var g = groupOf(el);
+      if (!g) return [];
+      return Array.prototype.filter.call(g.root.querySelectorAll(g.sel), function(x){
+        return !x.classList.contains("is-hidden") && x.offsetParent !== null && x.querySelector("img");
+      });
+    }
+    function capOf(fig){
+      var b = fig.querySelector(".look-cap b") || fig.querySelector(".sm-cap b");
+      var s = fig.querySelector(".look-cap span") || fig.querySelector(".sm-cap span");
+      return {t: b ? b.textContent.trim() : "", s: s ? s.textContent.trim() : ""};
+    }
+    function show(i){
+      if (!list.length) return;
+      gi = (i % list.length + list.length) % list.length;
+      var fig = list[gi];
+      var img = fig.querySelector("img");
+      if (!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbImg.width = img.naturalWidth || img.getAttribute("width") || 960;
+      lbImg.height = img.naturalHeight || img.getAttribute("height") || 1200;
+      var c = capOf(fig);
+      lbTitle.textContent = c.t;
+      lbKind.textContent = c.s;
+      lbIdx.textContent = (gi + 1) + " / " + list.length;
+      var single = list.length < 2;
+      lbPrev.style.display = single ? "none" : "";
+      lbNext.style.display = single ? "none" : "";
+      lbHint.style.display = single ? "none" : "";
+      [-1, 1].forEach(function(k){
+        var n = list[(gi + k + list.length) % list.length].querySelector("img");
+        if (n){ var pre = new Image(); pre.src = n.currentSrc || n.src; }
+      });
+    }
+    function openLb(el){
+      var l = buildList(el);
+      var i = l.indexOf(el);
+      if (i < 0) return;
+      list = l;
+      lastFocus = document.activeElement;
+      opener = el;
+      var sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0){ lockedPad = document.body.style.paddingRight; document.body.style.paddingRight = sbw + "px"; }
+      document.body.classList.add("lb-lock");
+      lb.classList.add("is-open");
+      lb.setAttribute("aria-hidden", "false");
+      show(i);
+      try { lbClose.focus({preventScroll:true}); } catch (err) { lbClose.focus(); }
+    }
+    function closeLb(){
+      if (!lb.classList.contains("is-open")) return;
+      lb.classList.remove("is-open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lb-lock");
+      document.body.style.paddingRight = lockedPad;
+      lockedPad = "";
+      var back = opener || lastFocus;
+      if (back && back.focus) { try { back.focus({preventScroll:true}); } catch (err) { back.focus(); } }
+      opener = null;
+    }
+    function step(d){
+      if (!list.length) return;
+      /* 필터로 사진이 바뀌었을 수 있으니 현재 보이는 목록을 다시 만든다 */
+      var fresh = buildList(list[gi]);
+      if (fresh.length){
+        var at = fresh.indexOf(list[gi]);
+        if (at > -1){ list = fresh; gi = at; }
+      }
+      show(gi + d);
+    }
+
+    /* 사진에 '크게 보기' 성격 부여 */
+    Array.prototype.forEach.call(document.querySelectorAll("#lookGrid .look, .salon-mosaic .sm-item"), function(fig){
+      var img = fig.querySelector("img");
+      if (!img) return;
+      fig.setAttribute("role", "button");
+      fig.setAttribute("tabindex", "0");
+      var c = capOf(fig);
+      fig.setAttribute("aria-label", (c.t || img.alt || "사진") + " 크게 보기");
+      fig.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+          e.preventDefault();
+          openLb(fig);
+        }
+      });
+    });
+
+    document.addEventListener("click", function(e){
+      var fig = e.target && e.target.closest ? e.target.closest("#lookGrid .look, .salon-mosaic .sm-item") : null;
+      if (fig){ openLb(fig); return; }
+      if (e.target === lb) closeLb();
+    }, true);
+
+    if (lbClose) lbClose.addEventListener("click", function(e){ e.stopPropagation(); closeLb(); });
+    if (lbPrev) lbPrev.addEventListener("click", function(e){ e.stopPropagation(); step(-1); });
+    if (lbNext) lbNext.addEventListener("click", function(e){ e.stopPropagation(); step(1); });
+
+    /* 터치·마우스 스와이프 */
+    var sx = 0, sy = 0, swiping = false, moved = false;
+    function onDown(e){
+      if (e.target.closest(".lb-btn, .lb-close")) return;
+      swiping = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+    }
+    function onMove(e){
+      if (!swiping) return;
+      if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) moved = true;
+      if (moved) lb.classList.add("is-swiping");
+    }
+    function onUp(e){
+      lb.classList.remove("is-swiping");
+      if (!swiping) return;
+      swiping = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1){
+        if (dx < 0) step(1); else step(-1);
+        return;
+      }
+      /* 사진 밖(어두운 배경)에서 탭하면 닫기 */
+      if (!moved && e.target === lb) closeLb();
+    }
+    lb.addEventListener("pointerdown", onDown);
+    lb.addEventListener("pointermove", onMove, {passive:true});
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", function(){ swiping = false; lb.classList.remove("is-swiping"); });
+    lb.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    lbImg.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+    document.addEventListener("keydown", function(e){
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape"){ e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowRight"){ e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
+    });
+
+    /* 컬렉션 필터를 바꾸면 라이트박스 목록도 따라간다 */
+    var tabsEl = document.getElementById("collTabs");
+    if (tabsEl) tabsEl.addEventListener("click", function(){ setTimeout(function(){ if (list.length && gi > -1) show(gi); }, 30); });
+
+    /* 이 스타일 상담 예약하기 → 라이트박스 닫고 #store */
+    var lbCta = document.getElementById("lbCta");
+    if (lbCta) lbCta.addEventListener("click", function(e){
+      e.stopPropagation();
+      closeLb();
+      var store = document.getElementById("store");
+      if (store) setTimeout(function(){
+        store.scrollIntoView({behavior: calm() ? "auto" : "smooth", block: "start"});
+      }, 80);
+    });
+  }
+})();
+</script>
+</body>
+</html>
