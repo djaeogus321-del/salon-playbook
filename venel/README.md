@@ -3,8 +3,10 @@
 루씨엘 브넬헤어(LUCIEL VENEL HAIR) 공식 브랜딩 홈페이지. 빌드 도구 없이 정적 파일로 동작합니다.
 
 > **2026-12-21 전면 개편**: 아이드블랑 홈페이지에서 복제했던 모델·룩북·매장 사진과 레이아웃을 전부 걷어내고,
-> 루씨엘 브넬헤어 13개 지점의 **네이버 플레이스 업체 사진**과 **노아르(에스프레소·차콜) × 샴페인 브론즈** 톤의
-> 독자 디자인으로 다시 만들었습니다. `index.html` 은 이제 `work/venel-build/build.py`(과거 아이드블랑 복제 빌드)로
+> 루씨엘 브넬헤어 13개 지점의 **네이버 플레이스 업체 사진**으로 독자 디자인을 만들었습니다.
+> 이어서 **2026-12-21 CHANEL 하우스 모노크롬(퓨어 블랙 & 화이트)**으로 색·모서리·타이포를 재정비했습니다 —
+> 골드·샴페인 브론즈·웜 베이지 톤은 전부 제거하고 `#000000 / #0E0E0E / #141414` 와 `#FFFFFF / #F6F6F6`,
+> 그레이 스케일 헤어라인만 씁니다. `index.html` 은 이제 `work/venel-build/build.py`(과거 아이드블랑 복제 빌드)로
 > 다시 만들지 마세요 — `venel/` 이 단독 원본입니다.
 
 ## 구성
@@ -43,13 +45,21 @@
 - 변환 스크립트: `tmp/venel-research/build_assets.py` (최대 폭 900~2200px, WebP q80~82)
 - 일부 사진에 보이는 `VENEL HAIR` 워터마크는 브랜드 자체 워터마크입니다.
 
-## 디자인 토큰 (`assets/css/venel.css` · `sub.css`)
+## 디자인 토큰 (`assets/css/venel.css` · `sub.css`) — CHANEL 모노크롬
 
-- 다크: `--noir:#0D0B09; --espresso:#15110D; --coal:#1C1712; --cream:#F1E9DC`
-- 포인트: `--gold:#C9A56A; --gold-deep:#9C7C45; --gold-soft:#E3C995` (`--brand-accent` 별칭)
-- 아이보리 인터루드 섹션: `--ivory:#EFE7D9; --ink:#14100C`
-- 타이포: 영문 `LV Display`(Cormorant Garamond) · 한글 제목 `LV Serif KR`(Noto Serif KR) · 본문 `Pretendard Variable`(jsDelivr CDN)
-- 서브페이지는 `sub.css` 끝의 다크 테마 오버라이드 블록으로 같은 팔레트를 씁니다.
+- 블랙: `--black:#000000; --charcoal:#0E0E0E; --coal:#141414; --card:#0E0E0E`
+- 화이트: `--white:#FFFFFF; --white-2:#F6F6F6; --white-3:#EDEDED`
+- 그레이/헤어라인: `--gray:#767676; --gray-2:#BDBDBD; --line:#262626; --line-strong:#3D3D3D; --ink-line:#E2E2E2`
+- 포인트 컬러 없음(무채색 모노크롬). 강조는 흑↔백 반전과 1px 헤어라인, 아웃라인 텍스트로만 합니다.
+- 라이트(페이퍼) 인터루드 섹션: `.sec--paper{background:#FFFFFF;--ink:#000000}` · `.sec--charcoal` · `.sec--black`
+- 버튼: `.btn--solid`(밝은 배경=솔리드 블랙 / 어두운 배경=솔리드 화이트, 호버 시 반전) · `.btn--ghost`(1px 아웃라인, 호버 반전) · `.btn--ink`
+- 직각(0px border-radius): 버튼·카드·배지·칩·인풋·모바일 바·라이트박스 화살표까지 모두 직각
+- 타이포: 영문 디스플레이 `LV Display`(Cormorant Garamond) · 한글 세리프 제목 `LV Serif KR`(Noto Serif KR) · 본문/UI `Pretendard Variable`(jsDelivr CDN)
+  - 키커·내비·버튼·탭·캡션·배지 등 UI 라벨은 산세리프 대문자 트래킹 `0.16em~0.24em`, `font-weight:500/600`
+  - 히어로 `LUCIEL`(실선 화이트) / `VENEL`(화이트 1px 아웃라인 스트로크), 섹션 제목 `em` 도 아웃라인 스트로크
+- 리본 마퀴: 솔리드 화이트 밴드 + 블랙 대문자 / 스크롤 진행선: 1px 모노크롬(`mix-blend-mode:difference`)
+- 파비콘·터치 아이콘(`assets/logo/favicon.png` · `apple-touch-icon.png` · `icon-512.png`): 블랙 배경 + 화이트 LV 엠블럼
+- 서브페이지 `sub.css` 끝의 모노크롬 오버라이드 블록, `/privacy/` 자체 `<style>` 도 같은 팔레트
 
 ## 배포
 
@@ -57,6 +67,7 @@
 - 원본 저장소: GitHub `djaeogus321-del/salon-playbook` 의 `venel/`
 - 배포 zip: `work/venel-build/venel-pages.zip` (venel 폴더를 그대로 압축) → Cloudflare Pages `luciel-venel` 새 배포에 업로드
 - 검증: `work/venel-build/verify_local.py`(로컬) · `verify_live_new.py`(라이브) · 결과 `local_check.json` / `live_check_new.json` · 스크린샷 `work/venel-shots-new/`
+- CHANEL 모노크롬 검증: `work/venel-build/verify_local_chanel.py`(로컬) · `verify_live_chanel.py`(라이브) · 결과 `local_check_chanel.json` / `live_check_chanel.json` · 스크린샷 `work/venel-shots-chanel/`
 
 ## 데이터 출처와 확인 시점 (2026-12-21)
 
