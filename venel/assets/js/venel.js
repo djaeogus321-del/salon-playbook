@@ -125,7 +125,7 @@
   var gugunEl = document.getElementById("fGugun");
   var qEl = document.getElementById("fQuery");
   var emptyEl = document.getElementById("storeEmpty");
-  var STEP = 20;
+  var STEP = 6;
   var stores = [], filtered = [], shown = STEP;
   var nearBtn = document.getElementById("nearBtn");
   var nearStatus = document.getElementById("nearStatus");
@@ -169,7 +169,10 @@
     countEl.innerHTML = (distanceSort ? "가까운 순 · " : "") + "매장 <b>" + filtered.length + "</b>곳"
       + (filtered.length > slice.length ? " · " + slice.length + "곳 표시 중" : "");
     if (emptyEl) emptyEl.hidden = filtered.length !== 0;
-    if (moreWrap) moreWrap.hidden = filtered.length <= shown;
+    if (moreWrap){
+      moreWrap.hidden = filtered.length <= shown;
+      if (moreBtn) moreBtn.textContent = "매장 더 보기 · " + (filtered.length - slice.length) + "곳";
+    }
   }
   function apply(){
     var sido = sidoEl.value, gugun = gugunEl.value;
@@ -236,7 +239,7 @@
     sidoEl.addEventListener("change", function(){ fillGugun(); apply(); });
     gugunEl.addEventListener("change", apply);
     qEl.addEventListener("input", apply);
-    moreBtn.addEventListener("click", function(){ shown += STEP; render(); });
+    moreBtn.addEventListener("click", function(){ shown = filtered.length; render(); });
 
     /* 내 위치로 찾기: 13개 지점 거리 계산 후 가까운 순 정렬 */
     function haversine(lat1, lon1, lat2, lon2){
