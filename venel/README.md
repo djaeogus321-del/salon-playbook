@@ -2,24 +2,31 @@
 
 루씨엘 브넬헤어(LUCIEL VENEL HAIR) 공식 브랜딩 홈페이지. 빌드 도구 없이 정적 파일로 동작합니다.
 
-> **2026-12-21 전면 개편**: 아이드블랑 홈페이지에서 복제했던 모델·룩북·매장 사진과 레이아웃을 전부 걷어내고,
+> **2026-12-21 1차 전면 개편**: 아이드블랑 홈페이지에서 복제했던 모델·룩북·매장 사진과 레이아웃을 전부 걷어내고,
 > 루씨엘 브넬헤어 13개 지점의 **네이버 플레이스 업체 사진**으로 독자 디자인을 만들었습니다.
-> 이어서 **2026-12-21 CHANEL 하우스 모노크롬(퓨어 블랙 & 화이트)**으로 색·모서리·타이포를 재정비했습니다 —
-> 골드·샴페인 브론즈·웜 베이지 톤은 전부 제거하고 `#000000 / #0E0E0E / #141414` 와 `#FFFFFF / #F6F6F6`,
-> 그레이 스케일 헤어라인만 씁니다. `index.html` 은 이제 `work/venel-build/build.py`(과거 아이드블랑 복제 빌드)로
-> 다시 만들지 마세요 — `venel/` 이 단독 원본입니다.
+> **2026-12-22 에디토리얼 개편**: 블랙&화이트 버전이 "촌스럽다 · 어 샤넬인가?" 라는 피드백을 받아
+> **퓨어 화이트·쿨 오프화이트 중심의 Quiet Luxury 에디토리얼**로 전면 재설계했습니다.
+> 아웃라인 텍스트(`-webkit-text-stroke`)·리본 마퀴·`01 / 03` 슬라이더 바·카드 테두리/그림자·어두운 매장 카드는 전부 제거하고,
+> 딥 블랙(`#0A0A0A`) 섹션은 **브랜드 스테이트먼트(`#facts`)와 푸터** 두 곳만 포인트로 남겼습니다.
+> `index.html` 은 과거 `work/venel-build/build.py`(아이드블랑 복제 빌드)로 다시 만들지 마세요 — `venel/` 이 단독 원본입니다.
 
 ## 구성
 
 - `index.html` — 메인
-  HERO(비대칭 스플릿 3컷 슬라이더) → 샴페인 리본 → 01 ABOUT → 02 SIGNATURE LOOKS(12컷 마소너리·필터·라이트박스)
-  → 03 THE SPACE(실제 매장 12컷 풀블리드 모자이크) → THE NAME + FACTS(야간 외관 배경 밴드·22,629 리뷰 카운트업)
-  → 04 SERVICE(시술 5종·이미지 스왑) → 05 VENEL PRODUCT(제품 9종) → 06 GUEST NOTES(방문자 리뷰 마퀴)
-  → 07 STORE(13곳 · 시·도/시·군·구/검색 필터 · 내 위치 거리순) → 08 CONTACT(비공개 문의 폼)
-  → 09 VISIT → 푸터 + 모바일 하단 바(전화·문의하기·매장 찾기)
+  화이트 고정 헤더(중앙 `LUCIEL VENEL` 워드마크 · 좌우 최소 내비) → **HERO**(안산중앙점 화보 풀블리드 1컷 · 아래쪽 비네팅 위 타이틀 + 1px 텍스트 링크 2개)
+  → **01 ABOUT**(화이트, 4:5 화보 1컷 + 3개 원칙 헤어라인 리스트)
+  → **02 SIGNATURE LOOKS**(#F8F8F8, 3:4 그리드 4열 12컷 · Cut/Wave/Color 필터 · 라이트박스)
+  → **03 THE SPACE**(화이트, 4:3 그리드 3열 12컷 · 캡션은 사진 아래)
+  → **THE NAME + FACTS**(딥 블랙 스테이트먼트, Cormorant 숫자 22,629 / 13 / 2018 / 0원 카운트업)
+  → **04 SERVICE**(화이트, 시술 5종 헤어라인 리스트 · 이미지 스왑)
+  → **05 VENEL PRODUCT**(#F8F8F8, 제품 9종 무테두리 그리드 · 흑백 톤 + 호버 시 컬러)
+  → **06 GUEST NOTES**(화이트, 손님 리뷰 12개 인용 그리드)
+  → **07 STORE**(화이트, 13곳 헤어라인 리스트 · 시·도/시·군·구/검색 필터 · 내 위치 거리순 · 언더라인 링크 액션)
+  → **08 CONTACT**(#F8F8F8, 보더 없는 언더라인 폼 · 비공개 문의)
+  → **09 VISIT**(화이트 타이포그래피 클로징) → **딥 블랙 푸터** + 모바일 하단 바(전화·문의하기·매장 찾기)
 - `careers/index.html` — 디자이너 채용·교육 (`/careers/`)
 - `franchise/index.html` — 가맹·제휴 문의 (`/franchise/`)
-- `privacy/index.html` — 개인정보처리방침 (`/privacy/`, ㈜베르보 · 책임자 엄대현)
+- `privacy/index.html` — 개인정보처리방침 (`/privacy/`, ㈜베르보 · 책임자 엄대현) — 자체 화이트 인라인 스타일
 - `store/{slug}/index.html` — 지점 페이지 13개 (`HairSalon` · `BreadcrumbList` JSON-LD, 지점별 실제 사진)
 - `stores.json` — 매장 13곳 (좌표·전화·영업시간·예약 URL·방문자 리뷰 수) · `sitemap.xml` 17 URL · `robots.txt`
 
@@ -27,47 +34,49 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `hero/hero-01~03.webp` | 히어로 3컷 (성안점 실크 웨이브 · 안산중앙점 소프트 레이어 · 성안점 와인 웨이브) |
-| `looks/look-01~12.webp` | 시그니처 룩 12컷 (각 지점 업체 사진) |
+| `hero/hero-01.webp` | 히어로 1컷 — 안산중앙점 스튜디오 화보(블랙 니트 + 긴 웨이브, 1200×1585) |
+| `looks/look-01~12.webp` | 시그니처 룩 12컷 (각 지점 업체 사진 · 3:4 크롭 표시) |
 | `salon/salon-01~12.webp` | 매장 공간 12컷 (경북대북문·서부정류장·주성·성안·대실역·분평·동성로점) |
-| `brand/` | `about.webp`(서부정류장점) · `statement.webp`(대실역점 야간 외관) · `visit.webp`(가경점 외관) · `careers-hero.webp`(경북대북문점) · `franchise-hero.webp`(대실역점) |
+| `brand/` | `about.webp`(가경점 스튜디오 화보) · `careers-hero.webp`(경북대북문점) · `franchise-hero.webp`(대실역점) |
 | `store-photos/{slug}.webp` | 지점 페이지 대표 사진 12곳 (방배카페거리점은 공식 엠블럼 유지) |
-| `og/og-cover.jpg` | OG 이미지 1200×630 |
-| `products/*.webp` | VENEL 제품 9종 (브넬 공식몰, 기존 유지) |
-| `logo/` | 공식 로고 PNG (컬러·화이트, 엠블럼·워드마크·락업) |
-| `fonts/` | `display-en.woff2`(Cormorant Garamond Light) · `serif-kr-n.woff2`(Noto Serif KR 서브셋 — 메인 한글 세리프 제목 전용) · `serif-kr.woff2`(구 서브셋) |
-| `css/venel.css` | 메인 전용 (노아르 테마) · `css/sub.css` | 서브페이지 공통 (같은 다크 테마로 오버라이드) |
-| `js/venel.js` | 메인 스크립트 · `js/site.js` | 서브페이지 공통 |
+| `og/og-cover.jpg` | OG 이미지 1200×630 (새 히어로 컷에서 크롭) |
+| `products/*.webp` | VENEL 제품 9종 (브넬 공식몰, 흑백 톤으로 표시) |
+| `logo/` | 공식 로고 PNG (컬러·화이트, 엠블럼·워드마크·락업) · 파비콘(블랙+화이트) |
+| `fonts/` | `jost-var.woff2`(Jost 가변 100~900 — 영문 디스플레이 `LV Sans`) · `display-en.woff2`(Cormorant Garamond Light — 숫자 포인트 `LV Display`) |
+| `css/venel.css` | 메인 전용 (화이트 에디토리얼) · `css/sub.css` | 서브페이지 공통 (같은 화이트 톤) |
+| `js/venel.js` | 메인 스크립트(슬라이더·리뷰 마퀴 제거) · `js/site.js` | 서브페이지 공통 |
 
-### 사진 출처 (2026-12-21)
-- **전부 루씨엘 브넬헤어 각 지점이 네이버 플레이스에 직접 올린 '업체 사진'** (13개 지점 중 방배카페거리점 제외 12곳에서 수집). 방문자 리뷰 사진·타사 사진은 쓰지 않았습니다.
+### 사진 출처 (2026-12-21 수집 · 2026-12-22 교체 4컷)
+- **전부 루씨엘 브넬헤어 각 지점이 네이버 플레이스에 직접 올린 '업체 사진'** (13개 지점 중 방배카페거리점 제외 12곳에서 수집, 총 156장). 방문자 리뷰 사진·타사 사진은 쓰지 않았습니다.
+- 2026-12-22 교체 컷: 히어로 ← 안산중앙점 `2023030505/13.jpg`, look-01 ← 대실역점 `1111736332/10.jpg`, about ← 가경점 `2020624076/05.png`, salon-10 ← 동성로점 `1958768403/04.jpg` (변환 스크립트 `tmp/venel-research/editorial_assets.py` · `editorial_assets_meta.json`).
 - 수집 원본·매니페스트: `tmp/venel-research/real_photos/biz/{naverPlaceId}/{idx}.jpg` · `biz_manifest.json` · `photos_gql/`(응답 원문)
-- 변환 스크립트: `tmp/venel-research/build_assets.py` (최대 폭 900~2200px, WebP q80~82)
+- 초기 변환 스크립트: `tmp/venel-research/build_assets.py` (최대 폭 900~2200px, WebP q80~84)
 - 일부 사진에 보이는 `VENEL HAIR` 워터마크는 브랜드 자체 워터마크입니다.
 
-## 디자인 토큰 (`assets/css/venel.css` · `sub.css`) — CHANEL 모노크롬
+## 디자인 토큰 (`assets/css/venel.css` · `sub.css`) — White Editorial
 
-- 블랙: `--black:#000000; --charcoal:#0E0E0E; --coal:#141414; --card:#0E0E0E`
-- 화이트: `--white:#FFFFFF; --white-2:#F6F6F6; --white-3:#EDEDED`
-- 그레이/헤어라인: `--gray:#767676; --gray-2:#BDBDBD; --line:#262626; --line-strong:#3D3D3D; --ink-line:#E2E2E2`
-- 포인트 컬러 없음(무채색 모노크롬). 강조는 흑↔백 반전과 1px 헤어라인, 아웃라인 텍스트로만 합니다.
-- 라이트(페이퍼) 인터루드 섹션: `.sec--paper{background:#FFFFFF;--ink:#000000}` · `.sec--charcoal` · `.sec--black`
-- 버튼: `.btn--solid`(밝은 배경=솔리드 블랙 / 어두운 배경=솔리드 화이트, 호버 시 반전) · `.btn--ghost`(1px 아웃라인, 호버 반전) · `.btn--ink`
-- 직각(0px border-radius): 버튼·카드·배지·칩·인풋·모바일 바·라이트박스 화살표까지 모두 직각
-- 타이포: 영문 디스플레이 `LV Display`(Cormorant Garamond) · 한글 세리프 제목 `LV Serif KR`(Noto Serif KR) · 본문/UI `Pretendard Variable`(jsDelivr CDN)
-  - 키커·내비·버튼·탭·캡션·배지 등 UI 라벨은 산세리프 대문자 트래킹 `0.16em~0.24em`, `font-weight:500/600`
-  - 히어로 `LUCIEL`(실선 화이트) / `VENEL`(화이트 1px 아웃라인 스트로크), 섹션 제목 `em` 도 아웃라인 스트로크
-- 리본 마퀴: 솔리드 화이트 밴드 + 블랙 대문자 / 스크롤 진행선: 1px 모노크롬(`mix-blend-mode:difference`)
-- 파비콘·터치 아이콘(`assets/logo/favicon.png` · `apple-touch-icon.png` · `icon-512.png`): 블랙 배경 + 화이트 LV 엠블럼
-- 서브페이지 `sub.css` 끝의 모노크롬 오버라이드 블록, `/privacy/` 자체 `<style>` 도 같은 팔레트
+- 화이트/오프화이트: `--paper:#FFFFFF; --off:#F8F8F8`
+- 잉크: `--ink:#0A0A0A; --ink-2:#333333`
+- 그레이/헤어라인: `--mute:#7C7C7C; --mute-2:#A9A9A9; --line:#EAEAEA; --line-2:#D8D8D8`
+- 딥 블랙 포인트: `--dark:#0A0A0A` (브랜드 스테이트먼트 `#facts` · 푸터만) · `--line-dark:rgba(255,255,255,.16)`
+- 포인트 컬러 없음(무채색 모노크롬). 강조는 흑↔백·헤어라인·여백으로만.
+- 섹션 리듬: hero(사진) → about(#FFF) → collection(#F8F8F8) → salon(#FFF) → **facts(#0A0A0A)** → service(#FFF) → product(#F8F8F8) → voice(#FFF) → store(#FFF) → contact(#F8F8F8) → visit(#FFF) → **footer(#0A0A0A)**.
+- 타이포: 영문 디스플레이 `LV Sans`(Jost 가변, 300~500) + 한글 `Pretendard Variable`(300~500 위주) + 숫자 포인트만 `LV Display`(Cormorant Garamond Light).
+  - 아웃라인 텍스트 없음(`-webkit-text-stroke` 0) · `.sec-title em` 도 솔리드.
+  - 키커·내비·캡션은 대문자 트래킹 `0.2em~0.34em`, 본문 16px/1.8, 한국어 제목은 Pretendard 300.
+- 헤더: 화이트 고정 78px(모바일 64px), `grid: 1fr auto 1fr` 로 `LUCIEL VENEL`(15px, 자간 .36em) 중앙 배치, 좌 `About·Looks·Space·Service` / 우 `Venel·Store·Careers·Franchise·예약`. 1024px 이하 햄버거 → 화이트 전체화면 메뉴.
+- 히어로: 풀블리드 1컷(`calc(100svh - 78px)`) · 아래쪽만 은은한 비네팅(`rgba(10,10,10,0)` 42% → `.4` 68% → `.8` 100%) · 슬라이더/숫자 바 없음.
+- 사진: 테두리·그림자·라운딩 없음. 룩북 3:4(4열), 스페이스 4:3(3열), 어바웃 4:5, 서비스 4:5, 제품 1:1(흑백 + 호버 컬러).
+- 리스트: 매장 카드·시술 항목·리뷰 인용·채용 카드 모두 **상단 1px 헤어라인**만 사용, 버튼은 텍스트 언더라인 링크(`예약 →` · `전화` · `플레이스` · `자세히 →`) 중심.
+- 폼: 인풋은 하단 1px 언더라인만, 문의 유형은 언더라인 텍스트 토글, 동의 박스는 상단 헤어라인.
+- 파비콘·터치 아이콘: 블랙 배경 + 화이트 LV 엠블럼 유지.
 
 ## 배포
 
 - 라이브: **https://luciel-venel.pages.dev/** (Cloudflare Pages `luciel-venel`, Direct Upload)
 - 원본 저장소: GitHub `djaeogus321-del/salon-playbook` 의 `venel/`
 - 배포 zip: `work/venel-build/venel-pages.zip` (venel 폴더를 그대로 압축) → Cloudflare Pages `luciel-venel` 새 배포에 업로드
-- 검증: `work/venel-build/verify_local.py`(로컬) · `verify_live_new.py`(라이브) · 결과 `local_check.json` / `live_check_new.json` · 스크린샷 `work/venel-shots-new/`
-- CHANEL 모노크롬 검증: `work/venel-build/verify_local_chanel.py`(로컬) · `verify_live_chanel.py`(라이브) · 결과 `local_check_chanel.json` / `live_check_chanel.json` · 스크린샷 `work/venel-shots-chanel/`
+- 검증: `work/venel-build/verify_local_editorial.py`(로컬) · `verify_live_editorial.py`(라이브) · 결과 `local_check_editorial.json` / `live_check_editorial.json` · 스크린샷 `work/venel-shots-editorial/` · `work/venel-shots-editorial-live/`
 
 ## 데이터 출처와 확인 시점 (2026-12-21)
 

@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
-   LUCIEL VENEL HAIR — 메인 페이지 스크립트 (2026-12-21 전면 개편)
-   헤더·모바일 메뉴 · 스크롤 진행선 · 등장 · 히어로 슬라이더 ·
-   룩북 필터 · 시술 스왑 · 매장 찾기(거리순) · 실적 카운트업 ·
-   리뷰 마퀴 · 라이트박스 · 비공개 문의 폼(Google Forms)
+   LUCIEL VENEL HAIR — 메인 페이지 스크립트 (2026-12-22 에디토리얼 개편)
+   헤더·모바일 메뉴 · 등장 · 룩북 필터 · 시술 스왑 ·
+   매장 찾기(거리순) · 실적 카운트업 · 라이트박스 ·
+   비공개 문의 폼(Google Forms)
+   (히어로 정지 화보·리뷰 인용 그리드로 슬라이더·마퀴 로직은 제거)
    ═══════════════════════════════════════════════════════════════ */
 (function(){
   "use strict";
@@ -74,51 +75,6 @@
     items.forEach(function(el){ el.classList.add("is-in"); });
   }
 
-  /* ── 히어로 슬라이더 (3컷 크로스페이드 · 자동 6.5초) ── */
-  var sets = Array.prototype.slice.call(document.querySelectorAll("#heroSets .hero-set"));
-  var bars = Array.prototype.slice.call(document.querySelectorAll("#heroBars button"));
-  var heroIdx = document.getElementById("heroIdx");
-  var heroCap = document.getElementById("heroCap");
-  var cur = 0, heroTimer = 0, HERO_MS = 6500;
-  function pad2(n){ return (n < 10 ? "0" : "") + n; }
-  function showSlide(i){
-    if (!sets.length) return;
-    cur = (i + sets.length) % sets.length;
-    sets.forEach(function(s, k){ s.classList.toggle("is-active", k === cur); });
-    bars.forEach(function(b, k){
-      b.classList.toggle("is-active", k === cur);
-      b.setAttribute("aria-selected", k === cur ? "true" : "false");
-    });
-    if (heroIdx) heroIdx.textContent = pad2(cur + 1);
-    if (heroCap){
-      var s = sets[cur];
-      heroCap.innerHTML = "<b>" + (s.getAttribute("data-name") || "") + "</b><span>" + (s.getAttribute("data-branch") || "") + "</span>";
-    }
-  }
-  function restartHero(){
-    clearInterval(heroTimer);
-    if (reduce.matches || !sets.length) return;
-    heroTimer = setInterval(function(){ showSlide(cur + 1); }, HERO_MS);
-  }
-  if (sets.length){
-    showSlide(0); restartHero();
-    bars.forEach(function(b, k){ b.addEventListener("click", function(){ showSlide(k); restartHero(); }); });
-    var heroEl = document.getElementById("hero");
-    if (heroEl){
-      heroEl.addEventListener("mouseenter", function(){ clearInterval(heroTimer); });
-      heroEl.addEventListener("mouseleave", restartHero);
-      var heroTx = 0;
-      heroEl.addEventListener("touchstart", function(e){ heroTx = e.changedTouches[0].clientX; }, {passive:true});
-      heroEl.addEventListener("touchend", function(e){
-        var dx = e.changedTouches[0].clientX - heroTx;
-        if (Math.abs(dx) > 44){ showSlide(cur + (dx < 0 ? 1 : -1)); restartHero(); }
-      }, {passive:true});
-    }
-    document.addEventListener("visibilitychange", function(){
-      if (document.hidden) clearInterval(heroTimer); else restartHero();
-    });
-  }
-
   /* ── 룩북 필터 ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll("#collTabs .coll-tab"));
   var looks = Array.prototype.slice.call(document.querySelectorAll("#lookGrid .look"));
@@ -188,20 +144,21 @@
   }
   function card(s){
     var dist = (s.dist != null) ? '<p class="dist">내 위치에서 ' + esc(fmtKm(s.dist)) + '</p>' : '';
+    var telHref = s.phone ? esc(String(s.phone).replace(/[^0-9+]/g,"")) : "";
     var acts = "";
-    if (s.bookingUrl) acts += '<a class="is-primary" href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">예약하기</a>';
-    if (s.phone) acts += '<a href="tel:' + esc(String(s.phone).replace(/[^0-9+]/g,"")) + '">전화</a>';
+    if (s.bookingUrl) acts += '<a class="is-primary" href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">예약 <i aria-hidden="true">→</i></a>';
+    if (s.phone) acts += '<a href="tel:' + telHref + '">전화</a>';
     acts += '<a href="' + esc(s.placeUrl) + '" target="_blank" rel="noopener">플레이스</a>';
-    if (s.slug) acts += '<a class="is-detail" href="' + esc("store/" + s.slug + "/") + '">자세히 →</a>';
+    if (s.slug) acts += '<a class="is-detail" href="' + esc("store/" + s.slug + "/") + '">자세히 <i aria-hidden="true">→</i></a>';
     var tag = s.isNew ? ' <em class="s-new">NEW</em>' : '';
-    var rev = (s.review && s.review.count) ? '<p class="rev">네이버 방문자 리뷰 <b>' + Number(s.review.count).toLocaleString('ko-KR') + '</b>개</p>' : '';
+    var rev = (s.review && s.review.count) ? '<p class="rev">방문자 리뷰 <b>' + Number(s.review.count).toLocaleString('ko-KR') + '</b>개</p>' : '';
     return '<article class="s-card">'
       + dist
       + '<h3>' + esc(s.name) + tag + '</h3>'
       + '<p class="addr">' + esc(s.address) + '</p>'
       + '<p class="hrs">' + esc(s.hours) + '</p>'
       + rev
-      + (s.phone ? '<p class="tel">' + esc(s.phone) + '</p>' : '')
+      + (s.phone ? '<p class="tel"><a href="tel:' + telHref + '">' + esc(s.phone) + '</a></p>' : '')
       + '<div class="acts">' + acts + '</div>'
       + '</article>';
   }
@@ -397,39 +354,6 @@
         }, {threshold:0.28});
         cuIO.observe(facts);
       } else { runCounters(); }
-    }
-  }
-
-  /* ── 리뷰 마퀴: 이음매 없는 순환 + 일시정지 ── */
-  var marquee = document.getElementById("vMarquee");
-  var track = document.getElementById("vTrack");
-  if (marquee && track){
-    var cells = Array.prototype.slice.call(track.children);
-    cells.forEach(function(c){
-      var clone = c.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
-    });
-    if (reduce.matches){
-      marquee.style.maskImage = "none";
-      marquee.style.webkitMaskImage = "none";
-    } else {
-      var pauseTimer = 0;
-      function hold(){ clearTimeout(pauseTimer); marquee.classList.add("is-paused"); }
-      function release(){ clearTimeout(pauseTimer); pauseTimer = setTimeout(function(){ marquee.classList.remove("is-paused"); }, 1200); }
-      marquee.addEventListener("pointerdown", hold, {passive:true});
-      marquee.addEventListener("pointerup", release);
-      marquee.addEventListener("pointercancel", release);
-      marquee.addEventListener("pointerleave", release);
-      if ("IntersectionObserver" in window){
-        var mqIO = new IntersectionObserver(function(en){
-          en.forEach(function(x){ marquee.classList.toggle("is-off", !x.isIntersecting); });
-        }, {threshold:0.02});
-        mqIO.observe(marquee);
-      }
-      document.addEventListener("visibilitychange", function(){
-        marquee.classList.toggle("is-off", document.hidden);
-      });
     }
   }
 
