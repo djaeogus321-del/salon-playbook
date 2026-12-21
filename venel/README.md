@@ -9,6 +9,8 @@
 > 아웃라인 텍스트(`-webkit-text-stroke`)·리본 마퀴·`01 / 03` 슬라이더 바·카드 테두리/그림자·어두운 매장 카드는 전부 제거하고,
 > 딥 블랙(`#0A0A0A`) 섹션은 **브랜드 스테이트먼트(`#facts`)와 푸터** 두 곳만 포인트로 남겼습니다.
 > `index.html` 은 과거 `work/venel-build/build.py`(아이드블랑 복제 빌드)로 다시 만들지 마세요 — `venel/` 이 단독 원본입니다.
+> **2026-12-22 2차 추가 수정**: (1) 모든 사진의 `VENEL HAIR` 워터마크를 LaMa(inpainting)로 제거해 새 자산으로 교체(히어로·룩북 10컷·매장 2곳·OG 커버),
+> (2) 홈페이지 전체(메인·서브·개인정보처리방침) 외곽에 `#000000` 아웃터 블랙 프레임(`--frame:12px`, 모바일 5px + 안쪽 1px 헤어라인)을 고정 오버레이로 적용.
 
 ## 구성
 
@@ -34,12 +36,12 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `hero/hero-01.webp` | 히어로 1컷 — 안산중앙점 스튜디오 화보(블랙 니트 + 긴 웨이브, 1200×1585) |
-| `looks/look-01~12.webp` | 시그니처 룩 12컷 (각 지점 업체 사진 · 3:4 크롭 표시) |
+| `hero/hero-01.webp` | 히어로 1컷 — 안산중앙점 스튜디오 화보(블랙 니트 + 긴 웨이브, 1200×1585) · 워터마크 제거 |
+| `looks/look-01~12.webp` | 시그니처 룩 12컷 (각 지점 업체 사진 · 3:4 크롭 표시) — `look-01~08·10·12` 워터마크 제거 |
 | `salon/salon-01~12.webp` | 매장 공간 12컷 (경북대북문·서부정류장·주성·성안·대실역·분평·동성로점) |
 | `brand/` | `about.webp`(가경점 스튜디오 화보) · `careers-hero.webp`(경북대북문점) · `franchise-hero.webp`(대실역점) |
-| `store-photos/{slug}.webp` | 지점 페이지 대표 사진 12곳 (방배카페거리점은 공식 엠블럼 유지) |
-| `og/og-cover.jpg` | OG 이미지 1200×630 (새 히어로 컷에서 크롭) |
+| `store-photos/{slug}.webp` | 지점 페이지 대표 사진 12곳 (방배카페거리점은 공식 엠블럼 유지) — `ansan-jungang`·`cheongdae` 워터마크 제거 |
+| `og/og-cover.jpg` | OG 이미지 1200×630 (워터마크 제거된 새 히어로 컷에서 크롭) |
 | `products/*.webp` | VENEL 제품 9종 (브넬 공식몰, 흑백 톤으로 표시) |
 | `logo/` | 공식 로고 PNG (컬러·화이트, 엠블럼·워드마크·락업) · 파비콘(블랙+화이트) |
 | `fonts/` | `jost-var.woff2`(Jost 가변 100~900 — 영문 디스플레이 `LV Sans`) · `display-en.woff2`(Cormorant Garamond Light — 숫자 포인트 `LV Display`) |
@@ -51,7 +53,7 @@
 - 2026-12-22 교체 컷: 히어로 ← 안산중앙점 `2023030505/13.jpg`, look-01 ← 대실역점 `1111736332/10.jpg`, about ← 가경점 `2020624076/05.png`, salon-10 ← 동성로점 `1958768403/04.jpg` (변환 스크립트 `tmp/venel-research/editorial_assets.py` · `editorial_assets_meta.json`).
 - 수집 원본·매니페스트: `tmp/venel-research/real_photos/biz/{naverPlaceId}/{idx}.jpg` · `biz_manifest.json` · `photos_gql/`(응답 원문)
 - 초기 변환 스크립트: `tmp/venel-research/build_assets.py` (최대 폭 900~2200px, WebP q80~84)
-- 일부 사진에 보이는 `VENEL HAIR` 워터마크는 브랜드 자체 워터마크입니다.
+- 일부 사진에 보이는 `VENEL HAIR` 워터마크는 브랜드 자체 워터마크입니다. → 2026-12-22 사용자 지시로 **전부 제거**(LaMa `lama_fp32.onnx` inpainting, 작업 스크립트 `tmp/venel-wm-check/` · 원본 백업 `tmp/venel-wm-check/backup_assets/`). 워터마크가 없는 `look-09`·`look-11`·`about`·`careers-hero`·`franchise-hero`·`salon-*`·나머지 `store-photos`·`products`는 원본 유지.
 
 ## 디자인 토큰 (`assets/css/venel.css` · `sub.css`) — White Editorial
 
@@ -70,13 +72,14 @@
 - 리스트: 매장 카드·시술 항목·리뷰 인용·채용 카드 모두 **상단 1px 헤어라인**만 사용, 버튼은 텍스트 언더라인 링크(`예약 →` · `전화` · `플레이스` · `자세히 →`) 중심.
 - 폼: 인풋은 하단 1px 언더라인만, 문의 유형은 언더라인 텍스트 토글, 동의 박스는 상단 헤어라인.
 - 파비콘·터치 아이콘: 블랙 배경 + 화이트 LV 엠블럼 유지.
+- **아웃터 블랙 프레임**: `--frame:12px`(≤768px `5px`). `body::after`(fixed, inset 0, `border:var(--frame) solid #000`) + `body::before`(안쪽 7px 1px 헤어라인 `rgba(10,10,10,.16)`). `body` 패딩·`.site-head`(top/left/right)·`.mnav`(inset)·`.mbar`(left/right/bottom)·`.hero` 높이·`scroll-padding-top`·sticky 위치가 프레임 안쪽에 맞춰져 있고, `privacy/index.html` 인라인 스타일도 동일 적용.
 
 ## 배포
 
 - 라이브: **https://luciel-venel.pages.dev/** (Cloudflare Pages `luciel-venel`, Direct Upload)
 - 원본 저장소: GitHub `djaeogus321-del/salon-playbook` 의 `venel/`
 - 배포 zip: `work/venel-build/venel-pages.zip` (venel 폴더를 그대로 압축) → Cloudflare Pages `luciel-venel` 새 배포에 업로드
-- 검증: `work/venel-build/verify_local_editorial.py`(로컬) · `verify_live_editorial.py`(라이브) · 결과 `local_check_editorial.json` / `live_check_editorial.json` · 스크린샷 `work/venel-shots-editorial/` · `work/venel-shots-editorial-live/`
+- 검증: `work/venel-build/verify_local_editorial.py`(에디토리얼 개편) · `verify_local_framed.py`(프레임+워터마크 반영) · 결과 `local_check_editorial.json` / `local_check_framed.json` · 스크린샷 `work/venel-shots-editorial/` · `work/venel-shots-framed/`(48장) · 라이브 `verify_live_framed.py` · `work/venel-shots-framed-live/`
 
 ## 데이터 출처와 확인 시점 (2026-12-21)
 
