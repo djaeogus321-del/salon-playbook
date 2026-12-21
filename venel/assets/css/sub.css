@@ -570,3 +570,18 @@ ul{padding:0;list-style:none}
 .store-badge{display:inline-flex;align-items:center;height:26px;padding:0 12px;margin-left:8px;border:1px solid rgba(126,95,51,.55);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--rose-deep);vertical-align:middle}
 .store-src{margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--muted)}
 
+
+
+/* ═══ LUCIEL VENEL — 공식 로고(가로형 워드마크 1100×123) 크기 보정 ═══ */
+.brandlink img{height:24px;width:auto}
+.mnav-head img{height:20px;width:auto}
+.foot-brand img.emblem{height:72px;width:auto}
+.about-emblem img{width:72%}
+
+
+/* ═══ LUCIEL VENEL — 지점 페이지 보강 ═══ */
+.store-hero .store-en{color:var(--rose-deep)}
+.store-info .store-row dd .revline{margin-top:4px;font-size:13px;color:var(--muted)}
+.store-badge{display:inline-flex;align-items:center;height:26px;padding:0 12px;margin-left:8px;border:1px solid rgba(126,95,51,.55);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--rose-deep);vertical-align:middle}
+.store-src{margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+
