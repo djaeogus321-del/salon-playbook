@@ -75,21 +75,54 @@
     items.forEach(function(el){ el.classList.add("is-in"); });
   }
 
-  /* ── 룩북 필터 ── */
+  /* ── 룩북 필터 + 페이징 (초기 12컷 · 더 보기 24컷씩 · 전체 보기) ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll("#collTabs .coll-tab"));
   var looks = Array.prototype.slice.call(document.querySelectorAll("#lookGrid .look"));
+  var looksMore = document.getElementById("looksMore");
+  var lookMoreBtn = document.getElementById("lookMoreBtn");
+  var lookAllBtn = document.getElementById("lookAllBtn");
+  var lookStatus = document.getElementById("lookStatus");
+  var LOOK_INIT = 12, LOOK_STEP = 24;
+  var lookCat = "all", lookShown = LOOK_INIT;
+
+  function lookMatch(l, cat){
+    if (cat === "all") return true;
+    return (l.getAttribute("data-cat") || "").split(" ").indexOf(cat) > -1;
+  }
+  function renderLooks(reset){
+    var list = looks.filter(function(l){ return lookMatch(l, lookCat); });
+    if (reset || lookShown < LOOK_INIT) lookShown = Math.min(LOOK_INIT, list.length);
+    if (lookShown > list.length) lookShown = list.length;
+    var idx = 0;
+    looks.forEach(function(l){
+      var ok = lookMatch(l, lookCat);
+      var vis = ok && (idx++ < lookShown) && ok;
+      l.classList.toggle("is-hidden", !vis);
+      if (vis) l.classList.add("is-in");
+    });
+    var total = list.length;
+    if (lookStatus) lookStatus.textContent = total + "컷 중 " + lookShown + "컷 표시 중";
+    if (looksMore) looksMore.hidden = lookShown >= total;
+    if (lookMoreBtn) lookMoreBtn.innerHTML = "스타일 더 보기 <small>+" + Math.min(LOOK_STEP, total - lookShown) + "컷</small>";
+    if (lookAllBtn) lookAllBtn.innerHTML = "전체 보기 <small>" + total + "컷</small>";
+  }
   tabs.forEach(function(t){
     t.addEventListener("click", function(){
-      var cat = t.getAttribute("data-cat");
+      lookCat = t.getAttribute("data-cat") || "all";
       tabs.forEach(function(x){ x.classList.toggle("is-active", x === t); x.setAttribute("aria-selected", x === t ? "true" : "false"); });
-      looks.forEach(function(l){
-        var cats = (l.getAttribute("data-cat") || "").split(" ");
-        var show = (cat === "all") || (cats.indexOf(cat) > -1);
-        l.classList.toggle("is-hidden", !show);
-        if (show) l.classList.add("is-in");
-      });
+      lookShown = LOOK_INIT;
+      renderLooks(true);
     });
   });
+  if (lookMoreBtn) lookMoreBtn.addEventListener("click", function(){
+    lookShown += LOOK_STEP;
+    renderLooks(false);
+  });
+  if (lookAllBtn) lookAllBtn.addEventListener("click", function(){
+    lookShown = looks.length;
+    renderLooks(false);
+  });
+  if (looks.length) renderLooks(true);
 
   /* ── 시술 이미지 스왑 ── */
   var svcItems = Array.prototype.slice.call(document.querySelectorAll("#svcList .svc-item"));
