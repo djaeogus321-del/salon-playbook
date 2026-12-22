@@ -15,6 +15,10 @@
 > (2) THE SPACE 12컷 → **6컷**, GUEST NOTES 12개 → **이모지 없는 3개 인용** + 네이버 전체 리뷰 링크, STORE는 기본 **6곳 + `매장 더 보기`**,
 > (3) FACTS **3개**(22,629 리뷰 · 13 Salons · 2018 Since — `0원 기장 추가` 제거), 스테이트먼트 블랙 패널을 좌우 화이트 여백 안으로 들여 프레임 유지,
 > (4) 안쪽 1px 헤어라인 제거(블랙 프레임 한 겹만), 헤더 우측 `Careers·Franchise` 정리(`Venel·Store·예약`), `예약` 베이스라인 정렬, 작은 글씨·회색 대비 상향(`--mute:#666666`, `.quiet` 13px 등), 맞춤법 `머리결→머릿결`.
+> **2026-12-22 4차 (요청 반영)**: (1) **VENEL 제품 사진 흑백 필터 제거** — `.p-thumb img` 의 `filter:grayscale(1)` 와 호버 시 컬러로 바뀌던 규칙을 지워 9종 모두 원래 컬러(주황 배경)로 항상 표시,
+> (2) **SIGNATURE LOOKS 12컷을 브넬 헤어 공식 룩북 이미지로 전면 교체** — Google Drive `AI 모델/브넬 헤어`(30차 45컷 · 31차 44컷 · 32차 49컷) 중 12컷을 골라 `VENEL HAIR` 워터마크를 LaMa로 제거하고 `assets/looks/look-01~12.webp`(900×1200)로 저장,
+> (3) **매장명 텍스트 제거** — 룩 캡션·alt·섹션 문구에서 지점명을 모두 빼고 시술명(`젤리펌`·`프렌치펌`·`박스 보브`·`허쉬컷`·`클라비컷`·`시크릿투톤` 등, Drive 파일명 기준)과 분류(`Wave`·`Cut`·`Color`)만 표기. 히어로 캡션(`Signature Long Wave — LUCIEL VENEL`)·어바웃 캡션(`Signature Wave` / `LUCIEL VENEL`)에서도 지점명 제거. 탭 카운트 Cut 5 / Wave 6 / Color 4, 시술 스왑 이미지도 새 룩(`Cut` look-04 · `Perm` look-01 · `Color` look-03 · `Clinic` look-02)으로 교체.
+>
 
 ## 구성
 
@@ -25,7 +29,7 @@
   → **03 THE SPACE**(화이트, 4:3 그리드 3열 6컷 · 캡션은 사진 아래)
   → **THE NAME + FACTS**(딥 블랙 스테이트먼트, Cormorant 숫자 22,629 / 13 / 2018 카운트업 · 좌우 화이트 여백 안 패널)
   → **04 SERVICE**(화이트, 시술 5종 헤어라인 리스트 · 이미지 스왑)
-  → **05 VENEL PRODUCT**(#F8F8F8, 제품 9종 무테두리 그리드 · 흑백 톤 + 호버 시 컬러)
+  → **05 VENEL PRODUCT**(#F8F8F8, 제품 9종 무테두리 그리드 · 원래 컬러 그대로 표시)
   → **06 GUEST NOTES**(화이트, 이모지 없는 손님 리뷰 3개 인용 그리드 + 네이버 전체 리뷰 링크)
   → **07 STORE**(화이트, 13곳 헤어라인 리스트 · 기본 6곳 + `매장 더 보기` · 시·도/시·군·구/검색 필터 · 내 위치 거리순 · 언더라인 링크 액션)
   → **08 CONTACT**(#F8F8F8, 보더 없는 언더라인 폼 · 비공개 문의)
@@ -41,12 +45,12 @@
 | 경로 | 내용 |
 | --- | --- |
 | `hero/hero-01.webp` | 히어로 1컷 — 안산중앙점 스튜디오 화보(블랙 니트 + 긴 웨이브, 1200×1585) · 워터마크 제거 |
-| `looks/look-01~12.webp` | 시그니처 룩 12컷 (각 지점 업체 사진 · 3:4 크롭 표시) — `look-01~08·10·12` 워터마크 제거 |
+| `looks/look-01~12.webp` | 시그니처 룩 12컷 — **브넬 헤어 공식 룩북(Google Drive `AI 모델/브넬 헤어`)** 900×1200, `VENEL HAIR` 워터마크 LaMa 제거 |
 | `salon/salon-01~12.webp` | 매장 공간 12컷 (경북대북문·서부정류장·주성·성안·대실역·분평·동성로점) |
 | `brand/` | `about.webp`(가경점 스튜디오 화보) · `careers-hero.webp`(경북대북문점) · `franchise-hero.webp`(대실역점) |
 | `store-photos/{slug}.webp` | 지점 페이지 대표 사진 12곳 (방배카페거리점은 공식 엠블럼 유지) — `ansan-jungang`·`cheongdae` 워터마크 제거 |
 | `og/og-cover.jpg` | OG 이미지 1200×630 (워터마크 제거된 새 히어로 컷에서 크롭) |
-| `products/*.webp` | VENEL 제품 9종 (브넬 공식몰, 흑백 톤으로 표시) |
+| `products/*.webp` | VENEL 제품 9종 (브넬 공식몰, 원래 컬러 그대로 표시 — CSS 흑백 필터 없음) |
 | `logo/` | 공식 로고 PNG (컬러·화이트, 엠블럼·워드마크·락업) · 파비콘(블랙+화이트) |
 | `fonts/` | `jost-var.woff2`(Jost 가변 100~900 — 영문 디스플레이 `LV Sans`) · `display-en.woff2`(Cormorant Garamond Light — 숫자 포인트 `LV Display`) |
 | `css/venel.css` | 메인 전용 (화이트 에디토리얼) · `css/sub.css` | 서브페이지 공통 (같은 화이트 톤) |
@@ -58,6 +62,7 @@
 - 수집 원본·매니페스트: `tmp/venel-research/real_photos/biz/{naverPlaceId}/{idx}.jpg` · `biz_manifest.json` · `photos_gql/`(응답 원문)
 - 초기 변환 스크립트: `tmp/venel-research/build_assets.py` (최대 폭 900~2200px, WebP q80~84)
 - 일부 사진에 보이는 `VENEL HAIR` 워터마크는 브랜드 자체 워터마크입니다. → 2026-12-22 사용자 지시로 **전부 제거**(LaMa `lama_fp32.onnx` inpainting, 작업 스크립트 `tmp/venel-wm-check/` · 원본 백업 `tmp/venel-wm-check/backup_assets/`). 워터마크가 없는 `look-09`·`look-11`·`about`·`careers-hero`·`franchise-hero`·`salon-*`·나머지 `store-photos`·`products`는 원본 유지.
+- **룩북 12컷 출처 (2026-12-22 4차)**: Google Drive 폴더 `1sXcvjhj8SiL5HZMq-5XvcfABgr-QwPxo` → `AI 모델/브넬 헤어` → `30차_260923`·`31차_261030/이미지`·`32차_261127/이미지` (총 138장 중 12장 선택). 원본 900×1200 PNG, `VENEL HAIR` 워터마크 자동 감지(정규화 하이패스 템플릿 매칭) 후 LaMa inpainting → WebP q82. 작업 스크립트 `tmp/venel-drive/run_inpaint.py` · 백업 `tmp/venel-drive/backup_looks/`. 매장명은 이미지 안에도, 캡션·alt에도 없음.
 
 ## 디자인 토큰 (`assets/css/venel.css` · `sub.css`) — White Editorial
 
@@ -72,7 +77,7 @@
   - 키커·내비·캡션은 대문자 트래킹 `0.2em~0.34em`, 본문 16px/1.8, 한국어 제목은 Pretendard 300.
 - 헤더: 화이트 고정 78px(모바일 64px), `grid: 1fr auto 1fr` 로 `LUCIEL VENEL`(15px, 자간 .36em) 중앙 배치, 좌 `About·Looks·Space·Service` / 우 `Venel·Store·예약` (Careers·Franchise는 푸터·모바일 메뉴에만). 1024px 이하 햄버거 → 화이트 전체화면 메뉴.
 - 히어로: 데스크톱은 좌우 스플릿(`1.04fr / .96fr`, 높이 `calc(100svh - 78px - 프레임×2)`) — 왼쪽 화이트에 키커·`LUCIEL VENEL`·태그라인·언더라인 링크 2개, 오른쪽은 세로 화보(1200×1585) 전체 노출 + 아래쪽 캡션 비네팅. 768px 이하는 풀블리드 1컷(높이에서 하단 바 54px 제외, 링크가 바에 가리지 않음).
-- 사진: 테두리·그림자·라운딩 없음. 룩북 3:4(4열), 스페이스 4:3(3열), 어바웃 4:5, 서비스 4:5, 제품 1:1(흑백 + 호버 컬러).
+- 사진: 테두리·그림자·라운딩 없음. 룩북 3:4(4열), 스페이스 4:3(3열), 어바웃 4:5, 서비스 4:5, 제품 1:1(원래 컬러, 필터 없음).
 - 리스트: 매장 카드·시술 항목·리뷰 인용·채용 카드 모두 **상단 1px 헤어라인**만 사용, 버튼은 텍스트 언더라인 링크(`예약 →` · `전화` · `플레이스` · `자세히 →`) 중심.
 - 폼: 인풋은 하단 1px 언더라인만, 문의 유형은 언더라인 텍스트 토글, 동의 박스는 상단 헤어라인.
 - 파비콘·터치 아이콘: 블랙 배경 + 화이트 LV 엠블럼 유지.
@@ -97,7 +102,8 @@
 | 브랜드 문구 | Notion `(주)토리 (new)` "브넬 브랜드 기획" (브랜드 스토리·로고 방향) |
 | 제품 9종 | 브넬 공식몰 venel.co.kr |
 | 시술 기준가 | 각 지점 네이버 플레이스 메뉴(디자인컷 15,000 / 일반펌 44,000 / 루트 염색 33,000 / 케라틴 클리닉 22,000 / 딥스켈프케어 33,000), 기장 추가 없음 |
-| 룩북·매장 사진 | 각 지점 네이버 플레이스 업체 사진 (2026-12-21 수집) |
+| 룩북 12컷 | Google Drive `AI 모델/브넬 헤어` 공식 이미지 (2026-12-22 수집 · `tmp/venel-drive/` · `manifest.json` · `wm_locs.json`) |
+| 매장·히어로·어바웃 사진 | 각 지점 네이버 플레이스 업체 사진 (2026-12-21 수집) |
 | 문의 폼 | Google Form "루씨엘 브넬헤어 홈페이지 문의" (`1qnSQkwsn8Uoty30yNkqrVFzRkyyfMeHytLjTUNuLwbs`) — 아이드블랑 양식과 별도 |
 
 ## 문의 폼 구조
