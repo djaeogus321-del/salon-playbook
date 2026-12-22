@@ -23,6 +23,9 @@
 > Google Drive `AI 모델/브넬 헤어` 이미지 138장(30차 45 · 31차 44 · 32차 49) 전부에 대해 `VENEL HAIR` 워터마크를 정규화 하이패스 템플릿 매칭으로 자동 감지(138장 감지 검수 완료) 후 LaMa inpainting으로 제거하고 `assets/looks/look-01~138.webp`(900×1200, WebP q82 · 총 9.8MB)로 저장.
 > UI는 **초기 12컷(데스크톱 4×3 / 모바일 2×6) + `스타일 더 보기`(+24컷씩) + `전체 보기`** 페이징, 필터 탭(`All 138` / `Cut 53` / `Wave 39` / `Color 48`)은 필터별로 초기 12컷부터 다시 페이징하고, 라이트박스(`1 / N`)는 현재 필터·표시 중인 컷 기준으로 동작.
 > 모든 룩 이미지 `loading="lazy" decoding="async"`, 캡션은 시술명(Drive 파일명 기준) + 분류만 표기(매장명 0건). 기존 1~12번 컷·캡션·순서는 유지하고 13번 이후만 새로 채움(카테고리 교차 배치). 작업 스크립트 `tmp/venel-drive/scripts/`(`detect_wm.py` · `lama_batch.py` · `build_looks.py` · `patch_site.py`) · 카탈로그 `tmp/venel-drive/looks_catalog.json`.
+>
+> **2026-12-22 6차 (요청 반영)**: (1) **아웃터 블랙 프레임 두께 확대** — 데스크톱 `--frame:22px` / 모바일(≤768px) `10px` (기존 12px / 5px). `venel.css`·`sub.css`·`privacy/index.html` 인라인 스타일 3곳 모두 일괄 변경하고, 헤더(`top/left/right`)·`.mnav`(inset)·`.mbar`(left/right/bottom)·`body` 패딩·히어로 높이·`scroll-padding-top`·sticky 위치가 새 두께에 자동 정렬됨을 Playwright로 확인. 두꺼워진 프레임에서도 모바일 전체화면 메뉴 버튼이 375×812 화면 안에 들어오도록 `.mnav` 하단 패딩(28→20px)·메뉴 링크 패딩(18→16px)·`.mnav-sub` 마진(24→20px)·`.mnav-foot` 패딩(30→24px)을 소폭 조정,
+> (2) **히어로 ↔ SIGNATURE WAVE(01 ABOUT) 인물 사진 서로 교체** — 히어로 `assets/hero/hero-01.webp` ← 기존 `about.webp`(베이지 배경 스튜디오 화보, 원본 1000×1000을 1400×1400 Lanczos 업스케일+약한 언샤프), `assets/brand/about.webp` ← 기존 `hero-01.webp`(회색 벽·블랙 오프숄더 화보, 1200×1585). HTML `width/height` 속성과 `hero`↔`about` 캡션·alt 문구는 그대로 유지.
 
 
 ## 구성
@@ -49,10 +52,10 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `hero/hero-01.webp` | 히어로 1컷 — 안산중앙점 스튜디오 화보(블랙 니트 + 긴 웨이브, 1200×1585) · 워터마크 제거 |
+| `hero/hero-01.webp` | 히어로 1컷 — **베이지 스튜디오 화보**(1400×1400 · 6차에서 기존 `about.webp` 1000×1000을 1.4× Lanczos 업스케일해 교체) |
 | `looks/look-01~138.webp` | 시그니처 룩 **138컷** — **브넬 헤어 공식 룩북(Google Drive `AI 모델/브넬 헤어`)** 900×1200 WebP q82(총 9.8MB), `VENEL HAIR` 워터마크 LaMa 제거(138장 전수) |
 | `salon/salon-01~12.webp` | 매장 공간 12컷 (경북대북문·서부정류장·주성·성안·대실역·분평·동성로점) |
-| `brand/` | `about.webp`(가경점 스튜디오 화보) · `careers-hero.webp`(경북대북문점) · `franchise-hero.webp`(대실역점) |
+| `brand/` | `about.webp`(**회색 벽·블랙 오프숄더 화보** 1200×1585 · 6차에서 기존 `hero-01.webp`와 교체) · `careers-hero.webp`(경북대북문점) · `franchise-hero.webp`(대실역점) |
 | `store-photos/{slug}.webp` | 지점 페이지 대표 사진 12곳 (방배카페거리점은 공식 엠블럼 유지) — `ansan-jungang`·`cheongdae` 워터마크 제거 |
 | `og/og-cover.jpg` | OG 이미지 1200×630 (워터마크 제거된 새 히어로 컷에서 크롭) |
 | `products/*.webp` | VENEL 제품 9종 (브넬 공식몰, 원래 컬러 그대로 표시 — CSS 흑백 필터 없음) |
@@ -63,7 +66,7 @@
 
 ### 사진 출처 (2026-12-21 수집 · 2026-12-22 교체 4컷)
 - **전부 루씨엘 브넬헤어 각 지점이 네이버 플레이스에 직접 올린 '업체 사진'** (13개 지점 중 방배카페거리점 제외 12곳에서 수집, 총 156장). 방문자 리뷰 사진·타사 사진은 쓰지 않았습니다.
-- 2026-12-22 교체 컷: 히어로 ← 안산중앙점 `2023030505/13.jpg`, look-01 ← 대실역점 `1111736332/10.jpg`, about ← 가경점 `2020624076/05.png`, salon-10 ← 동성로점 `1958768403/04.jpg` (변환 스크립트 `tmp/venel-research/editorial_assets.py` · `editorial_assets_meta.json`).
+- 2026-12-22 교체 컷: 히어로 ← 안산중앙점 `2023030505/13.jpg`, look-01 ← 대실역점 `1111736332/10.jpg`, about ← 가경점 `2020624076/05.png`, salon-10 ← 동성로점 `1958768403/04.jpg` (변환 스크립트 `tmp/venel-research/editorial_assets.py` · `editorial_assets_meta.json`). **6차에서 히어로(안산중앙점 화보)와 about(가경점 화보)을 서로 맞바꿈** — 히어로가 가경점 베이지 화보, about 이 안산중앙점 회색 벽 화보(원본 백업 `work/venel-build/thickframe_backup/`).
 - 수집 원본·매니페스트: `tmp/venel-research/real_photos/biz/{naverPlaceId}/{idx}.jpg` · `biz_manifest.json` · `photos_gql/`(응답 원문)
 - 초기 변환 스크립트: `tmp/venel-research/build_assets.py` (최대 폭 900~2200px, WebP q80~84)
 - 일부 사진에 보이는 `VENEL HAIR` 워터마크는 브랜드 자체 워터마크입니다. → 2026-12-22 사용자 지시로 **전부 제거**(LaMa `lama_fp32.onnx` inpainting, 작업 스크립트 `tmp/venel-wm-check/` · 원본 백업 `tmp/venel-wm-check/backup_assets/`). 워터마크가 없는 `look-09`·`look-11`·`about`·`careers-hero`·`franchise-hero`·`salon-*`·나머지 `store-photos`·`products`는 원본 유지.
@@ -81,19 +84,19 @@
   - 아웃라인 텍스트 없음(`-webkit-text-stroke` 0) · `.sec-title em` 도 솔리드.
   - 키커·내비·캡션은 대문자 트래킹 `0.2em~0.34em`, 본문 16px/1.8, 한국어 제목은 Pretendard 300.
 - 헤더: 화이트 고정 78px(모바일 64px), `grid: 1fr auto 1fr` 로 `LUCIEL VENEL`(15px, 자간 .36em) 중앙 배치, 좌 `About·Looks·Space·Service` / 우 `Venel·Store·예약` (Careers·Franchise는 푸터·모바일 메뉴에만). 1024px 이하 햄버거 → 화이트 전체화면 메뉴.
-- 히어로: 데스크톱은 좌우 스플릿(`1.04fr / .96fr`, 높이 `calc(100svh - 78px - 프레임×2)`) — 왼쪽 화이트에 키커·`LUCIEL VENEL`·태그라인·언더라인 링크 2개, 오른쪽은 세로 화보(1200×1585) 전체 노출 + 아래쪽 캡션 비네팅. 768px 이하는 풀블리드 1컷(높이에서 하단 바 54px 제외, 링크가 바에 가리지 않음).
+- 히어로: 데스크톱은 좌우 스플릿(`1.04fr / .96fr`, 높이 `calc(100svh - 78px - 프레임×2)`) — 왼쪽 화이트에 키커·`LUCIEL VENEL`·태그라인·언더라인 링크 2개, 오른쪽은 세로 화보(6차부터 베이지 스튜디오 화보 1400×1400) `object-fit:cover` 노출 + 아래쪽 캡션 비네팅. 768px 이하는 풀블리드 1컷(높이에서 하단 바 54px 제외, 링크가 바에 가리지 않음 — 하단 어두운 그라데이션 스크림으로 흰 글씨 대비 확보).
 - 사진: 테두리·그림자·라운딩 없음. 룩북 3:4(4열), 스페이스 4:3(3열), 어바웃 4:5, 서비스 4:5, 제품 1:1(원래 컬러, 필터 없음).
 - 리스트: 매장 카드·시술 항목·리뷰 인용·채용 카드 모두 **상단 1px 헤어라인**만 사용, 버튼은 텍스트 언더라인 링크(`예약 →` · `전화` · `플레이스` · `자세히 →`) 중심.
 - 폼: 인풋은 하단 1px 언더라인만, 문의 유형은 언더라인 텍스트 토글, 동의 박스는 상단 헤어라인.
 - 파비콘·터치 아이콘: 블랙 배경 + 화이트 LV 엠블럼 유지.
-- **아웃터 블랙 프레임**: `--frame:12px`(≤768px `5px`). `body::after`(fixed, inset 0, `border:var(--frame) solid #000`) 한 겹만 사용(안쪽 1px 헤어라인은 사진 위에서 지저분해 3차에서 제거). `body` 패딩·`.site-head`(top/left/right)·`.mnav`(inset)·`.mbar`(left/right/bottom)·`.hero` 높이·`scroll-padding-top`·sticky 위치가 프레임 안쪽에 맞춰져 있고, `privacy/index.html` 인라인 스타일도 동일 적용.
+- **아웃터 블랙 프레임**: `--frame:22px`(≤768px `10px`) — 6차에서 12px / 5px 에서 확대. `body::after`(fixed, inset 0, `border:var(--frame) solid #000`) 한 겹만 사용(안쪽 1px 헤어라인은 사진 위에서 지저분해 3차에서 제거). `body` 패딩·`.site-head`(top/left/right)·`.mnav`(inset)·`.mbar`(left/right/bottom)·`.hero` 높이·`scroll-padding-top`·sticky 위치가 프레임 안쪽에 맞춰져 있고, `privacy/index.html` 인라인 스타일도 동일 적용. 모바일 메뉴는 두꺼워진 프레임(10px) 안에서도 375×812 화면에 전부 들어오도록 간격을 소폭 줄임.
 
 ## 배포
 
 - 라이브: **https://luciel-venel.pages.dev/** (Cloudflare Pages `luciel-venel`, Direct Upload)
 - 원본 저장소: GitHub `djaeogus321-del/salon-playbook` 의 `venel/`
 - 배포 zip: `work/venel-build/venel-pages.zip` (venel 폴더를 그대로 압축) → Cloudflare Pages `luciel-venel` 새 배포에 업로드
-- 검증: `work/venel-build/verify_local_final.py` · `verify_live_final.py` (3차 최종안) → `local_check_final.json` / `live_check_final.json` · 스크린샷 `work/venel-shots-final/` · `work/venel-shots-final-live/`(48장). 이전 단계: `verify_local_framed.py` · `verify_local_editorial.py`
+- 검증: `work/venel-build/verify_local_final.py` · `verify_live_final.py` (3차 최종안) → `local_check_final.json` / `live_check_final.json` · 스크린샷 `work/venel-shots-final/` · `work/venel-shots-final-live/`(48장). 이전 단계: `verify_local_framed.py` · `verify_local_editorial.py` · `verify_100looks.py`(5차) · **`verify_thickframe.py`(6차 — 프레임 두께·오프셋·히어로/웨이브 교체·138컷 유지, `local_check_thickframe.json` / `live_check_thickframe.json` · `work/venel-shots-thickframe/`)**
 
 ## 데이터 출처와 확인 시점 (2026-12-21)
 

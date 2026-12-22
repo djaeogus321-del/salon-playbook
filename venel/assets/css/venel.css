@@ -41,7 +41,7 @@
   --sec:clamp(88px,10vw,150px);
   --ease:cubic-bezier(.22,1,.36,1);
   --head-h:78px;
-  --frame:12px;
+  --frame:22px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -164,7 +164,7 @@ ul,ol{list-style:none;padding:0}
 /* 모바일 전체화면 메뉴 (화이트) */
 .mnav{
   position:fixed;inset:var(--frame);z-index:95;background:#FFFFFF;color:var(--ink);
-  display:flex;flex-direction:column;padding:0 var(--pad) calc(28px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;padding:0 var(--pad) calc(20px + env(safe-area-inset-bottom));
   opacity:0;visibility:hidden;transition:opacity .42s var(--ease),visibility .42s;overflow-y:auto;
 }
 .mnav.is-open{opacity:1;visibility:visible}
@@ -174,20 +174,20 @@ ul,ol{list-style:none;padding:0}
 .mnav nav{display:flex;flex-direction:column;margin-top:14px}
 .mnav nav a{
   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-  padding:18px 0;border-bottom:1px solid var(--line);
+  padding:16px 0;border-bottom:1px solid var(--line);
   font-family:var(--disp);font-size:clamp(28px,7.6vw,36px);font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
   opacity:0;transform:translateY(-14px);
   transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s ease;
 }
 .mnav nav a small{font-family:var(--sans);font-size:11.5px;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--mute)}
 .mnav.is-open nav a{opacity:1;transform:none;transition-delay:calc(60ms + var(--i,0) * 50ms)}
-.mnav-sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.mnav-sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .mnav-sub a{
   display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid var(--line-2);
   font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--ink-2);
 }
 .mnav-sub a:hover{border-color:var(--ink);color:var(--ink)}
-.mnav-foot{margin-top:auto;padding-top:30px;display:flex;flex-direction:column;gap:12px}
+.mnav-foot{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
 .mnav-foot .tel{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--disp);font-size:22px;font-weight:400;letter-spacing:.08em;color:var(--ink)}
 .mnav-foot .tel small{font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--mute)}
 .mnav-foot .btn{width:100%}
@@ -202,8 +202,8 @@ ul,ol{list-style:none;padding:0}
 .hero-media{position:relative;grid-column:2;grid-row:1;overflow:hidden;background:#EFEFEF}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:saturate(.94) contrast(1.02)}
 .hero-media::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.36) 100%);
+  content:"";position:absolute;left:0;right:0;bottom:0;height:28%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.46) 100%);
 }
 .hero-in{
   grid-column:1;grid-row:1;align-self:end;justify-self:start;
@@ -236,7 +236,7 @@ ul,ol{list-style:none;padding:0}
 .hero-link:hover{border-color:var(--mute);opacity:.72}
 .hero-cap{
   position:absolute;right:var(--pad);bottom:clamp(22px,3.4vh,34px);z-index:2;
-  font-family:var(--disp);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.86);
+  font-family:var(--disp);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.94);text-shadow:0 1px 14px rgba(0,0,0,.45);
 }
 
 /* ───────── 01 ABOUT ───────── */
@@ -636,7 +636,7 @@ body.lb-lock{overflow:hidden}
   .pillars li{padding:24px 0 22px}
 }
 @media (max-width:768px){
-  :root{--pad:20px;--head-h:64px;--frame:5px}
+  :root{--pad:20px;--head-h:64px;--frame:10px}
   body{font-size:15.5px;padding-bottom:calc(76px + var(--frame))}
   .brandlink{font-size:13px;letter-spacing:.3em;text-indent:.3em}
   .hero{display:block;min-height:480px;height:calc(100svh - var(--head-h) - var(--frame) * 2 - 54px);background:#0A0A0A;color:#FFFFFF;isolation:isolate}
