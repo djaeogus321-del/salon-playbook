@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-30",
  "source": "네이버 플레이스",
- "count": 58,
+ "count": 61,
  "stores": [
   {
    "id": "1003421180",
@@ -162,6 +162,26 @@
    "slug": "suwon-terminal",
    "lat": 37.2502066,
    "lng": 127.0227578
+  },
+  {
+   "id": "2062716983",
+   "name": "아이드블랑 호매실점",
+   "sido": "경기",
+   "sigungu": "수원시",
+   "address": "경기 수원시 권선구 금곡로102번길 49-24 4층 402, 403호",
+   "phone": "0507-1381-7950",
+   "hours": "월–금 10:00–20:00 · 토–일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2062716983",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2062716983/booking",
+   "review": {
+    "score": 4.97,
+    "count": 347
+   },
+   "verified": true,
+   "checkedAt": "2026-12-30",
+   "slug": "homaesil",
+   "lat": 37.2728181,
+   "lng": 126.9422178
   },
   {
    "id": "1364462511",
@@ -724,6 +744,46 @@
    "lng": 127.3892981
   },
   {
+   "id": "3223560402",
+   "name": "아이드블랑 전주에코시티점",
+   "sido": "전북",
+   "sigungu": "전주시",
+   "address": "전북 전주시 덕진구 세병2길 10 2층 226, 227호",
+   "phone": "0507-1318-6766",
+   "hours": "월–금 10:00–20:00 · 토–일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/3223560402",
+   "bookingUrl": "https://m.place.naver.com/hairshop/3223560402/booking",
+   "review": {
+    "score": null,
+    "count": 0
+   },
+   "verified": true,
+   "checkedAt": "2026-12-30",
+   "slug": "jeonju-ecocity",
+   "lat": 35.8730827,
+   "lng": 127.1245697
+  },
+  {
+   "id": "2032731971",
+   "name": "아이드블랑 남악점",
+   "sido": "전남",
+   "sigungu": "무안군",
+   "address": "전남광주통합특별시 무안군 삼향읍 대죽서로15번길 30 5층 501호",
+   "phone": "0507-1334-6766",
+   "hours": "매일 10:00–19:00",
+   "placeUrl": "https://map.naver.com/p/entry/place/2032731971",
+   "bookingUrl": "https://m.place.naver.com/hairshop/2032731971/booking",
+   "review": {
+    "score": null,
+    "count": 162
+   },
+   "verified": true,
+   "checkedAt": "2026-12-30",
+   "slug": "namak",
+   "lat": 34.8117769,
+   "lng": 126.4612574
+  },
+  {
    "id": "1133314139",
    "name": "아이드블랑 도량점",
    "sido": "경북",
@@ -1164,5 +1224,5 @@
    "lng": 126.8749357
   }
  ],
- "coordSource": "네이버 플레이스 지도 좌표(2026-12-17 확인)"
+ "coordSource": "네이버 플레이스 지도 좌표(2026-12-17 확인 · 신규 3곳 2026-12-30 확인)"
 }
